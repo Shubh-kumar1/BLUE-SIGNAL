@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
+import HotspotDigest from '../components/HotspotDigest'
 import '../styles/AuthorityDashboard.css'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -187,6 +188,7 @@ function AuthorityDashboard() {
                 <h3>DESCRIPTION</h3>
                 <p>{selectedReport.description}</p>
               </div>
+              <HotspotDigest key={selectedReport.id} report={selectedReport} reports={reports} onSelectReport={setSelectedReport} />
               <button onClick={() => setSelectedReport(null)} className="btn">CLOSE</button>
             </div>
           ) : (

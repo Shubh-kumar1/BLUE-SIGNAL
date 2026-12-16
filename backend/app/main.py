@@ -56,6 +56,7 @@ from app.services.classification_service import (
     ImageClassificationResult,
 )
 from app.services.ai_job_worker import AIJobWorker
+from app.services.hotspot_digest import build_hotspot_digest
 from app.services.report_service import all_reports, create_post, create_report, map_reports, posts_with_votes, user_posts, user_profile
 from app.services.sse_service import (
     hotspot_listeners,
@@ -342,6 +343,17 @@ def persist_citizen_report(
 @app.get("/api/auth/authority/hotspots")
 def hotspots(db: Session = Depends(get_db), user: User = Depends(authority_user)) -> dict:
     return {"hotspots": map_reports(db)}
+
+
+@app.get("/api/auth/authority/hotspots/{report_id:int}/digest")
+def hotspot_digest(report_id: int, db: Session = Depends(get_db),
+                   user: User = Depends(authority_user)) -> dict:
+    anchor = db.get(Report, report_id)
+    if anchor is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    if anchor.latitude is None or anchor.longitude is None:
+        raise HTTPException(status_code=422, detail="Report does not have map coordinates")
+    return build_hotspot_digest(db, anchor, datetime.now(timezone.utc))
 
 
 @app.get("/api/posts")

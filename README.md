@@ -164,6 +164,7 @@ The backend does not create default accounts. Create authority accounts with the
 ### For Authorities
 - Real-time hotspot map with flood locations
 - AI-generated summaries for each report
+- On-demand hotspot digest with source reports, urgency counts, and a comparison with the previous 24 hours
 - Export reports as JSON or CSV
 - Verified report filtering
 - Server-Sent Events for live updates
@@ -261,6 +262,7 @@ curl http://127.0.0.1:8000/api/health
 ### Authority Endpoints
 - `GET /api/auth/authority/hotspots` - Get flood hotspots
 - `GET /api/auth/authority/hotspots/stream` - SSE stream for hotspots
+- `GET /api/auth/authority/hotspots/{report_id}/digest` - Compare the last two 24-hour windows within 1 km of a selected report
 - `GET /api/auth/authority/reports/export` - Export reports (JSON/CSV)
 
 ### AI Endpoints

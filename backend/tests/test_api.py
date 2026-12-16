@@ -5,6 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 
@@ -28,6 +29,7 @@ from app.database import Base, SessionLocal, engine
 from app.models.ai_job import AIJob
 from app.models.post import Post
 from app.models.report import Report
+from app.models.user import User
 from app.services.classification_service import ClassificationResult, ImageClassificationResult
 
 
@@ -73,6 +75,57 @@ class BlueSignalAPITests(unittest.TestCase):
 
     def auth(self, token: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {token}"}
+
+    def test_hotspot_digest_compares_nearby_report_windows(self):
+        self.assertEqual(self.register("digestcitizen").status_code, 201)
+        self.assertEqual(self.register(
+            "digestauthority", "authority", authority_registration_token="test-authority-invitation",
+        ).status_code, 201)
+        citizen = self.auth(self.login("digestcitizen"))
+        authority = self.auth(self.login("digestauthority"))
+        now = datetime.now(timezone.utc) - timedelta(minutes=1)
+        with SessionLocal() as db:
+            user_id = db.scalar(select(User.id).where(User.username == "digestcitizen"))
+
+            def report(title, lat, hours, label="Urban Flooding", verified=False):
+                post = main.create_post(db, user_id, title, "Water reported.", None, lat, 72.87, "Test area")
+                entry = main.create_report(
+                    db, post, user_id, "Urgent Panic", label, 0.9, "Example summary.", lat, 72.87, "Test area",
+                )
+                entry.created_at = now - timedelta(hours=hours)
+                entry.verified = verified
+                return entry.id
+
+            anchor = report("Bridge", 19.076, 1, verified=True)
+            nearby = report("Station", 19.080, 2, "Flash Flood")
+            report("Yesterday", 19.076, 25)
+            report("Old", 19.076, 49)
+            report("Distant", 19.2, 1)
+            report("Outside radius", 19.0858, 1)
+            missing = report("Unmapped", None, 1)
+            quiet = report("Quiet area", 20.0, 55)
+            db.commit()
+
+        url = f"/api/auth/authority/hotspots/{anchor}/digest"
+        self.assertIn(self.client.get(url).status_code, (401, 403))
+        self.assertEqual(self.client.get(url, headers=citizen).status_code, 403)
+        response = self.client.get(url, headers=authority)
+        self.assertEqual(response.status_code, 200, response.text)
+        data = response.json()
+        self.assertEqual((data["current_count"], data["previous_count"], data["change"]), (2, 1, 1))
+        self.assertEqual(data["verified_count"], 1)
+        self.assertEqual(data["urgency_counts"], {"Urgent Panic": 2})
+        self.assertTrue(data["mixed_flood_labels"])
+        self.assertEqual([source["report_id"] for source in data["sources"]], [anchor, nearby])
+        self.assertEqual(self.client.get(
+            f"/api/auth/authority/hotspots/{missing}/digest", headers=authority,
+        ).status_code, 422)
+        self.assertEqual(self.client.get(
+            "/api/auth/authority/hotspots/99999/digest", headers=authority,
+        ).status_code, 404)
+        empty = self.client.get(f"/api/auth/authority/hotspots/{quiet}/digest", headers=authority)
+        self.assertEqual(empty.status_code, 200)
+        self.assertEqual(empty.json()["sources"], [])
 
     def create_report(self, token: str) -> tuple[dict, str]:
         png = base64.b64decode(
