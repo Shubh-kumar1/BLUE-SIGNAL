@@ -80,6 +80,7 @@ export default function CitizenFeed() {
   const [preparing, setPreparing] = useState(false)
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [dismissed, setDismissed] = useState(null)
   const [error, setError] = useState('')
 
   async function submit(event) {
@@ -133,11 +134,16 @@ export default function CitizenFeed() {
         !online || waiting.length ? 'Saved reports send automatically when you’re online with BlueSignal open and signed in.' :
         'Share local conditions with the community. This form does not dispatch emergency help.'}
     </div>
+    {!demo && !sent && delivered && delivered !== dismissed && <div className="rf-panel rf-row">
+      <span role="status">✓ Saved report sent. Check My reports for verification.</span>
+      <button type="button" onClick={() => setDismissed(delivered)}>Dismiss</button>
+    </div>}
     {failed && <div role="alert">Browser storage unavailable. Check site permissions before reporting.</div>}
     {sent ? <section className="rf-panel rf-success" role="status">
       {queued && <div>Awaiting confirmation. Check the queue below before leaving.</div>}
       {!demo && <Link to="/feed">View community feed →</Link>}
       <button onClick={() => {
+        setDismissed(delivered)
         setType('')
         setPhoto(null)
         setPoint(null)
