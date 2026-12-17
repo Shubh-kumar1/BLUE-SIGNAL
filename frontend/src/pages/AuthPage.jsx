@@ -200,8 +200,9 @@ function AuthPage() {
         {field('username','Username','text','username')}
         {field('password','Password','password',signup ? 'new-password' : 'current-password')}
         {signup && !citizen && field('registration_token','Authority registration token','password')}
+        {slowAuth[portal] && <div role="status">The free server may take a minute to start after inactivity. Please keep this tab open.</div>}
         {errors[portal] && <div role="alert">{errors[portal]}</div>}
-        <button className="primary" disabled={busy}>{busy ? (slowAuth[portal] ? 'Waiting for server…' : 'Please wait…') : signup ? 'Create account' : 'Sign in →'}</button>
+        <button className="primary" disabled={busy}>{busy ? (slowAuth[portal] ? 'Waking the server…' : 'Please wait…') : signup ? 'Create account' : 'Sign in →'}</button>
         <button type="button" disabled={busy} onClick={() => {
           (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
           setErrors({citizen:'',authority:''})

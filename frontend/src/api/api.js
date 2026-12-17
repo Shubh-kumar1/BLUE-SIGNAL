@@ -2,7 +2,7 @@ import axios from 'axios'
 
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV ? '' : 'https://blue-signal-backend.onrender.com')
+  (import.meta.env.DEV ? '' : 'https://bluesignal-postgres-api.onrender.com')
 ).replace(/\/$/, '')
 
 const api = axios.create({

@@ -4,6 +4,17 @@ import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import './styles/globals.css'
 
+import { watchOutbox } from './utils/outbox'
+import { API_BASE_URL } from './api/api'
+
+// An account ID from the old SQLite service is not a Neon identity. Keep the
+// IndexedDB queues separated by API origin and leave practice reports intact.
+if (import.meta.env.PROD && localStorage.getItem('session-api') !== API_BASE_URL) {
+  localStorage.removeItem('token')
+  localStorage.removeItem('user')
+  localStorage.setItem('session-api', API_BASE_URL)
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>
@@ -12,7 +23,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>,
 )
 
-import { watchOutbox } from './utils/outbox'
+
 watchOutbox()
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => console.warn('Offline launch unavailable'))

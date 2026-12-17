@@ -2,6 +2,12 @@
 
 AI-driven flood response platform that aggregates and validates citizen reports to provide authorities with real-time, location-based flood intelligence.
 
+## Hosted application
+
+[BlueSignal](https://blue-signal.vercel.app) runs on Vercel Hobby with a [FastAPI service](https://bluesignal-postgres-api.onrender.com/api/health) on Render Free and an independent Neon Free PostgreSQL database. This deployment starts empty. Create new accounts and use the private invitation value from the Render environment for authority registration. The citizen and authority demos share browser-local data only.
+
+The free deployment uses human verification and stores photos in PostgreSQL. AI inference is optional and disabled on this host. Expect cold starts and quota limits. Use the [deployment instructions](backend/DEPLOYMENT.md) for service setup.
+
 ## Overview
 
 BlueSignal is a full-stack application that combines citizen reporting with advanced AI to help emergency response authorities respond faster and more effectively to flood emergencies. The platform features:

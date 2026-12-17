@@ -8,7 +8,7 @@ import {
 } from '../src/utils/auth.js'
 
 test('auth requests allow time for a cold-starting backend', () => {
-  assert.equal(AUTH_REQUEST_TIMEOUT_MS, 60000)
+  assert.equal(AUTH_REQUEST_TIMEOUT_MS, 100000)
 })
 
 test('maps invalid credentials without exposing raw response bodies', () => {
