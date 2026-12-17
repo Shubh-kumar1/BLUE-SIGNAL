@@ -1,3 +1,5 @@
+import PushAlerts from '../components/PushAlerts'
+import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import ReportPhoto from '../components/ReportPhoto'
 import axios from 'axios'
@@ -137,6 +139,7 @@ export default function AuthorityDashboard({ practice = false }) {
       <a href="#monitor">Overview</a><a href="#analytics">Analytics</a>
       <button onClick={async () => {
         if (practice) return navigate('/auth?portal=authority')
+        await disableAlerts().catch(() => {})
         await clearBackground()
         localStorage.removeItem('user')
         localStorage.removeItem('token')
@@ -154,6 +157,7 @@ export default function AuthorityDashboard({ practice = false }) {
             {updated && ' · Updated ' + updated.toLocaleTimeString()}
           </div>
         </div>
+        {!demo && <PushAlerts authority/>}
         <div>Export all {['csv','json'].map(format => <button disabled={!rows?.length} key={format}
           onClick={() => exportAll(format)}>↓ {format.toUpperCase()}</button>)}</div>
       </div>

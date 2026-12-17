@@ -1,0 +1,6 @@
+.push-alerts {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0;color:#405873}
+.push-alerts small {max-width:32ch;font-size:13px;line-height:1.4}
+.push-alerts button[type=button] {display:inline-flex;align-items:center;gap:7px;padding:9px 13px;margin:0;border:1px solid #a6c7ed;border-radius:10px;background:#eff7ff;color:#154d90;font-weight:650;cursor:pointer}
+.push-alerts button[aria-pressed=true] {background:#e6f8f2;color:#08634b;border-color:#99d8c8}
+.push-alerts button:hover {border-color:currentColor}
+.push-alerts button:disabled {opacity:.7;cursor:progress}

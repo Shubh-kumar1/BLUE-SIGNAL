@@ -1,3 +1,4 @@
+import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React from 'react'
 import { Link } from 'react-router-dom'
@@ -15,7 +16,13 @@ export default function Home() {
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   return <main className="landing">
     <header><strong><span>≋</span> BlueSignal</strong>
-      <div>{user && <button onClick={async () => { await clearBackground(); localStorage.removeItem("user"); localStorage.removeItem("token"); window.location.reload() }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : isDemo() ? '/report' : '/feed'}>
+      <div>{user && <button onClick={async () => {
+        await disableAlerts().catch(() => {})
+        await clearBackground()
+        localStorage.removeItem('user')
+        localStorage.removeItem('token')
+        window.location.reload()
+      }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : isDemo() ? '/report' : '/feed'}>
         {!user ? 'Sign in' : user.role === 'authority' ? 'Dashboard' : isDemo() ? 'Practice' : 'My feed'} ↗
       </Link></div></header>
     <div className="overview">

@@ -1,3 +1,5 @@
+import PushAlerts from '../components/PushAlerts'
+import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -14,6 +16,17 @@ const headers = () => ({ Authorization: 'Bearer ' + localStorage.getItem('token'
 
 function History({ delivered }) {
   const [open, setOpen] = useState(false)
+  const panel = useRef(null)
+  useEffect(() => {
+    function reveal() {
+      panel.current.open = true
+      panel.current.scrollIntoView()
+    }
+    if (location.hash === '#history') reveal()
+    const message = event => { if (event.data?.type === 'show-history') reveal() }
+    navigator.serviceWorker?.addEventListener('message', message)
+    return () => navigator.serviceWorker?.removeEventListener('message', message)
+  }, [])
   const [posts, setPosts] = useState([])
   const [status, setStatus] = useState('')
   useEffect(() => {
@@ -57,7 +70,7 @@ function History({ delivered }) {
       window.removeEventListener('online', load)
     }
   }, [open, delivered])
-  return <details className="rf-panel" onToggle={event => setOpen(event.currentTarget.open)}>
+  return <details id="history" ref={panel} className="rf-panel" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>My reports</summary>
     {status && <div role="status">{status}</div>}
     {posts.map(post => <article key={post.id}>
@@ -119,6 +132,7 @@ export default function CitizenFeed() {
       <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
       <button onClick={async () => {
         if (demo && location.pathname.startsWith('/demo/')) return navigate('/auth')
+        await disableAlerts().catch(() => {})
         await clearBackground()
         localStorage.removeItem('user')
         localStorage.removeItem('token')
@@ -131,6 +145,7 @@ export default function CitizenFeed() {
       </div>
       <span className={online ? 'connected' : 'disconnected'}>{online ? '● Online' : '● Offline'}</span>
     </div>
+    {!demo && <PushAlerts/>}
     <div className="rf-notice" role="status">
       {demo ? 'Demo mode · Nothing is published. The authority demo in this browser can review your photo and location.' :
         background && waiting.some(item => item.state === 'pending') ? 'Background sync scheduled. You can close this tab. Stay signed in and reopen BlueSignal to check delivery.' :

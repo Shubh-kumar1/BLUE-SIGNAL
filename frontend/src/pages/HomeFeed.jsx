@@ -1,3 +1,4 @@
+import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import ReportPhoto from '../components/ReportPhoto'
 import React, { useState, useEffect, useRef } from 'react'
@@ -91,6 +92,7 @@ function HomeFeed() {
   }
 
   const handleLogout = async () => {
+    await disableAlerts().catch(() => {})
     await clearBackground()
     localStorage.removeItem('token')
     localStorage.removeItem('user')

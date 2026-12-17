@@ -1,3 +1,4 @@
+import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -92,6 +93,7 @@ function AuthPage() {
         const authData = parseAuthResponse(response, 'citizen')
 
         try {
+          await disableAlerts().catch(() => {})
           await clearBackground()
           localStorage.setItem('token', authData.token)
           localStorage.setItem('user', JSON.stringify(authData.user))
@@ -148,6 +150,7 @@ function AuthPage() {
         const authData = parseAuthResponse(response, 'authority')
 
         try {
+          await disableAlerts().catch(() => {})
           await clearBackground()
           localStorage.setItem('token', authData.token)
           localStorage.setItem('user', JSON.stringify(authData.user))

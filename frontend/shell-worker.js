@@ -25,3 +25,31 @@ self.addEventListener('fetch', event => {
     event.respondWith(caches.match(url.pathname).then(hit => hit || fetch(event.request)))
   }
 })
+
+self.addEventListener('push', event => {
+  event.waitUntil((async () => {
+    const data = event.data?.json()
+    if (!data || !['new', 'verified'].includes(data.kind)) return
+    const cache = await caches.open('blue-push-device')
+    const device = await cache.match('/push-device')
+    if (!device || await device.text() !== data.device) return
+    const incoming = data.kind === 'new'
+    await self.registration.showNotification(incoming ? 'New flood report' : 'Your report was verified', {
+      body: incoming ? 'Open BlueSignal to review the citizen report.' : 'An authority verified your flood report.',
+      tag: 'blue-' + data.kind + '-' + data.report,
+      data: { incoming }
+    })
+  })())
+})
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  const path = event.notification.data?.incoming ? '/dashboard' : '/report#history'
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window' })
+    const target = windows.find(client => new URL(client.url).pathname === path.split('#')[0])
+    if (!target) return self.clients.openWindow(path)
+    await target.focus()
+    if (path.includes('#')) target.postMessage({ type: 'show-history' })
+  })())
+})
