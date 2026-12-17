@@ -146,6 +146,29 @@ class BlueSignalAPITests(unittest.TestCase):
                 for private in ("9999999999", "19.123", "72.345", "Private landmark"):
                     self.assertNotIn(private, str(call))
 
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true"})
+    def test_authority_scores_are_idempotent_and_separate_from_verification(self):
+        self.register("writer")
+        self.register("reader", "authority", authority_registration_token="test-authority-invitation")
+        citizen, reviewer = self.auth(self.login("writer")), self.auth(self.login("reader"))
+        report = self.client.post("/api/auth/citizen/posts", headers=citizen,
+                                  json={"description": "Flood water", "latitude": 19, "longitude": 72}).json()
+        root = "/api/auth/authority/hotspots"
+        path = root + "/" + str(report["report_id"]) + "/scores/"
+        score = {"label": "flooding or rising water", "score": 0.97}
+        self.assertEqual(self.client.put(path + "text", headers=citizen, json=score).status_code, 403)
+        for invalid in [dict(score, score=1.1), dict(score, label="verified")]:
+            self.assertEqual(self.client.put(path + "text", headers=reviewer, json=invalid).status_code, 422)
+        photo = {"label": "a river, lake or sea", "score": 0.51}
+        self.assertEqual(self.client.put(path + "photo", headers=reviewer, json=photo).status_code, 422)
+        original = self.client.put(path + "text", headers=reviewer, json=score).json()
+        repeated = self.client.put(path + "text", headers=reviewer, json=dict(score, score=0.22)).json()
+        self.assertEqual(original, repeated)
+        row = self.client.get(root, headers=reviewer).json()["hotspots"][0]
+        self.assertEqual(row["browser_analysis"]["text"]["score"], 0.97)
+        self.assertFalse(row["verified"])
+        self.assertEqual(row["status"], "pending_review")
+
     def test_hotspot_digest_compares_nearby_report_windows(self):
         self.assertEqual(self.register("digestcitizen").status_code, 201)
         self.assertEqual(self.register(

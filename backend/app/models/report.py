@@ -24,6 +24,7 @@ class Report(Base):
     verified_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     ai_summary: Mapped[str | None] = mapped_column(String, nullable=True)
+    browser_analysis: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     image_classification: Mapped[dict[str, str | float] | None] = mapped_column(JSON, nullable=True)
     latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
     longitude: Mapped[float | None] = mapped_column(Float, nullable=True)

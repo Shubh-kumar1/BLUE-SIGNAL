@@ -68,6 +68,7 @@ def map_reports(db: Session) -> list[dict]:
     return [{
         "id": report.id, "post_id": report.post_id, "title": post.title,
         "media_url": post.media_url, "verified": report.verified, "verified_at": report.verified_at,
+        "browser_analysis": report.browser_analysis,
         "can_verify": report.verified_by is None, "created_at": report.created_at,
         "description": post.description, "urgency_level": report.urgency_level,
         "flood_type": report.flood_type, "ai_summary": report.ai_summary,

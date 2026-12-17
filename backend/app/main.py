@@ -18,7 +18,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Req
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.responses import Response, FileResponse
-from pydantic import ValidationError
+from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import event, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -95,7 +95,7 @@ def manual_review_only() -> bool:
 
 async def startup_healthcheck() -> None:
     with engine.connect() as connection:
-        connection.exec_driver_sql("SELECT verified_by, verified_at FROM reports LIMIT 0")
+        connection.exec_driver_sql("SELECT verified_by, verified_at, browser_analysis FROM reports LIMIT 0")
         connection.exec_driver_sql("SELECT post_id FROM report_photos LIMIT 0")
 
 
@@ -369,6 +369,41 @@ def persist_citizen_report(
 @app.get("/api/auth/authority/hotspots")
 def hotspots(db: Session = Depends(get_db), user: User = Depends(authority_user)) -> dict:
     return {"hotspots": map_reports(db)}
+
+
+class BrowserScore(BaseModel):
+    label: str = Field(max_length=80)
+    score: float = Field(strict=True, ge=0, le=1, allow_inf_nan=False)
+
+
+BROWSER_MODELS = {
+    "text": ("distilbert-mnli-v1", {"flooding or rising water", "drainage or rain concerns", "an unrelated topic"}),
+    "photo": ("clip-vit-b32-v1", {"a flooded street or submerged buildings", "a river, lake or sea",
+                                 "a dry street or unrelated scene", "a screenshot, text or document"}),
+}
+
+
+@app.put("/api/auth/authority/hotspots/{report_id:int}/scores/{kind}")
+def save_score(report_id: int, kind: str, result: BrowserScore,
+               db: Session = Depends(get_db), user: User = Depends(authority_user)):
+    if kind not in BROWSER_MODELS or result.label not in BROWSER_MODELS[kind][1]:
+        raise HTTPException(422, "Unknown classification")
+    report = db.get(Report, report_id, with_for_update=True)
+    if report is None:
+        raise HTTPException(404, "Report not found")
+    if kind == "photo" and not db.get(Post, report.post_id).media_url:
+        raise HTTPException(422, "Report has no photo")
+    # Another dashboard may have completed the same job while this one was loading.
+    scores = report.browser_analysis or {}
+    if kind not in scores:
+        scores = {**scores, kind: {
+            "label": result.label, "score": result.score, "model": BROWSER_MODELS[kind][0],
+            "analyzed_at": datetime.now(timezone.utc).isoformat(),
+        }}
+        report.browser_analysis = scores
+        queue_stream_change(db)
+        db.commit()
+    return scores[kind]
 
 
 @app.post("/api/auth/authority/hotspots/{report_id:int}/verify")
