@@ -80,3 +80,9 @@ Saved reports live in IndexedDB in the same browser profile. Keep the site data 
 Choose **Try demo account** on the sign-in page to practice locally. Demo photos remain accessible to other people using this browser profile until deleted.
 
 For the desktop regression check, use Chrome and install playwright-core locally with npm install --no-save --package-lock=false playwright-core. Build with npm run build and run npm run preview -- --host localhost --port 4191 --strictPort. In another terminal run node checks/offline.cjs. The check intercepts API traffic and tests an offline reload, photo and GPS persistence, account isolation and reconnection.
+
+## Authority monitoring
+
+Open /auth?portal=authority and choose Try authority demo. The demo uses fictional Mumbai reports and adds a sample every 20 seconds. Real accounts receive the protected hotspot stream with polling fallback. The heatmap shows relative report density at the current zoom. It cannot estimate flood depth or predict inundation. Metrics and charts follow the visible filters. Exports include all reports.
+
+For the Chrome check, use the same playwright-core setup as above. Run npm run build, start npm run preview -- --host localhost --port 4195 --strictPort and run node checks/authority.cjs. It intercepts API requests and simulates live updates.

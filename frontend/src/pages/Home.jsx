@@ -23,7 +23,7 @@ export default function Home() {
         <h1>Flood reports,<br/><em>street by street.</em></h1>
         <p>Pin the flooding, add a photo and share what you see. Lose your connection? Save your report offline and send it when you reconnect.</p>
         <Link to={user?.role === 'authority' ? '/dashboard' : user ? '/report' : '/auth'}>
-          {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>{!user && <Link className="tour" to="/auth">Try the demo</Link>}
+          {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>{!user && <Link className="tour" to="/auth?portal=authority">Authority demo</Link>}
       </section>
       <section className="sample">
         <small>MUMBAI &nbsp; / &nbsp; INTERACTIVE DEMO</small>

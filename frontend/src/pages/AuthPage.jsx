@@ -1,3 +1,4 @@
+import { authorityDemo } from '../utils/authority'
 import { demoToken } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -13,7 +14,7 @@ import '../styles/AuthPage.css'
 
 function AuthPage() {
   const navigate = useNavigate()
-  const [portal, setPortal] = useState('citizen')
+  const [portal, setPortal] = useState(new URLSearchParams(window.location.search).get('portal') === 'authority' ? 'authority' : 'citizen')
   const [citizenMode, setCitizenMode] = useState('login') // 'login' or 'signup'
   const [citizenData, setCitizenData] = useState({
     username: '',
@@ -177,18 +178,22 @@ function AuthPage() {
     </label>
   }
   function demo() {
-    localStorage.setItem('user', JSON.stringify({username:'Demo citizen', role:'citizen', id:'local'}))
-    localStorage.setItem('token', demoToken)
-    navigate('/report')
+    localStorage.setItem('user', JSON.stringify({username:'Demo ' + portal, role:portal, id:'local'}))
+    localStorage.setItem('token', citizen ? demoToken : authorityDemo)
+    navigate(citizen ? '/report' : '/dashboard')
   }
   return <main className="access">
     <aside>
       <a href="/">≋ BlueSignal</a>
-      <div><small>COMMUNITY FLOOD REPORTING</small>
+      {citizen ? <div><small>COMMUNITY FLOOD REPORTING</small>
         <h1>See flooding?<br/>Put it on the map.</h1>
         <p>Mark the location, add a photo and share what you see. If your connection drops, your report stays on this device until it can send.</p>
       </div>
-      <span>01 &nbsp; Pin location　 /　 02 &nbsp; Add details　 /　 03 &nbsp; Send</span>
+      : <div><small>AUTHORITY DASHBOARD</small>
+        <h1>Track reports.<br/>Spot clusters.</h1>
+        <p>Explore the flood map, review incoming reports and compare urgency across locations.</p>
+      </div>}
+      <span>{citizen ? '01  Pin location　 /　 02  Add details　 /　 03  Send' : 'Flood map　 /　 Live reports　 /　 Analytics'}</span>
     </aside>
     <section>
       <form onSubmit={citizen ? handleCitizenSubmit : handleAuthoritySubmit}>
@@ -207,9 +212,9 @@ function AuthPage() {
           (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
           setErrors({citizen:'',authority:''})
         }}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</button>
-        {citizen && !signup && <div className="try">
-          <button type="button" disabled={busy} onClick={demo}>Try demo account →</button>
-          <div>Practice on this browser. Demo reports stay private to this device.</div>
+        {!signup && <div className="try">
+          <button type="button" disabled={busy} onClick={demo}>{citizen ? 'Try demo account →' : 'Try authority demo →'}</button>
+          <div>{citizen ? 'Practice on this browser. Demo reports stay private to this device.' : 'Explore a simulated Mumbai feed without accessing real citizen reports.'}</div>
         </div>}
       </form>
     </section>
