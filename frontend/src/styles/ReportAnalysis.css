@@ -13,3 +13,5 @@
 
 .ops .ops-details .ai-jump {float:right;margin:0 0 6px 10px;padding:5px 9px;color:#1453a0;font-size:12px}
 .report-ai:focus-visible {outline:2px solid #2570cc;outline-offset:2px}
+
+.ops .ops-list .score-line {display:block;color:#15549a;font-size:12px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}

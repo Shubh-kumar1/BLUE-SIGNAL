@@ -13,12 +13,13 @@ const labels = {
   photo: ['a flooded street or submerged buildings', 'a river, lake or sea', 'a dry street or unrelated scene', 'a screenshot, text or document']
 }
 
+const loaded = {}
+
 self.onmessage = async ({data: {kind, input}}) => {
   const [task, name, revision] = models[kind]
-  let model
   try {
     let last = -1
-    model = await pipeline(task, name, {
+    const model = loaded[kind] ??= await pipeline(task, name, {
       revision, dtype: 'q8', device: 'wasm',
       progress_callback(event) {
         if (event.status === 'progress' && event.file.endsWith('.onnx')) {
@@ -40,7 +41,5 @@ self.onmessage = async ({data: {kind, input}}) => {
     }
   } catch (e) {
     self.postMessage({error: e.name || 'Error'})
-  } finally {
-    await model?.dispose()
   }
 }

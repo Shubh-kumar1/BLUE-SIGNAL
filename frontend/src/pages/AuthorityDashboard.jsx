@@ -1,4 +1,4 @@
-import ReportAnalysis from '../components/ReportAnalysis'
+import ReportAnalysis, { ScoreLine, useReportAnalysis } from '../components/ReportAnalysis'
 import PushAlerts from '../components/PushAlerts'
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
@@ -59,7 +59,7 @@ function Review({ row, demo, confirmed }) {
   </div>
 }
 
-function Reports({ active, rows, select, demo, ready, confirmed }) {
+function Reports({ analysis, active, rows, select, demo, ready, confirmed }) {
   const [limit, setLimit] = useState(60)
   return <section className="ops-card ops-feed">
     <header><h2>{active ? 'Report details' : demo ? 'Demo reports' : 'Live reports'}</h2>
@@ -74,7 +74,7 @@ function Reports({ active, rows, select, demo, ready, confirmed }) {
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
       <p>{active.description}</p>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
-      <ReportAnalysis row={active} demo={demo}/>
+      <ReportAnalysis analysis={analysis} row={active} demo={demo}/>
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
     </div> : <div className="ops-list">
@@ -85,6 +85,7 @@ function Reports({ active, rows, select, demo, ready, confirmed }) {
           <b style={{color:colors[urgency(row)]}}>{urgency(row)}</b></span>
         <span>{row.location_name || 'Unnamed location'} · #{String(row.id).slice(0,8)}
           <small>{verified(row) ? '✓ Verified' : row.status || 'Unverified'}</small></span>
+        <ScoreLine row={row} demo={demo} analysis={analysis}/>
       </button>)}
       {rows.length > limit && <button onClick={() => setLimit(limit+60)}>Show more reports</button>}
     </div>}
@@ -95,6 +96,7 @@ export default function AuthorityDashboard({ practice = false }) {
   const navigate = useNavigate()
   const demo = practice || localStorage.getItem('token') === authorityDemo
   const { rows, status, updated, confirmed } = useAuthorityFeed(demo)
+  const analysis = useReportAnalysis(rows, demo)
   const [mine, setMine] = useState(false)
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('')
@@ -188,7 +190,7 @@ export default function AuthorityDashboard({ practice = false }) {
       </div>
       <div className="ops-grid">
         <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
-        <Reports rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
+        <Reports analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
       </div>
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">

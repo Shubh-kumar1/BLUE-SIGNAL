@@ -20,9 +20,9 @@ This entry point runs Alembic before accepting traffic and uses a single process
 
 ## Browser AI and free-only fallback
 
-On the authority dashboard, open a report and choose AI review, then Analyze report.
+An open authority dashboard processes reports automatically, including missing scores on startup.
 The browser loads pinned quantized DistilBERT MNLI and CLIP ViT-B/32 weights from
-Hugging Face on demand. Results stay in that browser session. These are relative
+Hugging Face on demand. Real report results are saved in PostgreSQL and streamed to other reviewers. Practice results stay in the tab. These are relative
 label scores, not calibrated flood probabilities. Human verification remains required.
 The free host does not load PyTorch.
 

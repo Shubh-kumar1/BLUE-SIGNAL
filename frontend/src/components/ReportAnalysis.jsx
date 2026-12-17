@@ -1,31 +1,39 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { kindsFor, nextAnalysis } from '../utils/analysisQueue'
 import { API_BASE_URL } from '../api/api'
 import '../styles/ReportAnalysis.css'
 
 const names = {text:'DistilBERT', photo:'CLIP ViT-B/32'}
-const completed = new WeakMap()
+
 
 async function photo(row, signal) {
   if (row.image instanceof Blob) return row.image
   if (!/^\/(api\/posts\/\d+\/photo|uploads\/[\w.-]+)$/.test(row.media_url)) throw Error()
   const res = await fetch(API_BASE_URL + row.media_url, {
     headers: { Authorization: 'Bearer ' + localStorage.getItem('token') },
-    redirect: 'error', signal
+    redirect: 'error', signal: AbortSignal.any([signal, AbortSignal.timeout(60000)])
   })
   if (!res.ok || !res.headers.get('content-type')?.startsWith('image/')) throw Error()
   return res.blob()
 }
 
-function analyze(kind, input, signal, show) {
+function release(pool) {
+  clearTimeout(pool.idle)
+  pool.worker?.terminate()
+  pool.worker = null
+}
+
+function analyze(pool, kind, input, signal, show) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) return reject(Error())
-    const worker = new Worker(new URL('../analysis.worker.js', import.meta.url), {type:'module'})
+    clearTimeout(pool.idle)
+    const worker = pool.worker ??= new Worker(new URL('../analysis.worker.js', import.meta.url), {type:'module'})
     const stop = () => {
-      worker.terminate()
+      worker.onmessage = worker.onerror = null
       clearTimeout(timer)
       signal.removeEventListener('abort', cancel)
     }
-    const cancel = () => { stop(); reject(Error()) }
+    const cancel = () => { stop(); release(pool); reject(Error()) }
     const timer = setTimeout(cancel, 240000)
     signal.addEventListener('abort', cancel)
     worker.onerror = cancel
@@ -34,6 +42,8 @@ function analyze(kind, input, signal, show) {
       if ('progress' in data) return show('Loading ' + data.progress + '%')
       if (!data.label || !Number.isFinite(data.score)) return cancel()
       stop()
+      // Reuse the initialized ONNX sessions across a burst of incoming reports.
+      pool.idle = setTimeout(() => release(pool), 300000)
       resolve(data)
     }
     worker.postMessage({kind, input})
@@ -79,44 +89,99 @@ function TextFallback({ id }) {
   </>
 }
 
-export default function ReportAnalysis({ row, demo }) {
-  const [results, setResults] = useState(() => completed.get(row) || {})
-  const [busy, setBusy] = useState(false)
-  const job = useRef()
-  useEffect(() => () => job.current?.abort(), [])
-  const hasPhoto = Boolean(row.media_url || row.image)
-  const kinds = hasPhoto ? ['text','photo'] : ['text']
-  async function run() {
+// One worker at a time across the entire feed, independent of the selected report.
+export function useReportAnalysis(rows, demo) {
+  const pool = useRef({})
+  useEffect(() => {
+    const current = pool.current
+    return () => release(current)
+  }, [])
+  const [jobs, setJobs] = useState({})
+  const task = nextAnalysis(rows, demo, jobs)
+  const id = task?.row.id
+  const kind = task?.kind
+
+  useEffect(() => {
+    if (id == null) return
     const controller = new AbortController()
-    job.current = controller
-    const { signal } = controller
-    setBusy(true)
-    const next = {...results}
-    for (const kind of kinds) {
-      if (signal.aborted) return
-      if (results[kind]?.label) continue
-      const update = value => {
-        if (signal.aborted) return
-        next[kind] = value
-        setResults({...next})
-      }
-      update('Preparing…')
+    const {signal} = controller
+    const token = localStorage.getItem('token')
+    const update = value => {
+      if (!signal.aborted) setJobs(old => ({...old, [id]: {...old[id], [kind]:value}}))
+    }
+    async function run() {
+      const {row} = task
+      update('Loading model…')
       try {
         const input = kind === 'text' ? [row.title, row.description].filter(Boolean).join('. ').slice(0,1500) : await photo(row, signal)
-        if (signal.aborted) return
-        update(await analyze(kind, input, signal, update))
+        const result = await analyze(pool.current, kind, input, signal, update)
+        if (demo) return update(result)
+        update('Saving…')
+        for (let n = 0; n < 3; n++) {
+          if (signal.aborted || token !== localStorage.getItem('token')) return
+          try {
+            const response = await fetch(API_BASE_URL + '/api/auth/authority/hotspots/' + id + '/scores/' + kind, {
+              method:'PUT', signal:AbortSignal.any([signal, AbortSignal.timeout(60000)]),
+              headers:{Authorization:'Bearer ' + token, 'Content-Type':'application/json'},
+              body:JSON.stringify({label:result.label, score:result.score})
+            })
+            if (response.ok) return update(await response.json())
+            if (response.status < 500 && response.status !== 429) break
+          } catch {
+            if (signal.aborted) return
+          }
+          if (n < 2) await new Promise(resolve => setTimeout(resolve, 2000 * (n+1)))
+        }
+        update('Unavailable')
       } catch {
         update('Unavailable')
       }
     }
-    if (!signal.aborted) {
-      completed.set(row, next)
-      setBusy(false)
+    run()
+    return () => controller.abort()
+    // A stream refresh can replace the row object while its immutable input is being processed.
+  }, [id, kind, demo])
+
+  useEffect(() => {
+    function retryFailed() {
+      setJobs(old => Object.fromEntries(Object.entries(old).map(([key, values]) =>
+        [key, Object.fromEntries(Object.entries(values).filter(([,v]) => v !== 'Unavailable'))])))
+    }
+    window.addEventListener('online', retryFailed)
+    const timer = setInterval(retryFailed, 300000)
+    return () => {
+      window.removeEventListener('online', retryFailed)
+      clearInterval(timer)
+    }
+  }, [])
+  return {
+    results: row => ({ ...jobs[row.id], ...row.browser_analysis }),
+    request(row) {
+      setJobs(old => ({...old, [row.id]: {requested:true, ...Object.fromEntries(
+        Object.entries(old[row.id] || {}).filter(([, value]) => value?.label)
+      )}}))
     }
   }
+}
+
+export function ScoreLine({row, demo, analysis}) {
+  const values = analysis.results(row)
+  if (demo && !row.local && !values.requested) return null
+  return <small className="score-line">{kindsFor(row).map(kind => {
+    const value = values[kind]
+    return (kind === 'text' ? 'Text ' : 'Photo ') + (value?.label ? Math.round(value.score * 100) + '%' : value || 'queued')
+  }).join(' · ')}</small>
+}
+
+export default function ReportAnalysis({ row, demo, analysis }) {
+  const results = analysis.results(row)
+  const kinds = kindsFor(row)
+  const hasPhoto = kinds.length > 1
+  const manual = demo && !row.local && !results.requested
+  const busy = !manual && kinds.some(kind => !results[kind]?.label && results[kind] !== 'Unavailable')
   const retry = kinds.some(kind => results[kind] === 'Unavailable')
   return <section id="ai-review" tabIndex={-1} className="report-ai" aria-label="AI review">
-    <div className="ai-heading"><strong>AI review</strong><small>On this device</small></div>
+    <div className="ai-heading"><strong>AI review</strong><small>{demo ? 'On this device' : kinds.every(k => results[k]?.label) ? 'Saved' : 'Automatic'}</small></div>
     {kinds.map(kind => {
       const result = results[kind]
       const percent = result?.label && Math.round(result.score * 100)
@@ -125,12 +190,12 @@ export default function ReportAnalysis({ row, demo }) {
         {result?.label ? <>
           <div className="ai-score"><span>{result.label}</span><b>{percent}%</b></div>
           <meter min="0" max="1" value={result.score} aria-label={kind + ' model confidence'}/>
-        </> : <small role="status">{result || 'Ready to analyze'}</small>}
+        </> : <small role="status">{result || (manual ? 'Ready to analyze' : 'Queued')}</small>}
       </div>
     })}
     {!demo && !busy && results.text === 'Unavailable' && <TextFallback id={row.id}/>}
     {!hasPhoto && <small>No photo attached</small>}
-    {!busy && (retry || !results.text) && <button type="button" onClick={run}>{retry ? 'Retry analysis' : 'Analyze report'}</button>}
+    {!busy && (retry || manual) && <button type="button" onClick={() => analysis.request(row)}>{retry ? 'Retry analysis' : 'Analyze report'}</button>}
     <small>{!results.text ? 'First use downloads model files (about 90 MB for text, 160 MB more for photos). Use Wi-Fi if data is limited.' :
       'Confidence shows relative matches among possible labels. Check the evidence before verifying.'}</small>
   </section>

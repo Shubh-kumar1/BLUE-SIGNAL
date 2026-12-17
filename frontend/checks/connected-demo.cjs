@@ -39,7 +39,7 @@ async function run() {
     if (process.env.TEST_MODELS) {
       context.on('response', r=>{if(/onnx|inference|huggingface/.test(r.url())) console.log(r.status(),new URL(r.url()).pathname.split('/').pop())})
       context.on('requestfailed',r=>{if(/onnx|inference|huggingface/.test(r.url())) console.log(new URL(r.url()).hostname,r.failure().errorText)})
-      await authority.getByText('Analyze report', {exact:true}).click()
+      assert.equal(await authority.getByText('Analyze report', {exact:true}).count(), 0)
       await authority.waitForFunction(()=>document.querySelectorAll('.ai-score').length===2 ||
         document.querySelector('.report-ai button')?.innerText==='Retry analysis',null,{timeout:490000})
       console.log(await authority.locator('.report-ai').innerText())
