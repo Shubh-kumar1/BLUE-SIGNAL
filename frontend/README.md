@@ -86,3 +86,11 @@ For the desktop regression check, use Chrome and install playwright-core locally
 Open /auth?portal=authority and choose Try authority demo. The demo uses fictional Mumbai reports and adds a sample every 20 seconds. Real accounts receive the protected hotspot stream with polling fallback. The heatmap shows relative report density at the current zoom. It cannot estimate flood depth or predict inundation. Metrics and charts follow the visible filters. Exports include all reports.
 
 For the Chrome check, use the same playwright-core setup as above. Run npm run build, start npm run preview -- --host localhost --port 4195 --strictPort and run node checks/authority.cjs. It intercepts API requests and simulates live updates.
+
+## Connected practice accounts
+
+Open /demo/citizen and use **Open authority demo** to launch /demo/authority in a second tab in the same browser profile. Send a report with a pin and photo. On the dashboard choose **Citizen submissions**, open the new entry and choose **Verify report**. Both roles see the new status immediately. A citizen can remove a practice report from both views by deleting it in Practice reports.
+
+Practice submissions and verification stay in this browser's IndexedDB. They do not reach the production reports API or other devices. Offline submissions appear after reconnecting. Anyone using the same browser profile can see the practice photos and locations, so use sample data on shared computers.
+
+With the preview running on port 4195, run node checks/connected-demo.cjs for the two-tab integration check.

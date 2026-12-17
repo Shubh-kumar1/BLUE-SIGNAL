@@ -1,3 +1,4 @@
+import { list, sync } from '../utils/outbox'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
@@ -11,14 +12,48 @@ export default function useAuthorityFeed(demo) {
     const stamp = () => setUpdated(new Date())
     if (demo) {
       let id = 33
-      setRows(Array.from({length: id}, (_,i) => sample(id - i)))
-      stamp()
-      const timer = setInterval(() => {
-        const entry = sample(++id)
-        setRows(old => [entry, ...old].slice(0, 120))
+      let samples = Array.from({length: id}, (_,i) => sample(id - i))
+      let practice = []
+      let generation = 0
+      function display() {
+        setRows([...practice, ...samples])
         stamp()
+      }
+      async function refreshPractice() {
+        const version = ++generation
+        try {
+          const items = await list('demo')
+          if (version !== generation) return
+          practice = items.filter(item => item.state === 'practice')
+            .sort((a,b) => b.time - a.time)
+            .map(item => ({
+              ...item.fields, id: item.id, local: true, image: item.image,
+              latitude: Number(item.fields.latitude), longitude: Number(item.fields.longitude),
+              status: item.verifiedAt ? 'verified' : 'pending', createdAt: item.time
+            }))
+          setStatus('Simulation')
+          display()
+        } catch {
+          if (version === generation) setStatus('Practice storage unavailable')
+        }
+      }
+      const changed = e => {
+        if (e.type !== 'storage' || e.key === 'outbox-change') refreshPractice()
+      }
+      const events = ['storage', 'outbox', 'focus', 'pageshow']
+      events.forEach(name => window.addEventListener(name, changed))
+      display()
+      refreshPractice()
+      if (location.pathname.startsWith('/demo/')) sync()
+      const timer = setInterval(() => {
+        samples = [sample(++id), ...samples].slice(0, 120)
+        display()
       }, 20000)
-      return () => clearInterval(timer)
+      return () => {
+        generation++
+        clearInterval(timer)
+        events.forEach(name => window.removeEventListener(name, changed))
+      }
     }
 
     const token = localStorage.getItem('token')

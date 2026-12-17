@@ -42,7 +42,7 @@ const assert=require('node:assert/strict')
  await p.addInitScript(()=>{
    window.EventSource=class{constructor(){window.stream=this}close(){}}
  })
- await p.reload({waitUntil:'domcontentloaded'})
+ await p.goto(base+'/dashboard',{waitUntil:'domcontentloaded'})
  await p.getByText(/Polling/).waitFor()
  await p.evaluate(()=>{
    const send=(type,data)=>window.stream.onmessage({data:JSON.stringify({type,data})})

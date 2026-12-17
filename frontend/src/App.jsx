@@ -21,7 +21,9 @@ function App() {
               {/* Public routes */}
               <Route path="/" element={<Home />} />
 
-              {/* Auth Route (Split Screen Login/Signup) */}
+              {/* Each practice role has its own URL and never changes the signed-in account. */}
+              <Route path="/demo/citizen" element={<CitizenFeed key="practice" />} />
+              <Route path="/demo/authority" element={<AuthorityDashboard practice />} />
               <Route path="/auth" element={<AuthPage />} />
 
               {/* Protected Routes - Citizen (No Navbar) */}

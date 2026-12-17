@@ -1,5 +1,3 @@
-import { authorityDemo } from '../utils/authority'
-import { demoToken } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -177,11 +175,7 @@ function AuthPage() {
         value={data[name]} onChange={citizen ? handleCitizenChange : handleAuthorityChange}/>
     </label>
   }
-  function demo() {
-    localStorage.setItem('user', JSON.stringify({username:'Demo ' + portal, role:portal, id:'local'}))
-    localStorage.setItem('token', citizen ? demoToken : authorityDemo)
-    navigate(citizen ? '/report' : '/dashboard')
-  }
+  function demo() { navigate("/demo/" + portal) }
   return <main className="access">
     <aside>
       <a href="/">≋ BlueSignal</a>
@@ -214,7 +208,7 @@ function AuthPage() {
         }}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</button>
         {!signup && <div className="try">
           <button type="button" disabled={busy} onClick={demo}>{citizen ? 'Try demo account →' : 'Try authority demo →'}</button>
-          <div>{citizen ? 'Practice on this browser. Demo reports stay private to this device.' : 'Explore a simulated Mumbai feed without accessing real citizen reports.'}</div>
+          <div>{citizen ? 'Share practice reports with the authority demo in this browser only.' : 'Review local practice reports alongside simulated Mumbai reports.'}</div>
         </div>}
       </form>
     </section>

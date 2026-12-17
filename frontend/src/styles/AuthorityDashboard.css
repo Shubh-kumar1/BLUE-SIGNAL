@@ -61,3 +61,11 @@
 .ops-track div {height:100%;border-radius:6px}
 @media(max-width:1050px){.ops-metrics section{padding:12px;flex-wrap:wrap}.ops-grid{grid-template-columns:minmax(0,1.5fr) minmax(305px,1fr)}.ops-charts{gap:8px}.ops-card header{padding:9px;gap:5px}}
 @media(max-width:850px){.ops-grid,.ops-charts{grid-template-columns:100%}.ops-metrics,.ops-controls{grid-template-columns:1fr 1fr}.ops-controls input{grid-column:1/-1}.ops-controls select{min-width:0}.ops nav{gap:10px;flex-wrap:wrap}.ops-card header{flex-wrap:wrap}.ops-tabs button{padding:7px}.ops-metrics section{gap:6px}.ops-metrics b{font-size:22px}}
+.ops-source {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ops-source span {margin-left:6px;font-size:13px}
+.ops-source button[aria-pressed=true],.ops-review button {background:#095dc9;color:white;border-color:#095dc9}
+.ops-review button:hover {background:#064694}
+.ops-list .ops-local {display:inline-block;margin-bottom:6px;color:#106856;background:#dbf6ee;padding:3px 8px;border-radius:6px;font-weight:650;text-transform:none}
+.ops-review {display:grid;gap:10px;margin:10px 0}
+.ops-review img {width:100%;height:auto;max-height:255px;object-fit:contain;border-radius:10px;background:#edf4f9}
+.ops-review strong {color:#076751}

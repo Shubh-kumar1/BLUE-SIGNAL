@@ -81,22 +81,23 @@ export default function CitizenFeed() {
   const queued = waiting.some(item => item.id === sent)
   return <main className="report-flow">
     <nav><Link to="/">≋ BlueSignal</Link>
-      {!demo && <Link to="/feed">Community feed</Link>}
+      {demo ? <a href="/demo/authority" target="_blank" rel="noopener">Open authority demo ↗</a> : <Link to="/feed">Community feed</Link>}
       <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
       <button onClick={() => {
+        if (demo && location.pathname.startsWith('/demo/')) return navigate('/auth')
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth')
-      }}>Sign out</button>
+      }}>{demo ? 'Exit demo' : 'Sign out'}</button>
     </nav>
     <div className="rf-row rf-intro">
       <div><small>{demo ? 'DEMO WORKSPACE' : 'CITIZEN WORKSPACE'}</small>
-        <h1>{sent ? (queued ? 'Report saved on this device' : demo ? 'Practice complete' : delivered === sent ? 'Report sent' : 'Check report status') : 'Report flooding'}</h1>
+        <h1>{sent ? (queued ? 'Report saved on this device' : demo ? 'Practice report saved' : delivered === sent ? 'Report sent' : 'Check report status') : 'Report flooding'}</h1>
       </div>
       <span className={online ? 'connected' : 'disconnected'}>{online ? '● Online' : '● Offline'}</span>
     </div>
     <div className="rf-notice" role="status">
-      {demo ? 'Demo mode · Nothing is published. Anyone using the demo in this browser can see saved practice reports.' :
+      {demo ? 'Demo mode · Nothing is published. The authority demo in this browser can review your photo and location.' :
         !online || waiting.length ? 'Saved reports send automatically when you’re online with BlueSignal open and signed in.' :
         'Share local conditions with the community. This form does not dispatch emergency help.'}
     </div>
@@ -127,7 +128,7 @@ export default function CitizenFeed() {
           <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin, details and photo.'}</div>
           {error && <div role="alert">{error}</div>}
           <button className="rf-send" disabled={sending || preparing} type="submit">
-            {sending ? 'Saving…' : !online ? 'Save offline' : demo ? 'Try sending report →' : 'Send flood report →'}
+            {sending ? 'Saving…' : !online ? 'Save offline' : demo ? 'Send to authority demo →' : 'Send flood report →'}
           </button>
         </section>
       </fieldset>

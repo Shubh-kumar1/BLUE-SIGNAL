@@ -33,7 +33,7 @@ export function useReports(account) {
   return { items, online, failed, delivered }
 }
 
-function Thumbnail({ file }) {
+export function Thumbnail({ file }) {
   const [url, setUrl] = useState('')
   useEffect(() => {
     const src = URL.createObjectURL(file)
@@ -60,7 +60,7 @@ export default function Outbox({ items, online, demo }) {
         <div>{item.fields.description}</div>
         <small>{new Date(item.time).toLocaleString()} · {item.fields.latitude}, {item.fields.longitude}</small>
       </div>
-      <b>{item.state === 'practice' ? 'Demo complete' :
+      <b aria-live="polite">{item.state === 'practice' ? (item.verifiedAt ? 'Verified by authority' : 'Awaiting verification') :
         item.state === 'login' ? <Link to="/auth">Sign in again</Link> :
         item.state === 'blocked' ? 'Upload rejected' : online ? 'Waiting for confirmation' : 'Saved offline'}</b>
       <button onClick={() => {

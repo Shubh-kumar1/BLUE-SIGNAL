@@ -1,3 +1,5 @@
+import { Thumbnail } from '../components/Outbox'
+import { verifyPractice } from '../utils/outbox'
 import React, { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../api/api'
@@ -21,27 +23,51 @@ function Chart({ title, rows, group, palette }) {
   </section>
 }
 
+function PracticeReview({ row }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function verify() {
+    setBusy(true)
+    try {
+      await verifyPractice(row.id)
+    } catch {
+      setError('Could not verify this practice report. Reopen the dashboard and check it is still available.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return <div className="ops-review">
+    {row.image && <Thumbnail file={row.image}/>}
+    <small>Citizen demo · {new Date(row.createdAt).toLocaleString()}</small>
+    {verified(row) ? <strong role="status">✓ Verified in demo</strong> :
+      <button disabled={busy} onClick={verify}>{busy ? 'Verifying…' : 'Verify report'}</button>}
+    {error && <div role="alert">{error}</div>}
+  </div>
+}
+
 function Reports({ active, rows, select, demo, ready }) {
   const [limit, setLimit] = useState(60)
   return <section className="ops-card ops-feed">
-    <header><h2>{active ? 'Report details' : demo ? 'Simulated feed' : 'Live reports'}</h2>
+    <header><h2>{active ? 'Report details' : demo ? 'Demo reports' : 'Live reports'}</h2>
       {active ? <button onClick={() => select(null)}>Back to list</button> : <b>{ready ? rows.length : '—'}</b>}
     </header>
     {active ? <div className="ops-details" key={active.id}>
-      <small>#{active.id} · {verified(active) ? 'Verified' : active.status || 'Unverified'}</small>
+      <small>#{String(active.id).slice(0,8)} · {verified(active) ? 'Verified' : active.status || 'Unverified'}</small>
       <h3>{active.title}</h3>
       <strong>{active.location_name || 'Unnamed location'}</strong>
-      <p>{located(active) ? active.latitude.toFixed(5) + ', ' + active.longitude.toFixed(5) : 'No coordinates supplied'}</p>
+      <p>{located(active) ? active.latitude.toFixed(6) + ', ' + active.longitude.toFixed(6) : 'No coordinates supplied'}</p>
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
       <p>{active.description}</p>
+      {demo && active.local && <PracticeReview row={active}/> }
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
     </div> : <div className="ops-list">
       {!ready ? <div>Waiting for report data…</div> : !rows.length && <div>No reports match this view.</div>}
       {rows.slice(0,limit).map(row => <button key={row.id} onClick={() => select(row)}>
+        {row.local && <small className="ops-local">Citizen demo{row.image && " · Photo"}</small>}
         <span><strong>{row.title || 'Flood report'}</strong>
           <b style={{color:colors[urgency(row)]}}>{urgency(row)}</b></span>
-        <span>{row.location_name || 'Unnamed location'} · #{row.id}
+        <span>{row.location_name || 'Unnamed location'} · #{String(row.id).slice(0,8)}
           <small>{verified(row) ? '✓ Verified' : row.status || 'Unverified'}</small></span>
       </button>)}
       {rows.length > limit && <button onClick={() => setLimit(limit+60)}>Show more reports</button>}
@@ -49,22 +75,23 @@ function Reports({ active, rows, select, demo, ready }) {
   </section>
 }
 
-export default function AuthorityDashboard() {
+export default function AuthorityDashboard({ practice = false }) {
   const navigate = useNavigate()
-  const demo = localStorage.getItem('token') === authorityDemo
+  const demo = practice || localStorage.getItem('token') === authorityDemo
   const { rows, status, updated } = useAuthorityFeed(demo)
+  const [mine, setMine] = useState(false)
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('')
   const [review, setReview] = useState('')
   const [selected, setSelected] = useState(null)
   const select = row => setSelected(row?.id ?? null)
   const filtered = useMemo(() => (rows || []).filter(row =>
-    (!level || urgency(row) === level) &&
+    (!mine || row.local) && (!level || urgency(row) === level) &&
     (!review || verified(row) === (review === 'verified')) &&
     [row.title,row.location_name,row.flood_type,row.id].join(' ').toLowerCase().includes(query.toLowerCase().trim())
-  ), [rows,query,level,review])
+  ), [rows,query,level,review,mine])
   const active = filtered.find(row => row.id === selected)
-  const filterKey = JSON.stringify([query,level,review])
+  const filterKey = JSON.stringify([query,level,review,mine,rows?.find(row => row.local)?.id])
   const metrics = [
     ['Reports',filtered.length,'#125fc8'],
     ['High urgency',filtered.filter(r => urgency(r) === 'High').length,'#c43346'],
@@ -78,9 +105,14 @@ export default function AuthorityDashboard() {
       window.open(API_BASE_URL + '/api/auth/authority/reports/export?' + params, '_blank', 'noopener')
       return
     }
-    const fields = Object.keys(rows[0])
-    const data = format === 'json' ? JSON.stringify(rows,null,2) :
-      [fields.join(','), ...rows.map(r => fields.map(k => JSON.stringify(r[k])).join(','))].join('\n')
+    const fields = ['id','title','description','location_name','latitude','longitude','status','urgency_level','flood_type','local','createdAt']
+    const records = rows.map(row => Object.fromEntries(fields.map(key => [key, row[key] ?? null])))
+    const quote = value => {
+      const str = String(value ?? '').replace(/"/g,'""')
+      return '"' + (/^\s*[=+@-]/.test(str) && typeof value === 'string' ? "'" : '') + str + '"'
+    }
+    const data = format === 'json' ? JSON.stringify(records,null,2) :
+      [fields.join(','), ...records.map(r => fields.map(k => quote(r[k])).join(','))].join('\n')
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([data], {type:'text/plain'}))
     link.download = 'simulated-reports.' + format
@@ -90,19 +122,21 @@ export default function AuthorityDashboard() {
 
   return <main className="ops">
     <nav><Link to="/">≋ BlueSignal</Link><span>Authority</span>
+      {demo && <a href="/demo/citizen" target="_blank" rel="noopener">Open citizen demo ↗</a>}
       <a href="#monitor">Overview</a><a href="#analytics">Analytics</a>
       <button onClick={() => {
+        if (practice) return navigate('/auth?portal=authority')
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth?portal=authority')
-      }}>Sign out</button>
+      }}>{demo ? 'Exit demo' : 'Sign out'}</button>
     </nav>
     <div className="ops-body" id="monitor">
       <div className="ops-title">
         <div><h1>Flood monitoring</h1>
           <div role="status">
             <strong className={'ops-status ' + status.toLowerCase()}>{status === 'Sign in again' ? <Link to="/auth?portal=authority">{status}</Link> : '● ' + status}</strong>
-            {demo ? ' Fictional Mumbai reports · New sample every 20 seconds' :
+            {demo ? ' Local citizen reports and simulated Mumbai data' :
               status === 'Polling' ? ' Stream unavailable · Refreshing every 30 seconds' :
               status === 'Disconnected' || status === 'Reconnecting' ? ' Data may be outdated' : ''}
             {updated && ' · Updated ' + updated.toLocaleTimeString()}
@@ -121,8 +155,13 @@ export default function AuthorityDashboard() {
           <option value="">All verification states</option>
           <option value="verified">Verified</option><option value="other">Unverified</option>
         </select>
-        <button onClick={() => { setLevel(''); setQuery(''); setReview(''); select(null) }}>Reset</button>
+        <button onClick={() => { setMine(false); setLevel(''); setQuery(''); setReview(''); select(null) }}>Reset</button>
       </div>
+      {demo && <div className="ops-source">
+        <button aria-pressed={!mine} onClick={() => { setMine(false); select(null) }}>All demo reports</button>
+        <button aria-pressed={mine} onClick={() => { setMine(true); select(null) }}>Citizen submissions ({rows?.filter(r => r.local).length || 0})</button>
+        <span>Open a citizen submission to review its location, photo and verification status.</span>
+      </div>}
       <div className="ops-metrics">
         {metrics.map(([name,n,color]) => <section className="ops-card" key={name} style={{'--accent':color}}>
           <span>{name}</span><b>{rows ? n : '—'}</b>

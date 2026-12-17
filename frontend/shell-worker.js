@@ -14,7 +14,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || url.origin !== location.origin) return
-  if (event.request.mode === 'navigate' && /^\/(report|feed|auth)?\/?$/.test(url.pathname)) {
+  if (event.request.mode === 'navigate' && /^\/(report|feed|auth|demo\/(citizen|authority))?\/?$/.test(url.pathname)) {
     event.respondWith(fetch(event.request).catch(() => caches.match('/index.html')))
   } else if (assets.includes(url.pathname)) {
     event.respondWith(caches.match(url.pathname).then(hit => hit || fetch(event.request)))

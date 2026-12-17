@@ -5,6 +5,7 @@ export const endpoint = API_BASE_URL + '/api/auth/citizen/posts'
 export const demoToken = 'bluesignal-local-demo'
 export const isDemo = () => localStorage.getItem('token') === demoToken
 export function owner() {
+  if (/^\/demo\/(citizen|authority)\/?$/.test(location.pathname)) return 'demo'
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   if (!localStorage.getItem('token') || user?.role !== 'citizen') return null
   if (isDemo()) return 'demo'
@@ -126,6 +127,7 @@ export function sync(manual = false) {
 export function watchOutbox() {
   const retry = () => sync()
   window.addEventListener('storage', event => {
+    if (location.pathname.startsWith('/demo/')) return
     if (event.key === 'user' || event.key === 'token' || event.key === null) location.reload()
   })
   window.addEventListener('online', retry)
@@ -133,4 +135,24 @@ export function watchOutbox() {
   window.addEventListener('pageshow', retry)
   setInterval(retry, 45000)
   retry()
+}
+
+// Verification changes the same practice record the citizen sees. A deleted
+// record must never be recreated by a stale dashboard tab.
+export function verifyPractice(id) {
+  return exclusive(async () => {
+    await store('readwrite', reports => {
+      const request = reports.get(id)
+      request.onsuccess = () => {
+        const item = request.result
+        if (!item || item.owner !== 'demo' || item.state !== 'practice') {
+          reports.transaction.abort()
+          return
+        }
+        if (!item.verifiedAt) reports.put({ ...item, verifiedAt: Date.now() })
+      }
+      return request
+    })
+    notify()
+  })
 }
