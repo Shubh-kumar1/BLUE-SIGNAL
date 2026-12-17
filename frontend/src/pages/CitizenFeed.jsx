@@ -1,13 +1,14 @@
 import React, { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { API_BASE_URL } from '../api/api'
+import { endpoint, owner, save } from '../utils/outbox'
+import Outbox, { useReports } from '../components/Outbox'
 import LocationPicker from '../components/LocationPicker'
 import PhotoPicker from '../components/PhotoPicker'
 import '../styles/CitizenFeed.css'
 
 const types = ['Water on road', 'Road blocked', 'Building flooded', 'River overflow']
-const endpoint = API_BASE_URL + '/api/auth/citizen/posts'
+
 const headers = () => ({ Authorization: 'Bearer ' + localStorage.getItem('token') })
 
 function History() {
@@ -36,6 +37,10 @@ function History() {
 
 export default function CitizenFeed() {
   const navigate = useNavigate()
+  const [account] = useState(owner)
+  const demo = account === 'demo'
+  const { items, online, failed, delivered } = useReports(account)
+  const waiting = items.filter(item => item.state !== 'practice')
   const lock = useRef(false)
   const [point, setPoint] = useState(null)
   const [type, setType] = useState('')
@@ -55,70 +60,79 @@ export default function CitizenFeed() {
     lock.current = true
     setSending(true)
     setError('')
-    const body = new FormData()
-    body.append('title', type || 'Flood report')
-    body.append('description', description || type)
-    body.append('latitude', point[0].toFixed(6))
-    body.append('longitude', point[1].toFixed(6))
-    body.append('location_name', landmark.value.trim() || 'Pinned location')
-    if (photo) body.append('image', photo)
     try {
-      await axios.post(endpoint, body, { headers: headers(), timeout: 90000 })
-      setSent(true)
+      const id = await save(account, {
+        title: type || 'Flood report',
+        description: description || type,
+        latitude: point[0].toFixed(6),
+        longitude: point[1].toFixed(6),
+        location_name: landmark.value.trim() || 'Pinned location'
+      }, photo)
+      setSent(id)
       window.scrollTo(0, 0)
-    } catch (err) {
-      const message = err.response?.data?.error
-      setError(!err.response ? 'Delivery uncertain. Check My reports before trying again.' :
-        err.response.status === 401 ? 'Session expired. Sign in again to report.' :
-        typeof message === 'string' ? message : 'Could not send your report. Please retry.')
+    } catch {
+      setError('Could not save. Check browser storage and your signed-in account. Your form is still here.')
     } finally {
       lock.current = false
       setSending(false)
     }
   }
 
+  const queued = waiting.some(item => item.id === sent)
   return <main className="report-flow">
-    <nav><Link to="/">≋ BlueSignal</Link><Link to="/feed">Community feed</Link>
+    <nav><Link to="/">≋ BlueSignal</Link>
+      {!demo && <Link to="/feed">Community feed</Link>}
+      <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
       <button onClick={() => {
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth')
       }}>Sign out</button>
     </nav>
+    <div className="rf-row rf-intro">
+      <div><small>{demo ? 'DEMO WORKSPACE' : 'CITIZEN WORKSPACE'}</small>
+        <h1>{sent ? (queued ? 'Report saved on this device' : demo ? 'Practice complete' : delivered === sent ? 'Report sent' : 'Check report status') : 'Report flooding'}</h1>
+      </div>
+      <span className={online ? 'connected' : 'disconnected'}>{online ? '● Online' : '● Offline'}</span>
+    </div>
+    <div className="rf-notice" role="status">
+      {demo ? 'Demo mode · Nothing is published. Anyone using the demo in this browser can see saved practice reports.' :
+        !online || waiting.length ? 'Saved reports send automatically when you’re online with BlueSignal open and signed in.' :
+        'Share local conditions with the community. This form does not dispatch emergency help.'}
+    </div>
+    {failed && <div role="alert">Browser storage unavailable. Check site permissions before reporting.</div>}
     {sent ? <section className="rf-panel rf-success" role="status">
-      <h1>Report sent</h1>
-      <div>Thanks for sharing what you saw. Check My reports for its status.</div>
-      <Link to="/feed">View community feed →</Link>
+      {queued && <div>Awaiting confirmation. Check the queue below before leaving.</div>}
+      {!demo && <Link to="/feed">View community feed →</Link>}
       <button onClick={() => {
         setType('')
         setPhoto(null)
         setPoint(null)
         setSent(false)
       }}>Report another flood</button>
-    </section> : <>
-      <h1>Report flooding</h1>
-      <div>This is a community report. It won’t dispatch emergency help.</div>
-      <form onSubmit={submit}>
-        <fieldset disabled={sending}>
-          <LocationPicker point={point} onChange={next => { setPoint(next); setError('') }}/>
-          <section className="rf-panel">
-            <h2>What do you see?</h2>
-            <div>Choose one or add a description.</div>
-            <div className="rf-choices">
-              {types.map(item => <button key={item} type="button" aria-pressed={type === item}
-                onClick={() => { setType(item === type ? '' : item); setError('') }}>{item}</button>)}
-            </div>
-            <label>Details
-              <textarea name="notes" rows="2" maxLength="2000" placeholder="Water is rising near the bus stop…" onChange={() => setError('')}/>
-            </label>
-            <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>
-            <div>Your location pin, details and photo may be visible to the community.</div>
-            {error && <div role="alert">{error}</div>}
-            <button className="rf-send" disabled={sending || preparing} type="submit">{sending ? 'Sending…' : 'Send flood report →'}</button>
-          </section>
-        </fieldset>
-      </form>
-    </>}
-    <History/>
+    </section> : <form onSubmit={submit}>
+      <fieldset disabled={sending}>
+        <LocationPicker point={point} onChange={next => { setPoint(next); setError('') }}/>
+        <section className="rf-panel">
+          <h2>What do you see?</h2>
+          <div>Choose one or describe the flooding below.</div>
+          <div className="rf-choices">
+            {types.map(item => <button key={item} type="button" aria-pressed={type === item}
+              onClick={() => { setType(item === type ? '' : item); setError('') }}>{item}</button>)}
+          </div>
+          <label>Details
+            <textarea name="notes" rows="3" maxLength="2000" placeholder="Water is rising near the bus stop…" onChange={() => setError('')}/>
+          </label>
+          <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>
+          <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin, details and photo.'}</div>
+          {error && <div role="alert">{error}</div>}
+          <button className="rf-send" disabled={sending || preparing} type="submit">
+            {sending ? 'Saving…' : !online ? 'Save offline' : demo ? 'Try sending report →' : 'Send flood report →'}
+          </button>
+        </section>
+      </fieldset>
+    </form>}
+    <Outbox {...{items, online, demo}}/>
+    {!demo && <History/>}
   </main>
 }

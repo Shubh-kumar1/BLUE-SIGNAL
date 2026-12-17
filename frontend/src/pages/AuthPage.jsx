@@ -1,3 +1,4 @@
+import { demoToken } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -12,11 +13,7 @@ import '../styles/AuthPage.css'
 
 function AuthPage() {
   const navigate = useNavigate()
-  const demoUsername = import.meta.env.VITE_DEMO_AUTH_USERNAME
-  const demoPassword = import.meta.env.VITE_DEMO_AUTH_PASSWORD
-  const demoCredentialsConfigured = Boolean(demoUsername && demoPassword)
-  
-  // Citizen form state
+  const [portal, setPortal] = useState('citizen')
   const [citizenMode, setCitizenMode] = useState('login') // 'login' or 'signup'
   const [citizenData, setCitizenData] = useState({
     username: '',
@@ -167,290 +164,55 @@ function AuthPage() {
     }
   }
 
-  return (
-    <div className="auth-page">
-      <div className="auth-split-container">
-        {/* Citizen Portal - Left Side */}
-        <div className="auth-panel citizen-panel">
-          <div className="auth-panel-content">
-            <div className="panel-header">
-              <div className="panel-icon">[Icon]</div>
-              <h2 className="panel-title">Citizen Portal</h2>
-              <p className="panel-subtitle">Submit flood reports and help your city stay safe</p>
-            </div>
-
-            {errors.citizen && <div className="error-message" role="alert" aria-live="assertive">{errors.citizen}</div>}
-
-            <div className="mode-toggle">
-              <button
-                className={citizenMode === 'login' ? 'active' : ''}
-                onClick={() => {
-                  setCitizenMode('login')
-                  setErrors((current) => ({ ...current, citizen: '' }))
-                }}
-                disabled={loading.citizen}
-              >
-                Login
-              </button>
-              <button
-                className={citizenMode === 'signup' ? 'active' : ''}
-                onClick={() => {
-                  setCitizenMode('signup')
-                  setErrors((current) => ({ ...current, citizen: '' }))
-                }}
-                disabled={loading.citizen}
-              >
-                Signup
-              </button>
-            </div>
-
-            <form onSubmit={handleCitizenSubmit} className="auth-form">
-              {citizenMode === 'signup' && (
-                <div className="form-group">
-                  <label>Full Name</label>
-                  <input
-                    type="text"
-                    name="full_name"
-                    value={citizenData.full_name}
-                    onChange={handleCitizenChange}
-                    placeholder="John Doe"
-                    required={citizenMode === 'signup'}
-                  />
-                </div>
-              )}
-
-              <div className="form-group">
-                <label>Username</label>
-                <input
-                  type="text"
-                  name="username"
-                  value={citizenData.username}
-                  onChange={handleCitizenChange}
-                  placeholder="johndoe"
-                  required
-                />
-              </div>
-
-              {citizenMode === 'signup' && (
-                <div className="form-group">
-                  <label>Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={citizenData.email}
-                    onChange={handleCitizenChange}
-                    placeholder="john@example.com"
-                    required={citizenMode === 'signup'}
-                  />
-                </div>
-              )}
-
-              <div className="form-group">
-                <label>Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  value={citizenData.password}
-                  onChange={handleCitizenChange}
-                  placeholder="••••••••"
-                  required
-                  minLength="6"
-                />
-              </div>
-
-              {citizenMode === 'signup' && (
-                <div className="form-group">
-                  <label>Location (Optional)</label>
-                  <input
-                    type="text"
-                    name="location"
-                    value={citizenData.location}
-                    onChange={handleCitizenChange}
-                    placeholder="Mumbai, Maharashtra"
-                  />
-                </div>
-              )}
-
-              <button type="submit" className="submit-btn" disabled={loading.citizen}>
-                {loading.citizen ? (
-                  <><span className="spinner" aria-hidden="true"></span> {citizenMode === 'login' ? 'Connecting...' : 'Creating account...'}</>
-                ) : (
-                  citizenMode === 'login' ? 'Login as Citizen' : 'Create Citizen Account'
-                )}
-              </button>
-              {loading.citizen && slowAuth.citizen && (
-                <p className="auth-wait-message" role="status">
-                  The server may be starting up. This can take up to a minute.
-                </p>
-              )}
-            </form>
-
-            <div className="panel-footer">
-              <p className="info-text">
-                Report floods in your area<br/>
-                Upload photos and videos<br/>
-                Help authorities respond faster
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Authority Portal - Right Side */}
-        <div className="auth-panel authority-panel">
-          <div className="auth-panel-content">
-            <div className="panel-header">
-              <div className="panel-icon">[Icon]</div>
-              <h2 className="panel-title">Authority Portal</h2>
-              <p className="panel-subtitle">Monitor verified flood alerts and take timely action</p>
-            </div>
-
-            {errors.authority && <div className="error-message" role="alert" aria-live="assertive">{errors.authority}</div>}
-
-            <div className="mode-toggle">
-              <button
-                className={authorityMode === 'login' ? 'active' : ''}
-                onClick={() => {
-                  setAuthorityMode('login')
-                  setErrors((current) => ({ ...current, authority: '' }))
-                }}
-                disabled={loading.authority}
-              >
-                Login
-              </button>
-              <button
-                className={authorityMode === 'signup' ? 'active' : ''}
-                onClick={() => {
-                  setAuthorityMode('signup')
-                  setErrors((current) => ({ ...current, authority: '' }))
-                }}
-                disabled={loading.authority}
-              >
-                Signup
-              </button>
-            </div>
-
-            <form onSubmit={handleAuthoritySubmit} className="auth-form">
-              {authorityMode === 'signup' && (
-                <div className="form-group">
-                  <label>Organization Name</label>
-                  <input
-                    type="text"
-                    name="organization"
-                    value={authorityData.organization}
-                    onChange={handleAuthorityChange}
-                    placeholder="Municipal Corporation"
-                    required={authorityMode === 'signup'}
-                  />
-                </div>
-              )}
-
-              <div className="form-group">
-                <label>Username</label>
-                <input
-                  type="text"
-                  name="username"
-                  value={authorityData.username}
-                  onChange={handleAuthorityChange}
-                  placeholder="admin_mumbai"
-                  required
-                />
-              </div>
-
-              {authorityMode === 'signup' && (
-                <div className="form-group">
-                  <label>Official Email</label>
-                  <input
-                    type="email"
-                    name="official_email"
-                    value={authorityData.official_email}
-                    onChange={handleAuthorityChange}
-                    placeholder="admin@municipal.gov.in"
-                    required={authorityMode === 'signup'}
-                  />
-                </div>
-              )}
-
-              {authorityMode === 'signup' && (
-                <div className="form-group">
-                  <label>Invitation Token</label>
-                  <input
-                    type="password"
-                    name="registration_token"
-                    value={authorityData.registration_token}
-                    onChange={handleAuthorityChange}
-                    autoComplete="off"
-                    required
-                  />
-                </div>
-              )}
-
-              <div className="form-group">
-                <label>Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  value={authorityData.password}
-                  onChange={handleAuthorityChange}
-                  placeholder="••••••••"
-                  required
-                  minLength="6"
-                />
-              </div>
-
-              <button type="submit" className="submit-btn" disabled={loading.authority}>
-                {loading.authority ? (
-                  <><span className="spinner" aria-hidden="true"></span> {authorityMode === 'login' ? 'Connecting...' : 'Creating account...'}</>
-                ) : (
-                  authorityMode === 'login' ? 'Login as Authority' : 'Register Authority Account'
-                )}
-              </button>
-              {loading.authority && slowAuth.authority && (
-                <p className="auth-wait-message" role="status">
-                  The server may be starting up. This can take up to a minute.
-                </p>
-              )}
-            </form>
-
-            <div className="panel-footer">
-              <p className="info-text">
-                🔸 Access live flood hotspot map<br/>
-                🔸 View verified citizen reports<br/>
-                🔸 Download structured data logs
-              </p>
-            </div>
-
-            {authorityMode === 'login' && demoCredentialsConfigured && (
-              <div className="demo-credentials">
-                <p className="demo-title">Demo Account:</p>
-                <p>Username: <code>{demoUsername}</code></p>
-                <button
-                  type="button"
-                  className="demo-fill-btn"
-                  onClick={() => {
-                    setAuthorityData((current) => ({
-                      ...current,
-                      username: demoUsername,
-                      password: demoPassword
-                    }))
-                    setErrors((current) => ({ ...current, authority: '' }))
-                  }}
-                >
-                  Fill demo credentials
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
+  const citizen = portal === 'citizen'
+  const mode = citizen ? citizenMode : authorityMode
+  const signup = mode === 'signup'
+  const data = citizen ? citizenData : authorityData
+  const busy = loading.authority || loading.citizen
+  function field(name, label, type = 'text', autoComplete) {
+    return <label>{label}
+      <input name={name} type={type} autoComplete={autoComplete} required
+        minLength={type === 'password' && signup ? 6 : 1}
+        value={data[name]} onChange={citizen ? handleCitizenChange : handleAuthorityChange}/>
+    </label>
+  }
+  function demo() {
+    localStorage.setItem('user', JSON.stringify({username:'Demo citizen', role:'citizen', id:'local'}))
+    localStorage.setItem('token', demoToken)
+    navigate('/report')
+  }
+  return <main className="access">
+    <aside>
+      <a href="/">≋ BlueSignal</a>
+      <div><small>COMMUNITY FLOOD REPORTING</small>
+        <h1>See flooding?<br/>Put it on the map.</h1>
+        <p>Mark the location, add a photo and share what you see. If your connection drops, your report stays on this device until it can send.</p>
       </div>
-
-      {/* Back to Home Link */}
-      <div className="back-to-home">
-        <button onClick={() => navigate('/')} className="back-btn">
-          ← Back to Home
-        </button>
-      </div>
-    </div>
-  )
+      <span>01 &nbsp; Pin location　 /　 02 &nbsp; Add details　 /　 03 &nbsp; Send</span>
+    </aside>
+    <section>
+      <form onSubmit={citizen ? handleCitizenSubmit : handleAuthoritySubmit}>
+        <h2>{signup ? 'Create an account' : 'Welcome back'}</h2>
+        <div className="portals">{['citizen','authority'].map(role =>
+          <button type="button" key={role} disabled={busy} aria-pressed={portal === role}
+            onClick={() => setPortal(role)}>{role === 'citizen' ? 'Citizen' : 'Authority'}</button>)}</div>
+        {signup && (citizen ? field('full_name','Full name') : field('organization','Organisation'))}
+        {signup && field(citizen ? 'email' : 'official_email',citizen ? 'Email' : 'Official email','email','email')}
+        {field('username','Username','text','username')}
+        {field('password','Password','password',signup ? 'new-password' : 'current-password')}
+        {signup && !citizen && field('registration_token','Authority registration token','password')}
+        {errors[portal] && <div role="alert">{errors[portal]}</div>}
+        <button className="primary" disabled={busy}>{busy ? (slowAuth[portal] ? 'Waiting for server…' : 'Please wait…') : signup ? 'Create account' : 'Sign in →'}</button>
+        <button type="button" disabled={busy} onClick={() => {
+          (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
+          setErrors({citizen:'',authority:''})
+        }}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</button>
+        {citizen && !signup && <div className="try">
+          <button type="button" disabled={busy} onClick={demo}>Try demo account →</button>
+          <div>Practice on this browser. Demo reports stay private to this device.</div>
+        </div>}
+      </form>
+    </section>
+  </main>
 }
-
 export default AuthPage

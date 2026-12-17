@@ -70,3 +70,13 @@ All styles are in `src/styles/` directory.
 
 See main README for complete project documentation.
 
+
+## Desktop offline reporting
+
+Open the production site online once and sign in as a citizen. The service worker caches the web interface only. Street tiles require an internet connection. Browser geolocation requires permission and may not return a fix offline.
+
+Saved reports live in IndexedDB in the same browser profile. Keep the site data and return with the same account. The app retries on reconnect, focus, page launch and periodically while open. A closed browser resumes on next launch. If authentication expires, sign in again. A lost response is reconciled against report history before retrying. The server does not yet enforce unique request IDs, so exact-once delivery is not guaranteed.
+
+Choose **Try demo account** on the sign-in page to practice locally. Demo photos remain accessible to other people using this browser profile until deleted.
+
+For the desktop regression check, use Chrome and install playwright-core locally with npm install --no-save --package-lock=false playwright-core. Build with npm run build and run npm run preview -- --host localhost --port 4191 --strictPort. In another terminal run node checks/offline.cjs. The check intercepts API traffic and tests an offline reload, photo and GPS persistence, account isolation and reconnection.

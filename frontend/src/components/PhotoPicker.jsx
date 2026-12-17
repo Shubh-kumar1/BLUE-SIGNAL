@@ -34,10 +34,15 @@ export default function PhotoPicker({ photo, setPhoto, preparing, setPreparing }
     return () => URL.revokeObjectURL(url)
   }, [photo])
 
-  async function choose(e) {
+  const [dragging, setDragging] = useState(false)
+  function choose(e) {
     const file = e.target.files[0]
     e.target.value = ''
-    if (!file) return
+    prepare(file)
+  }
+  async function prepare(file) {
+    if (!file || preparing) return
+    if (!file.type.startsWith('image/')) return setError('Choose an image file.')
     if (file.size > 25 * 1024 * 1024) return setError('Choose a photo under 25 MB.')
     setPreparing(true)
     setError('')
@@ -56,9 +61,23 @@ export default function PhotoPicker({ photo, setPhoto, preparing, setPreparing }
       <img src={preview || undefined} alt="Selected flood photo"/>
       <button type="button" disabled={preparing} onClick={() => setPhoto(null)}>Remove</button>
     </div>}
-    <div className="rf-choices">
+    <div className={'rf-drop' + (dragging ? ' dragging' : '')}
+      onDragOver={e => { e.preventDefault(); setDragging(true) }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={e => {
+        e.preventDefault()
+        setDragging(false)
+        if (!e.currentTarget.closest('fieldset').disabled) prepare(e.dataTransfer.files[0])
+      }}>
+      <svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/>
+        <path d="m3 18 5-5 3 3 5-6 6 7"/>
+      </svg>
+      <span>Drop a photo here or choose a file</span>
+      <div className="rf-choices">
       <label>Take photo<input type="file" accept="image/*" capture="environment" disabled={preparing} onChange={choose}/></label>
       <label>Upload photo<input type="file" accept="image/*" disabled={preparing} onChange={choose}/></label>
+    </div>
     </div>
     {preparing && <span role="status">Preparing photo…</span>}
     {error && <div role="alert">{error}</div>}

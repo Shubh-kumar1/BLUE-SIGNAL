@@ -23,6 +23,12 @@ export default function LocationPicker({ point, onChange }) {
   const [offline, setOffline] = useState(false)
   useEffect(() => () => { request.current++ }, [])
 
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.current?.invalidateSize())
+    if (map.current) observer.observe(map.current.getContainer())
+    return () => observer.disconnect()
+  }, [])
+
   function place({ lat, lng }) {
     request.current++
     setFinding(false)
@@ -35,7 +41,7 @@ export default function LocationPicker({ point, onChange }) {
     const fallback = () => {
       if (id !== request.current) return
       setFinding(false)
-      setMessage('GPS unavailable. Zoom in and tap the flood location.')
+      setMessage('GPS unavailable. Click the map to set a location.')
     }
     if (!navigator.geolocation) return fallback()
     setFinding(true)
@@ -51,13 +57,13 @@ export default function LocationPicker({ point, onChange }) {
   }
 
   return <section className="rf-panel">
-    <h2>Where is the flooding?</h2>
+    <div className="rf-row map-heading"><h2>Where is the flooding?</h2>
     <button className="rf-gps" type="button" onClick={locate} disabled={finding}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4"/>
       </svg>{finding ? 'Finding your location…' : 'Use my location'}
-    </button>
-    <div role="status">{message || 'Or zoom in and tap the map to drop a pin.'}</div>
+    </button></div>
+    <div role="status">{message || 'Click the map to drop a pin or use your location.'}</div>
     <MapContainer ref={map} className="rf-map" center={[21,79]} zoom={4} minZoom={2}
       scrollWheelZoom={false} maxBounds={[[-85,-180],[85,180]]}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19}

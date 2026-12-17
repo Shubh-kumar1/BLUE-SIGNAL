@@ -108,7 +108,7 @@ function HomeFeed() {
   const getScoreColor = (score) => {
     if (score > 0) return '#4CAF50' // Green
     if (score < 0) return '#F44336' // Red
-    return '#FFFCEF' // Neutral
+    return '#164c75' // Neutral
   }
 
   if (loading) {
@@ -123,10 +123,10 @@ function HomeFeed() {
     <div className="home-feed">
       {/* Minimal Header for Citizens */}
       <div className="citizen-header">
-        <h1 className="header-title">Flood Reports</h1>
+        <h1 className="header-title">Community reports</h1>
         <div className="header-actions">
           <button onClick={() => navigate('/report')} className="header-btn report-btn">
-            Submit Report
+            Report flooding
           </button>
           <button onClick={() => navigate(`/profile/${user.username}`)} className="header-btn profile-btn">
             My Profile
@@ -162,7 +162,7 @@ function HomeFeed() {
               <div className="post-header">
                 <span 
                   className="username"
-                  style={{ color: post.authenticity_score < 0 ? '#F44336' : '#FFFCEF' }}
+                  style={{ color: post.authenticity_score < 0 ? '#F44336' : '#164c75' }}
                   onClick={() => handleUserClick(post.username)}
                 >
                   u/{post.username}

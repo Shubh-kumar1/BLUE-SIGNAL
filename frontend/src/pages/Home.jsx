@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { isDemo } from '../utils/outbox'
 import FloodMap from '../components/FloodMap'
 import '../styles/Home.css'
 
@@ -13,16 +14,16 @@ export default function Home() {
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   return <main className="landing">
     <header><strong><span>≋</span> BlueSignal</strong>
-      <div>{user && <button onClick={() => { localStorage.removeItem("user"); localStorage.removeItem("token"); window.location.reload() }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : '/feed'}>
-        {!user ? 'Sign in' : user.role === 'authority' ? 'Dashboard' : 'My feed'} ↗
+      <div>{user && <button onClick={() => { localStorage.removeItem("user"); localStorage.removeItem("token"); window.location.reload() }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : isDemo() ? '/report' : '/feed'}>
+        {!user ? 'Sign in' : user.role === 'authority' ? 'Dashboard' : isDemo() ? 'Practice' : 'My feed'} ↗
       </Link></div></header>
     <div className="overview">
       <section className="intro">
         <small>COMMUNITY FLOOD MONITORING</small>
         <h1>Flood reports,<br/><em>street by street.</em></h1>
-        <p>Share what you see in your neighbourhood. A photo, location and short description help local teams understand where water is rising.</p>
+        <p>Pin the flooding, add a photo and share what you see. Lose your connection? Save your report offline and send it when you reconnect.</p>
         <Link to={user?.role === 'authority' ? '/dashboard' : user ? '/report' : '/auth'}>
-          {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>
+          {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>{!user && <Link className="tour" to="/auth">Try the demo</Link>}
       </section>
       <section className="sample">
         <small>MUMBAI &nbsp; / &nbsp; INTERACTIVE DEMO</small>

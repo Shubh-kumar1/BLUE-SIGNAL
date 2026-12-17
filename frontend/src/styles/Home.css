@@ -14,3 +14,4 @@
 .sample>div {font-size:14px;color:#526780;margin:4px 0 12px}
 @media(max-width:900px){.overview{grid-template-columns:100%;gap:36px}.intro h1{font-size:clamp(38px,10vw,64px)}.sample{padding:12px}.landing header{height:68px}.intro p{font-size:16px}}
 .landing header button {background:none;border:0;color:inherit;padding:10px;cursor:pointer}.landing header {flex-wrap:wrap;height:auto;min-height:74px}
+.intro .tour {background:transparent;color:#095acd}.landing .intro h1 {font-weight:800}.landing .intro p {max-width:44ch}

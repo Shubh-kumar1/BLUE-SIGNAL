@@ -1,7 +1,7 @@
 .report-flow {
   min-height: 100svh;
-  padding: 0 max(14px, (100% - 1050px)/2) max(32px, env(safe-area-inset-bottom));
-  background: linear-gradient(155deg,#f7fbff,#e5f1ff);
+  padding: 0 max(14px, (100% - 1260px)/2) max(32px, env(safe-area-inset-bottom));
+  background: #f2f6fa;
   color: #435c74;
   font: 15px/1.48 system-ui,sans-serif;
   overflow-wrap: anywhere;
@@ -12,8 +12,8 @@
 .report-flow nav a:first-child {margin-right:auto;font-size:21px;letter-spacing:-.8px;color:#102f51}
 .report-flow h1,.report-flow h2 {color:#102f51;font:750 clamp(30px,4vw,44px)/1.15 system-ui;letter-spacing:-.045em;margin:0 0 6px}
 .report-flow h2 {font-size:22px;letter-spacing:-.03em}
-.report-flow fieldset {margin:20px 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.rf-panel {min-width:0;background:white;padding:clamp(15px,2vw,26px);border-radius:20px;border:1px solid #d4e3f0;box-shadow:0 8px 24px #17447509}
+.report-flow fieldset {margin:20px 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+.rf-panel {min-width:0;background:white;padding:clamp(15px,2vw,26px);border-radius:16px;border:1px solid #d4e3f0;box-shadow:0 8px 24px #17447509}
 .report-flow button,.rf-choices label,.report-flow input,.report-flow textarea {
   min-height:46px;border:1px solid #bed0e2;border-radius:12px;padding:10px;
   background:white;color:#143a64;font:600 15px/1.4 system-ui;cursor:pointer;
@@ -23,7 +23,7 @@
 .report-flow button[aria-pressed=true],.report-flow .rf-gps {background:#e7f2ff;border-color:#0862d8;color:#064ba4;box-shadow:inset 0 0 0 1px #0862d8}
 .report-flow .rf-gps,.report-flow .rf-send {display:flex;justify-content:center;align-items:center;width:100%;min-height:50px;gap:10px;margin:16px 0 10px}
 .report-flow .rf-send {background:#075bd1;color:white;margin-bottom:0;font-size:17px}
-.report-flow .rf-map {height:clamp(230px,32svh,355px);border-radius:14px;margin:10px 0;isolation:isolate}
+.report-flow .rf-map {height:clamp(265px,35svh,420px);border-radius:14px;margin:10px 0;isolation:isolate}
 .incident-pin {filter:drop-shadow(0 3px 3px #17365466)}
 .rf-row output {font:13px system-ui;font-variant-numeric:tabular-nums}
 .report-flow .rf-row button,.report-flow nav button {color:#1156ae;padding:6px;border:none;background:none}
@@ -40,10 +40,46 @@
 .rf-panel summary {cursor:pointer;display:list-item}
 .rf-panel article {padding:14px 0;border-top:1px solid #d4e3f0;margin-top:12px}
 .rf-success {display:grid;gap:16px;justify-items:start}
-@media(max-width:760px){
+@media(max-width:900px){
   .report-flow fieldset {grid-template-columns:100%;gap:12px}
   .report-flow nav {font-size:13px;gap:4px;margin-bottom:16px}
   .report-flow nav a:first-child {font-size:17px}
   .report-flow nav button {font-size:13px}
   .rf-choices button,.rf-choices label {font-size:14px;padding:8px 4px}
 }
+.report-flow nav {justify-content:flex-start;gap:26px;background:#092e4c;padding:12px max(18px,calc((100vw - 1260px)/2));margin:0 0 22px;padding:10px 0;box-shadow:0 0 0 100vmax #092e4c;clip-path:inset(0 -100vmax)}
+.report-flow nav a,.report-flow nav a:first-child,.report-flow nav button {color:white}
+.report-flow nav a:first-child {font-size:24px}
+.report-flow nav button {border:1px solid #5d819c;padding:8px 16px}
+.rf-intro small {color:#086767;font-weight:750;font-size:12px;letter-spacing:1.6px}
+.rf-intro h1 {margin:6px 0;font-size:36px}
+.rf-intro span {font-weight:650;font-size:14px;border-radius:20px;padding:6px 14px}
+.connected {background:#d6f5e9;color:#076349}
+.disconnected {background:#ffebbd;color:#733d00}
+.rf-panel h2:before {display:inline-grid;place-items:center;background:#e1f1ff;color:#0d54b4;border-radius:9px;width:32px;height:32px;font-size:16px;margin-right:10px;content:"1";vertical-align:2px}
+.rf-panel + .rf-panel h2:before {content:"2"}
+.queue h2:before {display:none}
+.queue,.rf-success {margin-top:22px}
+.queue article {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.queue article div {min-width:0;flex:1 1 220px}
+.queue img {object-fit:cover;border-radius:9px}
+.queue b,.queue a {color:#09655d}
+.rf-panel .rf-choices button {text-align:left;padding:14px;background:#f6f9fc}
+.rf-panel .rf-choices button:before {content:"";display:inline-block;width:11px;height:11px;border:2px solid #9db4c7;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.rf-panel .rf-choices button[aria-pressed=true]:before {border-color:#095dd6;background:#095dd6;box-shadow:inset 0 0 0 2px white}
+.rf-panel .rf-choices label {border:1px dashed #5086ad;background:#eef7fe;min-height:58px}
+.rf-panel button:hover,.rf-choices label:hover {filter:brightness(.95)}
+.rf-panel .rf-send {background:#065bd6;box-shadow:0 6px 14px #075bd121}
+.rf-panel:first-child {display:flex;flex-direction:column}
+.rf-map {flex:1 0 auto}
+@media(max-width:900px){.report-flow nav{gap:12px}.report-flow nav a:first-child{font-size:20px}.rf-intro h1{font-size:28px}}
+.rf-panel .map-heading {margin-bottom:6px}
+.rf-panel .map-heading .rf-gps {width:auto;min-height:40px;margin:0;padding:8px 12px;background:#e4f2ff;color:#094ead;border:1px solid #c0daf5;box-shadow:none;font-size:14px}
+.rf-panel .map-heading h2 {margin:0}
+.rf-drop {margin:8px 0 16px;padding:15px;text-align:center;border:1px dashed #79a3c3;background:#f5faff;color:#375b7c;border-radius:12px}
+.rf-drop svg {vertical-align:middle;margin:0 6px 4px;color:#146ac0}
+.rf-drop.dragging {background:#d3eeff;border-color:#075bd6}
+.rf-drop .rf-choices {margin:8px auto 0;max-width:320px}
+.rf-drop .rf-choices label {min-height:38px;padding:6px;border:1px solid #b6d3ed;background:white;font-size:14px}
+@media(pointer:fine){.rf-drop .rf-choices label:first-child {display:none}.rf-drop .rf-choices {grid-template-columns:1fr;max-width:170px}}
+@media(min-width:901px) and (max-height:850px){.report-flow nav{margin-bottom:10px}.rf-intro h1{font-size:30px}.rf-panel{padding:18px}.report-flow fieldset{margin-top:12px}.rf-choices {margin:8px 0 12px}.rf-panel .rf-choices button{padding:10px}.rf-drop{padding:8px}.report-flow textarea{height:68px}}
