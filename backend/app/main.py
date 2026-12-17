@@ -13,7 +13,8 @@ from typing import Any
 
 import jwt
 import requests
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from app import push
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.responses import Response, FileResponse
@@ -120,6 +121,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="BlueSignal API", lifespan=lifespan)
+app.include_router(push.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
@@ -225,7 +227,7 @@ def citizen_posts(db: Session = Depends(get_db), user: User = Depends(citizen_us
 
 
 @app.post("/api/auth/citizen/posts", status_code=202)
-async def create_citizen_post(request: Request, user: User = Depends(citizen_user)) -> dict:
+async def create_citizen_post(request: Request, tasks: BackgroundTasks, user: User = Depends(citizen_user)) -> dict:
     image = None
     form = None
     if "application/json" in request.headers.get("content-type", ""):
@@ -280,6 +282,7 @@ async def create_citizen_post(request: Request, user: User = Depends(citizen_use
         location_name,
         body,
     )
+    tasks.add_task(push.notify, report_id)
     return {
         "message": "Report received for review.",
         "post_id": post_id,
@@ -368,7 +371,7 @@ def hotspots(db: Session = Depends(get_db), user: User = Depends(authority_user)
 
 
 @app.post("/api/auth/authority/hotspots/{report_id:int}/verify")
-def verify_report(report_id: int, db: Session = Depends(get_db), user: User = Depends(authority_user)):
+def verify_report(report_id: int, tasks: BackgroundTasks, db: Session = Depends(get_db), user: User = Depends(authority_user)):
     report = db.get(Report, report_id, with_for_update=True)
     if report is None:
         raise HTTPException(404, {"error": "Report not found"})
@@ -379,6 +382,8 @@ def verify_report(report_id: int, db: Session = Depends(get_db), user: User = De
         db.get(Post, report.post_id).status = "verified"
         queue_stream_change(db)
         db.commit()
+        if report.user_id is not None:
+            tasks.add_task(push.notify, report.id, report.user_id)
     timestamp = report.verified_at
     if timestamp and timestamp.tzinfo is None:
         timestamp = timestamp.replace(tzinfo=timezone.utc)

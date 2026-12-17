@@ -79,6 +79,43 @@ class BlueSignalAPITests(unittest.TestCase):
     def auth(self, token: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {token}"}
 
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true",
+                             "VAPID_PRIVATE_KEY": base64.urlsafe_b64encode(bytes(range(32))).decode().rstrip("=")})
+    def test_encrypted_push_routing(self):
+        from requests import Response
+        from app.push import Subscription
+        self.register("reporter")
+        self.register("other")
+        self.register("reviewer", "authority", authority_registration_token="test-authority-invitation")
+        users = [self.auth(self.login(name)) for name in ("reporter", "other", "reviewer")]
+        path = "/api/push/subscriptions"
+        key = self.client.get("/api/push/key", headers=users[0]).json()["key"]
+        device = {"endpoint": "https://localhost/fake", "keys": {"p256dh": key, "auth": "A" * 22}}
+        self.assertEqual(self.client.post(path, headers=users[0], json=device).status_code, 400)
+        ids = []
+        for i, headers in enumerate(users):
+            device["endpoint"] = f"https://fcm.googleapis.com/fcm/send/test{i}"
+            ids.append(self.client.post(path, headers=headers, json=device).json()["id"])
+        self.client.delete(path + "/" + ids[2], headers=users[0])
+        response = Response()
+        response.status_code = 201
+        with patch("app.push.ProviderSession.post", return_value=response) as send:
+            created = self.client.post("/api/auth/citizen/posts", headers=users[0],
+                                       json={"description": "Rain", "latitude": 19, "longitude": 72})
+            report = created.json()["report_id"]
+            self.assertEqual(send.call_count, 1)
+            self.assertTrue(send.call_args.args[0].endswith("test2"))
+            self.assertIn("Authorization", send.call_args.kwargs["headers"])
+            self.assertNotIn(b"Rain", send.call_args.kwargs["data"])
+            response.status_code = 410
+            for _ in range(2):
+                self.client.post(f"/api/auth/authority/hotspots/{report}/verify", headers=users[2])
+            self.assertEqual(send.call_count, 2)
+            self.assertTrue(send.call_args.args[0].endswith("test0"))
+        with SessionLocal() as db:
+            self.assertIsNone(db.get(Subscription, ids[0]))
+            self.assertIsNotNone(db.get(Subscription, ids[1]))
+
     def test_hotspot_digest_compares_nearby_report_windows(self):
         self.assertEqual(self.register("digestcitizen").status_code, 201)
         self.assertEqual(self.register(
