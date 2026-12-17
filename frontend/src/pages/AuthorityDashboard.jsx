@@ -1,3 +1,4 @@
+import ReportChat from '../components/ReportChat'
 import Briefing from "../components/Briefing"
 import { Duplicates, SemanticBar, useSemantic, similarity } from '../components/Intelligence'
 import ReportAnalysis, { ScoreLine, useReportAnalysis } from '../components/ReportAnalysis'
@@ -177,6 +178,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <div>Export all {['csv','json'].map(format => <button disabled={!rows?.length} key={format}
           onClick={() => exportAll(format)}>↓ {format.toUpperCase()}</button>)}</div>
       </div>
+      <ReportChat {...{rows,demo,open,updated,status}}/>
       <SemanticBar search={search} demo={demo} reset={resetFilters}/>
       <div className="ops-controls" onChange={() => select(null)}>
         <input type="search" aria-label="Search reports" placeholder="Search by location, title, flood type or ID" value={query} onChange={e => setQuery(e.target.value)}/>

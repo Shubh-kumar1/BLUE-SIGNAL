@@ -1,0 +1,12 @@
+{
+  "queries": 45,
+  "first": 35,
+  "any": 37,
+  "noAnswer": 8,
+  "citations": 41,
+  "perLanguage": {
+    "English": 13,
+    "Hindi": 15,
+    "Hinglish": 7
+  }
+}

@@ -9,3 +9,12 @@
 .ops .duplicates button small{margin:0}
 .ops .match-score{color:#075f57;font-weight:650}
 .ops .intel button:disabled{opacity:.65}
+
+.ops .report-chat summary{cursor:pointer;color:#123968;font-weight:700}
+.ops .report-chat>summary{font-size:18px}
+.ops .report-chat summary small{display:inline;margin-left:10px;font-weight:500}
+.ops .report-chat article{border-left:3px solid #087b8b;padding:14px;background:#f2f8fd;margin:12px 0;overflow-wrap:anywhere}
+.ops .report-chat .citations{max-height:230px;overflow:auto;display:grid;gap:6px;margin-top:10px}
+.ops .report-chat .citations button{display:grid;gap:4px;text-align:left;white-space:normal;height:auto;padding:12px;background:white;color:#183755}
+.ops .report-chat .prompts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ops .report-chat .prompts button{font-size:13px;white-space:normal}

@@ -9,7 +9,7 @@ const body = r => [r.location_name,r.title!==r.description && r.title,r.descript
   s=>s && !['Pinned location','Flood report'].includes(s)).join('. ') || 'Flood report'
 
 let worker, release
-function practiceSearch(query,rows) {
+export function practiceSearch(query,rows) {
   if (!rows.length) return Promise.resolve([])
   worker ??= new Worker(new URL('../search.worker.js',import.meta.url),{type:'module'})
   const current = worker
@@ -36,7 +36,7 @@ function practiceSearch(query,rows) {
   })
 }
 
-async function api(path,signal,query) {
+export async function api(path,signal,query) {
   const response=await fetch(base+path,{signal,headers:headers(),method:query?'POST':'GET',
     body:query?JSON.stringify({query}):undefined})
   if (!response.ok) throw Error()
