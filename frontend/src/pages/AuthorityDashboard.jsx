@@ -1,3 +1,4 @@
+import { Duplicates, SemanticBar, useSemantic, similarity } from '../components/Intelligence'
 import ReportAnalysis, { ScoreLine, useReportAnalysis } from '../components/ReportAnalysis'
 import PushAlerts from '../components/PushAlerts'
 import { disableAlerts } from '../utils/alerts'
@@ -59,7 +60,7 @@ function Review({ row, demo, confirmed }) {
   </div>
 }
 
-function Reports({ analysis, active, rows, select, demo, ready, confirmed }) {
+function Reports({ search, allRows, open, analysis, active, rows, select, demo, ready, confirmed }) {
   const [limit, setLimit] = useState(60)
   return <section className="ops-card ops-feed">
     <header><h2>{active ? 'Report details' : demo ? 'Demo reports' : 'Live reports'}</h2>
@@ -74,6 +75,7 @@ function Reports({ analysis, active, rows, select, demo, ready, confirmed }) {
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
       <p>{active.description}</p>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
+      <Duplicates row={active} rows={allRows} demo={demo} open={open}/>
       <ReportAnalysis analysis={analysis} row={active} demo={demo}/>
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
@@ -85,6 +87,7 @@ function Reports({ analysis, active, rows, select, demo, ready, confirmed }) {
           <b style={{color:colors[urgency(row)]}}>{urgency(row)}</b></span>
         <span>{row.location_name || 'Unnamed location'} · #{String(row.id).slice(0,8)}
           <small>{verified(row) ? '✓ Verified' : row.status || 'Unverified'}</small></span>
+        {search.matches?.has(row.id) && <small className="match-score">{similarity(search.matches.get(row.id))}</small>}
         <ScoreLine row={row} demo={demo} analysis={analysis}/>
       </button>)}
       {rows.length > limit && <button onClick={() => setLimit(limit+60)}>Show more reports</button>}
@@ -96,6 +99,7 @@ export default function AuthorityDashboard({ practice = false }) {
   const navigate = useNavigate()
   const demo = practice
   const { rows, status, updated, confirmed } = useAuthorityFeed(demo)
+  const search = useSemantic(rows,demo)
   const analysis = useReportAnalysis(rows, demo)
   const [mine, setMine] = useState(false)
   const [query, setQuery] = useState('')
@@ -104,12 +108,15 @@ export default function AuthorityDashboard({ practice = false }) {
   const [selected, setSelected] = useState(null)
   const select = row => setSelected(row?.id ?? null)
   const filtered = useMemo(() => (rows || []).filter(row =>
+    (!search.matches || search.matches.has(row.id)) &&
     (!mine || row.local) && (!level || urgency(row) === level) &&
     (!review || verified(row) === (review === 'verified')) &&
-    [row.title,row.location_name,row.flood_type,row.id].join(' ').toLowerCase().includes(query.toLowerCase().trim())
-  ), [rows,query,level,review,mine])
+    [row.title,row.description,row.location_name,row.flood_type,row.id].join(' ').toLowerCase().includes(query.toLowerCase().trim())
+  ).sort((a,b)=>search.matches ? search.matches.get(b.id)-search.matches.get(a.id) : 0), [rows,query,level,review,mine,search.matches])
+  function resetFilters() {setMine(false);setLevel('');setQuery('');setReview('');select(null)}
+  function open(row){resetFilters();search.setPhrase('');select(row)}
   const active = filtered.find(row => row.id === selected)
-  const filterKey = JSON.stringify([query,level,review,mine,rows?.find(row => row.local)?.id])
+  const filterKey = JSON.stringify([search.phrase,query,level,review,mine,rows?.find(row => row.local)?.id])
   const metrics = [
     ['Reports',filtered.length,'#125fc8'],
     ['High urgency',filtered.filter(r => urgency(r) === 'High').length,'#c43346'],
@@ -169,6 +176,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <div>Export all {['csv','json'].map(format => <button disabled={!rows?.length} key={format}
           onClick={() => exportAll(format)}>↓ {format.toUpperCase()}</button>)}</div>
       </div>
+      <SemanticBar search={search} demo={demo} reset={resetFilters}/>
       <div className="ops-controls" onChange={() => select(null)}>
         <input type="search" aria-label="Search reports" placeholder="Search by location, title, flood type or ID" value={query} onChange={e => setQuery(e.target.value)}/>
         <select aria-label="Urgency" value={level} onChange={e => setLevel(e.target.value)}>
@@ -179,7 +187,7 @@ export default function AuthorityDashboard({ practice = false }) {
           <option value="">All verification states</option>
           <option value="verified">Verified</option><option value="other">Unverified</option>
         </select>
-        <button onClick={() => { setMine(false); setLevel(''); setQuery(''); setReview(''); select(null) }}>Reset</button>
+        <button onClick={() => { resetFilters();search.setPhrase('') }}>Reset</button>
       </div>
       {demo && <div className="ops-source">
         <button aria-pressed={!mine} onClick={() => { setMine(false); select(null) }}>All demo reports</button>
@@ -193,7 +201,7 @@ export default function AuthorityDashboard({ practice = false }) {
       </div>
       <div className="ops-grid">
         <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
-        <Reports analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
+        <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
       </div>
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">

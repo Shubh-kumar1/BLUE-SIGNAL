@@ -13,7 +13,7 @@ from typing import Any
 
 import jwt
 import requests
-from app import push, ai_fallback
+from app import push, ai_fallback, semantic
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -111,7 +111,7 @@ async def lifespan(app: FastAPI):
         classification_service.load_in_background()
     if server_scores():
         ai_job_worker = AIJobWorker(
-            UPLOAD_FOLDER, lambda report_id, _: score_report(report_id, queue_stream_change),
+            UPLOAD_FOLDER, process_free_job,
             poll_interval=180, on_change=queue_stream_change,
         )
     else:
@@ -133,6 +133,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="BlueSignal API", lifespan=lifespan)
 app.include_router(push.router)
+app.include_router(semantic.router)
 app.include_router(ai_fallback.router)
 app.add_middleware(
     CORSMiddleware,
@@ -602,6 +603,14 @@ def classify_image(payload: ImageClassificationRequest) -> dict:
     return {"status": "success", "data": result.model_dump()}
 
 
+def process_free_job(report_id, _):
+    try:
+        return score_report(report_id, queue_stream_change)
+    finally:
+        if semantic.enabled():
+            semantic.index_report(report_id)
+
+
 def process_report(report_id: int, image_path: str | None) -> bool:
     with SessionLocal() as task_db:
         report = task_db.get(Report, report_id)
@@ -721,7 +730,7 @@ def load_post_snapshot() -> list[dict]:
 
 def generate_summary(description: str, urgency: dict, flood: dict, location: str | None) -> str:
     groq_key = os.getenv("GROQ_API_KEY")
-    if not groq_key or os.getenv("GROQ_FREE_ONLY_CONFIRMED") != "true":
+    if os.getenv("LOCAL_AI_ONLY", "true") == "true" or not groq_key or os.getenv("GROQ_FREE_ONLY_CONFIRMED") != "true":
         return "Issue: AI summary generation unavailable."
     try:
         response = requests.post(

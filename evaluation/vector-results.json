@@ -1,0 +1,1537 @@
+{
+ "summary": {
+  "retrieval": {
+   "All": {
+    "exact": [
+     0,
+     0
+    ],
+    "words": [
+     10,
+     11
+    ],
+    "semantic": [
+     36,
+     38
+    ]
+   },
+   "English": {
+    "exact": [
+     0,
+     0
+    ],
+    "words": [
+     4,
+     5
+    ],
+    "semantic": [
+     14,
+     15
+    ]
+   },
+   "Hindi": {
+    "exact": [
+     0,
+     0
+    ],
+    "words": [
+     0,
+     0
+    ],
+    "semantic": [
+     15,
+     15
+    ]
+   },
+   "Hinglish": {
+    "exact": [
+     0,
+     0
+    ],
+    "words": [
+     6,
+     6
+    ],
+    "semantic": [
+     7,
+     8
+    ]
+   }
+  },
+  "duplicates": {
+   "semantic_only": {
+    "tp": 32,
+    "fp": 91,
+    "fn": 13,
+    "tn": 44,
+    "f1": 38.1
+   },
+   "geo_time_only": {
+    "tp": 45,
+    "fp": 45,
+    "fn": 0,
+    "tn": 90,
+    "f1": 66.67
+   },
+   "combined": {
+    "tp": 32,
+    "fp": 1,
+    "fn": 13,
+    "tn": 134,
+    "f1": 82.05
+   }
+  },
+  "last_7_topics": {
+   "tp": 16,
+   "fp": 1,
+   "fn": 5,
+   "tn": 62,
+   "f1": 84.21
+  },
+  "encode_seconds": 1.003
+ },
+ "records": [
+  {
+   "query": 0,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 5.205
+  },
+  {
+   "query": 1,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 2.486
+  },
+  {
+   "query": 2,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": 2,
+   "query_ms": 2.091
+  },
+  {
+   "query": 3,
+   "language": "English",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 2.041
+  },
+  {
+   "query": 4,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.416
+  },
+  {
+   "query": 5,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": null,
+   "query_ms": 1.377
+  },
+  {
+   "query": 6,
+   "language": "English",
+   "exact": null,
+   "words": 1,
+   "semantic": 2,
+   "query_ms": 1.462
+  },
+  {
+   "query": 7,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.338
+  },
+  {
+   "query": 8,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": null,
+   "query_ms": 1.301
+  },
+  {
+   "query": 9,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.206
+  },
+  {
+   "query": 10,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.347
+  },
+  {
+   "query": 11,
+   "language": "Hinglish",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 1.257
+  },
+  {
+   "query": 12,
+   "language": "English",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 1.182
+  },
+  {
+   "query": 13,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.587
+  },
+  {
+   "query": 14,
+   "language": "Hinglish",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 1.773
+  },
+  {
+   "query": 15,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.186
+  },
+  {
+   "query": 16,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.224
+  },
+  {
+   "query": 17,
+   "language": "Hinglish",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 2.46
+  },
+  {
+   "query": 18,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.017
+  },
+  {
+   "query": 19,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.945
+  },
+  {
+   "query": 20,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": null,
+   "query_ms": 1.041
+  },
+  {
+   "query": 21,
+   "language": "English",
+   "exact": null,
+   "words": 6,
+   "semantic": 1,
+   "query_ms": 1.035
+  },
+  {
+   "query": 22,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.879
+  },
+  {
+   "query": 23,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": null,
+   "query_ms": 0.873
+  },
+  {
+   "query": 24,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.879
+  },
+  {
+   "query": 25,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.938
+  },
+  {
+   "query": 26,
+   "language": "Hinglish",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 1.091
+  },
+  {
+   "query": 27,
+   "language": "English",
+   "exact": null,
+   "words": 7,
+   "semantic": 1,
+   "query_ms": 1.129
+  },
+  {
+   "query": 28,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.962
+  },
+  {
+   "query": 29,
+   "language": "Hinglish",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 1.75
+  },
+  {
+   "query": 30,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.804
+  },
+  {
+   "query": 31,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.702
+  },
+  {
+   "query": 32,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": null,
+   "query_ms": 1.995
+  },
+  {
+   "query": 33,
+   "language": "English",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.339
+  },
+  {
+   "query": 34,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.499
+  },
+  {
+   "query": 35,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.196
+  },
+  {
+   "query": 36,
+   "language": "English",
+   "exact": null,
+   "words": 3,
+   "semantic": 1,
+   "query_ms": 1.03
+  },
+  {
+   "query": 37,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.187
+  },
+  {
+   "query": 38,
+   "language": "Hinglish",
+   "exact": null,
+   "words": 1,
+   "semantic": null,
+   "query_ms": 2.116
+  },
+  {
+   "query": 39,
+   "language": "English",
+   "exact": null,
+   "words": 4,
+   "semantic": 1,
+   "query_ms": 1.223
+  },
+  {
+   "query": 40,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 1.004
+  },
+  {
+   "query": 41,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": null,
+   "query_ms": 0.904
+  },
+  {
+   "query": 42,
+   "language": "English",
+   "exact": null,
+   "words": 1,
+   "semantic": 1,
+   "query_ms": 1.127
+  },
+  {
+   "query": 43,
+   "language": "Hindi",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.959
+  },
+  {
+   "query": 44,
+   "language": "Hinglish",
+   "exact": null,
+   "words": null,
+   "semantic": 1,
+   "query_ms": 0.923
+  }
+ ],
+ "pairs": [
+  {
+   "query": 0,
+   "case": "same",
+   "similarity": 0.70949,
+   "predicted": true
+  },
+  {
+   "query": 0,
+   "case": "other",
+   "similarity": 0.22264,
+   "predicted": false
+  },
+  {
+   "query": 0,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 0,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 1,
+   "case": "same",
+   "similarity": 0.77805,
+   "predicted": true
+  },
+  {
+   "query": 1,
+   "case": "other",
+   "similarity": 0.25737,
+   "predicted": false
+  },
+  {
+   "query": 1,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 1,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 2,
+   "case": "same",
+   "similarity": 0.32265,
+   "predicted": false
+  },
+  {
+   "query": 2,
+   "case": "other",
+   "similarity": 0.02301,
+   "predicted": false
+  },
+  {
+   "query": 2,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 2,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 3,
+   "case": "same",
+   "similarity": 0.72891,
+   "predicted": true
+  },
+  {
+   "query": 3,
+   "case": "other",
+   "similarity": 0.40771,
+   "predicted": false
+  },
+  {
+   "query": 3,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 3,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 4,
+   "case": "same",
+   "similarity": 0.62538,
+   "predicted": true
+  },
+  {
+   "query": 4,
+   "case": "other",
+   "similarity": 0.33532,
+   "predicted": false
+  },
+  {
+   "query": 4,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 4,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 5,
+   "case": "same",
+   "similarity": 0.00966,
+   "predicted": false
+  },
+  {
+   "query": 5,
+   "case": "other",
+   "similarity": 0.00079,
+   "predicted": false
+  },
+  {
+   "query": 5,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 5,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 6,
+   "case": "same",
+   "similarity": 0.5279,
+   "predicted": true
+  },
+  {
+   "query": 6,
+   "case": "other",
+   "similarity": 0.31898,
+   "predicted": false
+  },
+  {
+   "query": 6,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 6,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 7,
+   "case": "same",
+   "similarity": 0.3657,
+   "predicted": false
+  },
+  {
+   "query": 7,
+   "case": "other",
+   "similarity": -0.05702,
+   "predicted": false
+  },
+  {
+   "query": 7,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 7,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 8,
+   "case": "same",
+   "similarity": 0.04234,
+   "predicted": false
+  },
+  {
+   "query": 8,
+   "case": "other",
+   "similarity": 0.1281,
+   "predicted": false
+  },
+  {
+   "query": 8,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 8,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 9,
+   "case": "same",
+   "similarity": 0.77093,
+   "predicted": true
+  },
+  {
+   "query": 9,
+   "case": "other",
+   "similarity": 0.25465,
+   "predicted": false
+  },
+  {
+   "query": 9,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 9,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 10,
+   "case": "same",
+   "similarity": 0.42803,
+   "predicted": false
+  },
+  {
+   "query": 10,
+   "case": "other",
+   "similarity": 0.26397,
+   "predicted": false
+  },
+  {
+   "query": 10,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 10,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 11,
+   "case": "same",
+   "similarity": 0.48914,
+   "predicted": true
+  },
+  {
+   "query": 11,
+   "case": "other",
+   "similarity": -0.08067,
+   "predicted": false
+  },
+  {
+   "query": 11,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 11,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 12,
+   "case": "same",
+   "similarity": 0.71464,
+   "predicted": true
+  },
+  {
+   "query": 12,
+   "case": "other",
+   "similarity": 0.36949,
+   "predicted": false
+  },
+  {
+   "query": 12,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 12,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 13,
+   "case": "same",
+   "similarity": 0.77425,
+   "predicted": true
+  },
+  {
+   "query": 13,
+   "case": "other",
+   "similarity": 0.40805,
+   "predicted": false
+  },
+  {
+   "query": 13,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 13,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 14,
+   "case": "same",
+   "similarity": 0.46343,
+   "predicted": true
+  },
+  {
+   "query": 14,
+   "case": "other",
+   "similarity": 0.02199,
+   "predicted": false
+  },
+  {
+   "query": 14,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 14,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 15,
+   "case": "same",
+   "similarity": 0.77638,
+   "predicted": true
+  },
+  {
+   "query": 15,
+   "case": "other",
+   "similarity": 0.32696,
+   "predicted": false
+  },
+  {
+   "query": 15,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 15,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 16,
+   "case": "same",
+   "similarity": 0.83814,
+   "predicted": true
+  },
+  {
+   "query": 16,
+   "case": "other",
+   "similarity": 0.01012,
+   "predicted": false
+  },
+  {
+   "query": 16,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 16,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 17,
+   "case": "same",
+   "similarity": 0.44182,
+   "predicted": false
+  },
+  {
+   "query": 17,
+   "case": "other",
+   "similarity": -0.03766,
+   "predicted": false
+  },
+  {
+   "query": 17,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 17,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 18,
+   "case": "same",
+   "similarity": 0.6946,
+   "predicted": true
+  },
+  {
+   "query": 18,
+   "case": "other",
+   "similarity": 0.29195,
+   "predicted": false
+  },
+  {
+   "query": 18,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 18,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 19,
+   "case": "same",
+   "similarity": 0.6646,
+   "predicted": true
+  },
+  {
+   "query": 19,
+   "case": "other",
+   "similarity": 0.34171,
+   "predicted": false
+  },
+  {
+   "query": 19,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 19,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 20,
+   "case": "same",
+   "similarity": 0.11557,
+   "predicted": false
+  },
+  {
+   "query": 20,
+   "case": "other",
+   "similarity": -0.01815,
+   "predicted": false
+  },
+  {
+   "query": 20,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 20,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 21,
+   "case": "same",
+   "similarity": 0.67945,
+   "predicted": true
+  },
+  {
+   "query": 21,
+   "case": "other",
+   "similarity": 0.09084,
+   "predicted": false
+  },
+  {
+   "query": 21,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 21,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 22,
+   "case": "same",
+   "similarity": 0.86466,
+   "predicted": true
+  },
+  {
+   "query": 22,
+   "case": "other",
+   "similarity": 0.1132,
+   "predicted": false
+  },
+  {
+   "query": 22,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 22,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 23,
+   "case": "same",
+   "similarity": -0.02723,
+   "predicted": false
+  },
+  {
+   "query": 23,
+   "case": "other",
+   "similarity": -0.04105,
+   "predicted": false
+  },
+  {
+   "query": 23,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 23,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 24,
+   "case": "same",
+   "similarity": 0.73768,
+   "predicted": true
+  },
+  {
+   "query": 24,
+   "case": "other",
+   "similarity": -0.00262,
+   "predicted": false
+  },
+  {
+   "query": 24,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 24,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 25,
+   "case": "same",
+   "similarity": 0.65935,
+   "predicted": true
+  },
+  {
+   "query": 25,
+   "case": "other",
+   "similarity": 0.29445,
+   "predicted": false
+  },
+  {
+   "query": 25,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 25,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 26,
+   "case": "same",
+   "similarity": 0.51702,
+   "predicted": true
+  },
+  {
+   "query": 26,
+   "case": "other",
+   "similarity": 0.07013,
+   "predicted": false
+  },
+  {
+   "query": 26,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 26,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 27,
+   "case": "same",
+   "similarity": 0.60379,
+   "predicted": true
+  },
+  {
+   "query": 27,
+   "case": "other",
+   "similarity": 0.16351,
+   "predicted": false
+  },
+  {
+   "query": 27,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 27,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 28,
+   "case": "same",
+   "similarity": 0.70389,
+   "predicted": true
+  },
+  {
+   "query": 28,
+   "case": "other",
+   "similarity": 0.17136,
+   "predicted": false
+  },
+  {
+   "query": 28,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 28,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 29,
+   "case": "same",
+   "similarity": 0.34325,
+   "predicted": false
+  },
+  {
+   "query": 29,
+   "case": "other",
+   "similarity": -0.02538,
+   "predicted": false
+  },
+  {
+   "query": 29,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 29,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 30,
+   "case": "same",
+   "similarity": 0.63089,
+   "predicted": true
+  },
+  {
+   "query": 30,
+   "case": "other",
+   "similarity": 0.28682,
+   "predicted": false
+  },
+  {
+   "query": 30,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 30,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 31,
+   "case": "same",
+   "similarity": 0.76398,
+   "predicted": true
+  },
+  {
+   "query": 31,
+   "case": "other",
+   "similarity": 0.4951,
+   "predicted": true
+  },
+  {
+   "query": 31,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 31,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 32,
+   "case": "same",
+   "similarity": -0.0548,
+   "predicted": false
+  },
+  {
+   "query": 32,
+   "case": "other",
+   "similarity": 0.01275,
+   "predicted": false
+  },
+  {
+   "query": 32,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 32,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 33,
+   "case": "same",
+   "similarity": 0.72902,
+   "predicted": true
+  },
+  {
+   "query": 33,
+   "case": "other",
+   "similarity": 0.40952,
+   "predicted": false
+  },
+  {
+   "query": 33,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 33,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 34,
+   "case": "same",
+   "similarity": 0.84673,
+   "predicted": true
+  },
+  {
+   "query": 34,
+   "case": "other",
+   "similarity": 0.24212,
+   "predicted": false
+  },
+  {
+   "query": 34,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 34,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 35,
+   "case": "same",
+   "similarity": 0.6919,
+   "predicted": true
+  },
+  {
+   "query": 35,
+   "case": "other",
+   "similarity": 0.03503,
+   "predicted": false
+  },
+  {
+   "query": 35,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 35,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 36,
+   "case": "same",
+   "similarity": 0.62393,
+   "predicted": true
+  },
+  {
+   "query": 36,
+   "case": "other",
+   "similarity": 0.28136,
+   "predicted": false
+  },
+  {
+   "query": 36,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 36,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 37,
+   "case": "same",
+   "similarity": 0.69595,
+   "predicted": true
+  },
+  {
+   "query": 37,
+   "case": "other",
+   "similarity": 0.27915,
+   "predicted": false
+  },
+  {
+   "query": 37,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 37,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 38,
+   "case": "same",
+   "similarity": 0.20501,
+   "predicted": false
+  },
+  {
+   "query": 38,
+   "case": "other",
+   "similarity": 0.15672,
+   "predicted": false
+  },
+  {
+   "query": 38,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 38,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 39,
+   "case": "same",
+   "similarity": 0.66132,
+   "predicted": true
+  },
+  {
+   "query": 39,
+   "case": "other",
+   "similarity": 0.18401,
+   "predicted": false
+  },
+  {
+   "query": 39,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 39,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 40,
+   "case": "same",
+   "similarity": 0.58136,
+   "predicted": true
+  },
+  {
+   "query": 40,
+   "case": "other",
+   "similarity": 0.27563,
+   "predicted": false
+  },
+  {
+   "query": 40,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 40,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 41,
+   "case": "same",
+   "similarity": 0.00814,
+   "predicted": false
+  },
+  {
+   "query": 41,
+   "case": "other",
+   "similarity": 0.00063,
+   "predicted": false
+  },
+  {
+   "query": 41,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 41,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 42,
+   "case": "same",
+   "similarity": 0.69446,
+   "predicted": true
+  },
+  {
+   "query": 42,
+   "case": "other",
+   "similarity": 0.34897,
+   "predicted": false
+  },
+  {
+   "query": 42,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 42,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 43,
+   "case": "same",
+   "similarity": 0.75856,
+   "predicted": true
+  },
+  {
+   "query": 43,
+   "case": "other",
+   "similarity": 0.18179,
+   "predicted": false
+  },
+  {
+   "query": 43,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 43,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 44,
+   "case": "same",
+   "similarity": 0.30623,
+   "predicted": false
+  },
+  {
+   "query": 44,
+   "case": "other",
+   "similarity": -0.10032,
+   "predicted": false
+  },
+  {
+   "query": 44,
+   "case": "distant",
+   "similarity": 1.0,
+   "predicted": false
+  },
+  {
+   "query": 44,
+   "case": "stale",
+   "similarity": 1.0,
+   "predicted": false
+  }
+ ]
+}

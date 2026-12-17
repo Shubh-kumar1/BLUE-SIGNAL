@@ -20,6 +20,8 @@ _recent = []
 
 
 def providers():
+    if os.getenv("LOCAL_AI_ONLY", "true") == "true":
+        return []
     # Deployment operator must independently verify unbilled accounts. The
     # providers' inference APIs cannot establish billing status from a key.
     return [name for name in ("GEMINI", "GROQ")

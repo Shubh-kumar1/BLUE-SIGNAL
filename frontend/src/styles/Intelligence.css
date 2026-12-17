@@ -1,0 +1,11 @@
+.ops .intel,.ops .duplicates{background:white;border:1px solid #d5e2ef;border-radius:14px;padding:16px;margin:16px 0}
+.ops .intel form{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ops .intel label,.ops .duplicates>b{color:#102d49;font-weight:700;font-size:16px}
+.ops .intel input{flex:1;min-width:180px}
+.ops .intel button:first-of-type{background:#095dc9;color:white}
+.ops .intel small,.ops .duplicates small{display:block;margin-top:6px;color:#53697f}
+.ops .duplicates{padding:12px;background:#f3f8ff}
+.ops .duplicates button{text-align:left;width:100%;display:grid;gap:4px;white-space:normal}
+.ops .duplicates button small{margin:0}
+.ops .match-score{color:#075f57;font-weight:650}
+.ops .intel button:disabled{opacity:.65}

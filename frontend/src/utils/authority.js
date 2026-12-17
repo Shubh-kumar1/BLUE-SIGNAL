@@ -44,7 +44,7 @@ const sites = [
 export function sample(id) {
   const [name, lat, lng, title, description, type] = sites[[0,1,2,0,3,4,1,5,0,2,1][id % 11]]
   return {
-    id, title, description, location_name: name, flood_type: type,
+    id, title, description, createdAt: Date.now() - Math.max(0,33-id)*60000, location_name: name, flood_type: type,
     latitude: lat + Math.sin(id * 4) * .004,
     longitude: lng + Math.cos(id * 5) * .004,
     urgency_level: ['High','Medium','Low','Medium','High','Low','Medium'][id % 7],

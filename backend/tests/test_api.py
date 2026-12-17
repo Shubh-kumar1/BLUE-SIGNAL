@@ -116,7 +116,7 @@ class BlueSignalAPITests(unittest.TestCase):
             self.assertIsNone(db.get(Subscription, ids[0]))
             self.assertIsNotNone(db.get(Subscription, ids[1]))
 
-    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true", "GEMINI_API_KEY": "fixture",
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true", "LOCAL_AI_ONLY": "false", "GEMINI_API_KEY": "fixture",
                              "GROQ_API_KEY": "fixture", "GEMINI_FREE_ONLY_CONFIRMED": "false",
                              "GROQ_FREE_ONLY_CONFIRMED": "false"})
     def test_free_only_fallback(self):
@@ -222,6 +222,22 @@ class BlueSignalAPITests(unittest.TestCase):
             self.register("normalcitizen")
             normal = self.auth(self.login("normalcitizen"))
             self.assertEqual(self.client.get("/api/auth/practice",headers=normal).status_code,401)
+
+    def test_semantic_permissions_and_guards(self):
+        from app import semantic
+        self.register("citizen")
+        citizen = self.auth(self.login("citizen"))
+        root = "/api/auth/authority"
+        self.assertEqual(self.client.post(root+"/semantic",headers=citizen,json={"query":"school"}).status_code,403)
+        self.assertEqual(self.client.get(root+"/hotspots/1/duplicates",headers=citizen).status_code,403)
+        self.assertTrue(semantic.possible(.80,300,120))
+        self.assertFalse(semantic.possible(.90,301,10))
+        self.assertFalse(semantic.possible(.90,2,121))
+        self.assertFalse(semantic.possible(.1,10,10))
+        self.assertAlmostEqual(semantic.distance(0,0,.001,0),111.195,places=2)
+        with patch.dict(os.environ, {"LOCAL_AI_ONLY":"true","GEMINI_FREE_ONLY_CONFIRMED":"true",
+                                    "GEMINI_API_KEY":"fake"}):
+            self.assertEqual(main.ai_fallback.providers(),[])
 
     def test_hotspot_digest_compares_nearby_report_windows(self):
         self.assertEqual(self.register("digestcitizen").status_code, 201)

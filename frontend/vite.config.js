@@ -20,7 +20,7 @@ export default defineConfig({
     },
     generateBundle(_, bundle) {
       const assets = ['/index.html', ...Object.keys(bundle)
-        .filter(name => name !== "sw.js" && !name.includes("analysis.worker") && /\.(js|css)$/.test(name)).map(name => '/' + name)]
+        .filter(name => name !== "sw.js" && !name.includes(".worker-") && /\.(js|css)$/.test(name)).map(name => '/' + name)]
       const worker = bundle['sw.js']
       worker.code = worker.code.replace('"__SHELL_ASSETS__"', JSON.stringify(assets))
         .replace('__SHELL_VERSION__', String(Date.now()))

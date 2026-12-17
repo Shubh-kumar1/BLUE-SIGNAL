@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from threading import Lock
 from datetime import datetime, timezone
 
 from app.database import SessionLocal
@@ -13,18 +14,25 @@ from app.models.post import Post
 from app.models.report import Report
 
 
-def predict(kind: str, payload: bytes):
+_model_slot = Lock()
+
+def infer(script, args, payload):
     # Keep credentials out of the model subprocess. No citizen data in arguments.
     env = {key: os.environ[key] for key in (
         "PATH", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "LD_LIBRARY_PATH", "AI_CACHE_DIR",
         "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE",
     ) if key in os.environ}
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", TOKENIZERS_PARALLELISM="false")
-    proc = subprocess.run(
-        [sys.executable, str(Path(__file__).with_name("cpu_inference.py")), kind],
-        input=payload, stdout=subprocess.PIPE, timeout=200, check=True, env=env,
-    )
-    result = json.loads(proc.stdout)
+    with _model_slot:
+        proc = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name(script)), *args],
+            input=payload, stdout=subprocess.PIPE, timeout=200, check=True, env=env,
+        )
+    return json.loads(proc.stdout)
+
+
+def predict(kind: str, payload: bytes):
+    result = infer("cpu_inference.py", [kind], payload)
     score = result["score"]
     if not math.isfinite(score) or not 0 <= score <= 1:
         raise ValueError("Invalid model score")
