@@ -83,3 +83,6 @@ Desktop.ini
 /backend/app/static/exports/
 /backend/models/*.pkl
 /backend/models/*.joblib
+
+# Local background sync test build
+/frontend/dist-bg/

@@ -1,3 +1,4 @@
+import { clearBackground } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -91,6 +92,7 @@ function AuthPage() {
         const authData = parseAuthResponse(response, 'citizen')
 
         try {
+          await clearBackground()
           localStorage.setItem('token', authData.token)
           localStorage.setItem('user', JSON.stringify(authData.user))
         } catch (storageError) {
@@ -146,6 +148,7 @@ function AuthPage() {
         const authData = parseAuthResponse(response, 'authority')
 
         try {
+          await clearBackground()
           localStorage.setItem('token', authData.token)
           localStorage.setItem('user', JSON.stringify(authData.user))
         } catch (storageError) {

@@ -33,7 +33,47 @@ async function store(mode, action) {
 }
 
 export const list = account => store('readonly', s => s.index('owner').getAll(account))
+const worker = typeof window === 'undefined'
+export const syncTag = 'blue-signal-reports'
+// This record has no owner index key, so it never appears in any report list.
+const sessionId = 'sync-session'
+const readSession = () => store('readonly', s => s.get(sessionId))
+let generation = 0
+export async function clearBackground() {
+  generation++
+  // Browsers without offline storage must still be able to sign in and out.
+  if (!worker && !localStorage.getItem(sessionId)) return
+  await store('readwrite', s => s.delete(sessionId))
+  if (!worker) localStorage.removeItem(sessionId)
+}
+
+async function schedule(account) {
+  if (!account || account === 'demo' || !navigator.locks || !('SyncManager' in window)) return
+  const current = generation
+  try {
+    const registration = await Promise.race([
+      navigator.serviceWorker.ready, new Promise(resolve => setTimeout(resolve, 2000))
+    ])
+    if (!registration?.sync || current !== generation || account !== owner()) return
+    localStorage.setItem(sessionId, 'pending')
+    const token = localStorage.getItem('token')
+    await store('readwrite', s => s.put({ id: sessionId, account, token, endpoint }))
+    await registration.sync.register(syncTag)
+    if (current === generation) window.dispatchEvent(new Event('background-queued'))
+  } catch {
+    // Browser policy may disable sync. The foreground outbox remains available.
+    await clearBackground().catch(() => {})
+  }
+}
+
+async function broadcast(delivered) {
+  for (const client of await self.clients.matchAll({ type: 'window' })) {
+    client.postMessage({ type: syncTag, delivered })
+  }
+}
+
 function notify() {
+  if (worker) return broadcast()
   window.dispatchEvent(new Event('outbox'))
   try { localStorage.setItem('outbox-change', crypto.randomUUID()) } catch {}
 }
@@ -49,7 +89,8 @@ export async function save(account, fields, image) {
   if (!account || account !== owner()) throw new Error('Session changed')
   const item = { id: crypto.randomUUID(), owner: account, fields, image, time: Date.now(), state: 'pending' }
   await put(item)
-  sync()
+  if (!navigator.onLine) await exclusive(() => schedule(account))
+  if (navigator.onLine) sync()
   return item.id
 }
 
@@ -63,12 +104,16 @@ function exclusive(action) {
 export function discard(id) {
   return exclusive(async () => {
     const item = await store('readonly', s => s.get(id))
-    if (item && item.owner === owner()) await remove(id)
+    if (item && item.owner === owner()) {
+      await remove(id)
+      if (item.owner !== 'demo' && !(await list(item.owner)).length) await clearBackground()
+    }
   })
 }
 
 async function confirmDelivery(id) {
   await remove(id)
+  if (worker) return broadcast(id)
   window.dispatchEvent(new CustomEvent('report-delivered', { detail: id }))
 }
 
@@ -87,7 +132,9 @@ async function send(item, token) {
       Math.abs(p.longitude - f.longitude) < 0.00001 && Date.parse(p.created_at) >= item.time - 60000)
     if (exists) return confirmDelivery(item.id)
   }
-  if (owner() !== item.owner || !navigator.onLine) return
+  if (worker) {
+    if ((await readSession())?.token !== token) return
+  } else if (owner() !== item.owner || !navigator.onLine) return
   await put({ ...item, attempted: true, state: 'pending' })
   const body = new FormData()
   for (const [key, value] of Object.entries(item.fields)) body.append(key, value)
@@ -97,34 +144,58 @@ async function send(item, token) {
   await confirmDelivery(item.id)
 }
 
+async function drain(account, token, manual) {
+  const items = await list(account)
+  for (const item of items.sort((a,b) => a.time - b.time)) {
+    if (!worker && (!navigator.onLine || account !== owner())) return
+    if (item.state === 'practice' || (item.state === 'blocked' && !manual)) continue
+    try {
+      await send(item, token)
+    } catch (error) {
+      const status = error.response?.status
+      if (status === 401 || status === 403) {
+        await put({ ...item, state: 'login' })
+        await clearBackground()
+        return
+      }
+      if (status >= 400 && status < 500 && ![408,429].includes(status)) {
+        await put({ ...item, state: 'blocked' })
+        continue
+      }
+      if (worker) throw error
+      await schedule(account)
+      return
+    }
+  }
+  if (account !== 'demo' && (await readSession())?.account === account) await clearBackground()
+}
+
+export function runBackground() {
+  return exclusive(async () => {
+    const session = await readSession()
+    if (!session || session.endpoint !== endpoint || session.account === 'demo') return
+    await drain(session.account, session.token, false)
+  })
+}
+
 export function sync(manual = false) {
   return exclusive(async () => {
     const account = owner()
-    if (!account || !navigator.onLine) return
-    const token = localStorage.getItem('token')
-    const items = await list(account)
-    for (const item of items.sort((a,b) => a.time - b.time)) {
-      if (!navigator.onLine || account !== owner()) return
-      if (item.state === 'practice' || (item.state === 'blocked' && !manual)) continue
-      try {
-        await send(item, token)
-      } catch (error) {
-        const status = error.response?.status
-        if (status === 401 || status === 403) {
-          await put({ ...item, state: 'login' })
-          return
-        }
-        if (status >= 400 && status < 500 && ![408,429].includes(status)) {
-          await put({ ...item, state: 'blocked' })
-          continue
-        }
-        return
-      }
+    if (!account) return
+    if (!navigator.onLine) {
+      if ((await list(account)).some(item => item.state === 'pending')) await schedule(account)
+      return
     }
+    await drain(account, localStorage.getItem('token'), manual)
   }).catch(() => window.dispatchEvent(new Event('outbox-error')))
 }
 
 export function watchOutbox() {
+  navigator.serviceWorker?.addEventListener('message', ({ data }) => {
+    if (data?.type !== syncTag) return
+    window.dispatchEvent(new Event('outbox'))
+    if (data.delivered) window.dispatchEvent(new CustomEvent('report-delivered', { detail: data.delivered }))
+  })
   const retry = () => sync()
   window.addEventListener('storage', event => {
     if (location.pathname.startsWith('/demo/')) return

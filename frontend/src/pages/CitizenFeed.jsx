@@ -1,3 +1,4 @@
+import { clearBackground } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -71,7 +72,7 @@ export default function CitizenFeed() {
   const navigate = useNavigate()
   const [account] = useState(owner)
   const demo = account === 'demo'
-  const { items, online, failed, delivered } = useReports(account)
+  const { items, online, failed, delivered, background } = useReports(account)
   const waiting = items.filter(item => item.state !== 'practice')
   const lock = useRef(false)
   const [point, setPoint] = useState(null)
@@ -116,8 +117,9 @@ export default function CitizenFeed() {
     <nav><Link to="/">≋ BlueSignal</Link>
       {demo ? <a href="/demo/authority" target="_blank" rel="noopener">Open authority demo ↗</a> : <Link to="/feed">Community feed</Link>}
       <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
-      <button onClick={() => {
+      <button onClick={async () => {
         if (demo && location.pathname.startsWith('/demo/')) return navigate('/auth')
+        await clearBackground()
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth')
@@ -131,6 +133,7 @@ export default function CitizenFeed() {
     </div>
     <div className="rf-notice" role="status">
       {demo ? 'Demo mode · Nothing is published. The authority demo in this browser can review your photo and location.' :
+        background && waiting.some(item => item.state === 'pending') ? 'Background sync scheduled. You can close this tab. Stay signed in and reopen BlueSignal to check delivery.' :
         !online || waiting.length ? 'Saved reports send automatically when you’re online with BlueSignal open and signed in.' :
         'Share local conditions with the community. This form does not dispatch emergency help.'}
     </div>

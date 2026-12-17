@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
@@ -8,12 +8,15 @@ export default defineConfig({
     name: 'offline-shell',
     apply: 'build',
     enforce: 'post',
+    buildStart() {
+      this.emitFile({ type: 'chunk', id: fileURLToPath(new URL('./shell-worker.js', import.meta.url)), fileName: 'sw.js' })
+    },
     generateBundle(_, bundle) {
       const assets = ['/index.html', ...Object.keys(bundle)
-        .filter(name => /\.(js|css)$/.test(name)).map(name => '/' + name)]
-      const worker = readFileSync(new URL('./shell-worker.js', import.meta.url), 'utf8')
-      this.emitFile({ type: 'asset', fileName: 'sw.js',
-        source: worker.replace('VERSION', String(Date.now())).replace('ASSETS', JSON.stringify(assets)) })
+        .filter(name => name !== "sw.js" && /\.(js|css)$/.test(name)).map(name => '/' + name)]
+      const worker = bundle['sw.js']
+      worker.code = worker.code.replace('"__SHELL_ASSETS__"', JSON.stringify(assets))
+        .replace('__SHELL_VERSION__', String(Date.now()))
     }
   }],
   server: {

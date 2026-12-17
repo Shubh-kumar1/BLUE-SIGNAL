@@ -1,5 +1,10 @@
-const cacheName = 'blue-shell-' + VERSION
-const assets = ASSETS
+import { runBackground, syncTag } from './src/utils/outbox.js'
+
+self.addEventListener('sync', event => {
+  if (event.tag === syncTag) event.waitUntil(runBackground())
+})
+const cacheName = 'blue-shell-__SHELL_VERSION__'
+const assets = "__SHELL_ASSETS__"
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)))
 })

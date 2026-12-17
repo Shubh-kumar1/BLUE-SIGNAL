@@ -1,3 +1,4 @@
+import { clearBackground } from '../utils/outbox'
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import '../styles/Navbar.css'
@@ -25,7 +26,8 @@ function Navbar() {
     }
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await clearBackground()
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     setUser(null)

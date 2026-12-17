@@ -1,3 +1,4 @@
+import { clearBackground } from '../utils/outbox'
 import ReportPhoto from '../components/ReportPhoto'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -89,7 +90,8 @@ function HomeFeed() {
     navigate(`/profile/${username}`)
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await clearBackground()
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     navigate('/')

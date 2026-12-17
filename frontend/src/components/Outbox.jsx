@@ -6,9 +6,12 @@ export function useReports(account) {
   const [items, setItems] = useState([])
   const [online, setOnline] = useState(navigator.onLine)
   const [delivered, setDelivered] = useState(null)
+  const [background, setBackground] = useState(false)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let alive = true
+    const queued = () => setBackground(true)
+    window.addEventListener('background-queued', queued)
     const confirm = e => setDelivered(e.detail)
     window.addEventListener('report-delivered', confirm)
     const fail = () => setFailed(true)
@@ -25,12 +28,13 @@ export function useReports(account) {
     sync()
     return () => {
       alive = false
+      window.removeEventListener('background-queued', queued)
       events.forEach(name => window.removeEventListener(name, refresh))
       window.removeEventListener('report-delivered', confirm)
       window.removeEventListener('outbox-error', fail)
     }
   }, [account])
-  return { items, online, failed, delivered }
+  return { items, online, failed, delivered, background }
 }
 
 export function Thumbnail({ file }) {

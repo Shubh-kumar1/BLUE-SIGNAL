@@ -1,3 +1,4 @@
+import { clearBackground } from '../utils/outbox'
 import ReportPhoto from '../components/ReportPhoto'
 import axios from 'axios'
 import { Thumbnail } from '../components/Outbox'
@@ -134,8 +135,9 @@ export default function AuthorityDashboard({ practice = false }) {
     <nav><Link to="/">≋ BlueSignal</Link><span>Authority</span>
       {demo && <a href="/demo/citizen" target="_blank" rel="noopener">Open citizen demo ↗</a>}
       <a href="#monitor">Overview</a><a href="#analytics">Analytics</a>
-      <button onClick={() => {
+      <button onClick={async () => {
         if (practice) return navigate('/auth?portal=authority')
+        await clearBackground()
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth?portal=authority')
