@@ -43,22 +43,33 @@ async function api(path,signal,query) {
   return response.json()
 }
 
+function useIndexRefresh(active){
+  const [tick,set]=useState(0)
+  useEffect(()=>{
+    if(!active)return
+    const timer=setInterval(()=>{if(!document.hidden)set(n=>n+1)},30000)
+    return ()=>clearInterval(timer)
+  },[active])
+  return tick
+}
+
 export function useSemantic(rows,demo){
   const [retry,bump]=useState(0)
   const [phrase,update]=useState('')
   const [state,set]=useState({matches:null})
+  const tick=useIndexRefresh(!demo && !!phrase)
   const revision=rows?.map(r=>[r.id,r.analysis_status].join(':')).join(',')
   useEffect(()=>{
     if(!phrase){set({matches:null});return}
     const controller=new AbortController()
     const {signal}=controller
-    set({loading:true,matches:null})
+    set(old=>old.forPhrase===phrase?old:{loading:true,matches:null})
     const pending=demo?practiceSearch(phrase,rows||[]):api('/semantic',signal,phrase).then(v=>v.matches)
     pending.then(matches=>{
-      if(!signal.aborted)set({matches:new Map(matches.slice(0,50).map(r=>[r.id,r.similarity]))})
+      if(!signal.aborted)set({forPhrase:phrase,matches:new Map(matches.slice(0,50).map(r=>[r.id,r.similarity]))})
     }).catch(()=>{if(!signal.aborted)set({error:true,matches:null})})
     return ()=>controller.abort()
-  },[phrase,demo,revision,retry])
+  },[phrase,demo,revision,retry,tick])
   return {...state,phrase,setPhrase(value){update(value);bump(n=>n+1)}}
 }
 
@@ -88,11 +99,12 @@ function nearby(a,b){
 
 export function Duplicates({row,rows,demo,open}){
   const [state,set]=useState(null)
+  const tick=useIndexRefresh(!demo)
   const revision=rows.map(r=>r.id+':'+r.analysis_status).join(',')
   useEffect(()=>{
     const controller=new AbortController()
     const {signal}=controller
-    set(null)
+    set(old=>old?.source===row.id?old:null)
     async function check(){
       if(!demo)return api('/hotspots/'+row.id+'/duplicates',signal)
       const candidates=rows.filter(r=>r.id!==row.id && !!r.local===!!row.local &&
@@ -103,9 +115,9 @@ export function Duplicates({row,rows,demo,open}){
         return {...x,metres:Math.round(nearby(row,target)),minutes:Math.round(Math.abs(row.createdAt-target.createdAt)/60000)}
       })}
     }
-    check().then(s=>{if(!signal.aborted)set(s)}).catch(()=>{if(!signal.aborted)set({state:'unavailable'})})
+    check().then(s=>{if(!signal.aborted)set({...s,source:row.id})}).catch(()=>{if(!signal.aborted)set({state:'unavailable'})})
     return ()=>controller.abort()
-  },[row.id,revision,demo])
+  },[row.id,revision,demo,tick])
   return <section className="duplicates">
     <b>Possible duplicates</b>
     <small>{!state?'Checking nearby reports…':state.state==='not indexed'?'Waiting for indexing':

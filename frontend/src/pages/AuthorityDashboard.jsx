@@ -1,3 +1,4 @@
+import Briefing from "../components/Briefing"
 import { Duplicates, SemanticBar, useSemantic, similarity } from '../components/Intelligence'
 import ReportAnalysis, { ScoreLine, useReportAnalysis } from '../components/ReportAnalysis'
 import PushAlerts from '../components/PushAlerts'
@@ -203,6 +204,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
         <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
       </div>
+      {rows && !search.loading && !search.error && <Briefing rows={filtered} open={open}/>}
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">
         <Chart title="Urgency" rows={filtered} group={urgency} palette={colors}/>
