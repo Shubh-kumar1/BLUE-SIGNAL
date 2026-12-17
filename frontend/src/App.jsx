@@ -1,7 +1,7 @@
 import React, { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import ClickSpark from './components/ClickSpark'
+
+
 import ProtectedRoute from './components/ProtectedRoute'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -14,18 +14,12 @@ const AuthorityDashboard = lazy(() => import('./pages/AuthorityDashboard'))
 function App() {
   return (
     <Router>
-      <ClickSpark
-        sparkColor='#FFFCEF'
-        sparkSize={8}
-        sparkRadius={20}
-        sparkCount={6}
-        duration={500}
-      >
+
         <div className="app">
           <Suspense fallback={<div role="status">Loading page...</div>}>
             <Routes>
-              {/* Public Routes with Navbar */}
-              <Route path="/" element={<><Navbar /><Home /></>} />
+              {/* Public routes */}
+              <Route path="/" element={<Home />} />
 
               {/* Auth Route (Split Screen Login/Signup) */}
               <Route path="/auth" element={<AuthPage />} />
@@ -68,7 +62,7 @@ function App() {
             </Routes>
           </Suspense>
         </div>
-      </ClickSpark>
+
     </Router>
   )
 }

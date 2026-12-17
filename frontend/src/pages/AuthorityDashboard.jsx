@@ -4,17 +4,13 @@ import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
 import HotspotDigest from '../components/HotspotDigest'
 import '../styles/AuthorityDashboard.css'
-import maplibregl from 'maplibre-gl'
-import 'maplibre-gl/dist/maplibre-gl.css'
+import FloodMap from '../components/FloodMap'
 
 function AuthorityDashboard() {
   const navigate = useNavigate()
-  const [user, setUser] = useState(null)
+  const [connection, setConnection] = useState('Connecting to the report service…')
   const [reports, setReports] = useState([])
   const [selectedReport, setSelectedReport] = useState(null)
-  const mapContainerRef = useRef(null)
-  const mapRef = useRef(null)
-  const markersRef = useRef([])
   const eventSourceRef = useRef(null)
 
   useEffect(() => {
@@ -24,15 +20,17 @@ function AuthorityDashboard() {
       navigate('/auth')
       return
     }
-    setUser(userData)
+
 
     ;(async () => {
       try {
         const res = await axios.get(`${API_BASE_URL}/api/auth/authority/hotspots`, {
           headers: { Authorization: `Bearer ${token}` }
         })
+        setConnection('')
         setReports(res.data.hotspots || [])
       } catch (e) {
+        setConnection('Reports unavailable. Check your connection and refresh.')
         console.error(e)
       }
     })()
@@ -43,6 +41,7 @@ function AuthorityDashboard() {
       es.onmessage = (evt) => {
         try {
           const msg = JSON.parse(evt.data)
+          setConnection('')
           if (msg.type === 'snapshot' && Array.isArray(msg.data)) {
             setReports(msg.data)
           } else if (msg.type === 'hotspot' && msg.data) {
@@ -57,6 +56,7 @@ function AuthorityDashboard() {
         }
       }
       es.onerror = (e) => {
+        setConnection('Live updates disconnected. Reports may be incomplete.')
         console.warn('SSE error', e)
       }
     } catch (e) {
@@ -70,78 +70,9 @@ function AuthorityDashboard() {
     }
   }, [navigate])
 
-  const loadData = async () => {}
 
-  useEffect(() => {
-    if (mapRef.current || !mapContainerRef.current) return
 
-    const indiaBounds = [
-      [68.0, 6.0],   // SW
-      [97.5, 35.8]   // NE
-    ]
-
-    const map = new maplibregl.Map({
-      container: mapContainerRef.current,
-      style: 'https://demotiles.maplibre.org/style.json',
-      center: [78.9629, 20.5937], // India centroid
-      zoom: 4,
-      maxBounds: indiaBounds
-    })
-
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
-    map.fitBounds(indiaBounds, { padding: 40, duration: 0 })
-
-    mapRef.current = map
-
-    return () => {
-      map.remove()
-      mapRef.current = null
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!mapRef.current) return
-
-    markersRef.current.forEach(m => m.remove())
-    markersRef.current = []
-
-    reports
-      .filter(r => typeof r.longitude === 'number' && typeof r.latitude === 'number')
-      .forEach(r => {
-        const el = document.createElement('div')
-        el.style.width = '12px'
-        el.style.height = '12px'
-        el.style.borderRadius = '50%'
-        el.style.background = '#C62828' // red hotspot
-        el.style.border = '2px solid #FFFCEF'
-        el.style.boxShadow = '0 0 0 2px rgba(198,40,40,0.25)'
-
-        const popupContent = document.createElement('div')
-        popupContent.style.fontFamily = "'Roboto Mono', monospace"
-        popupContent.style.color = '#1a1a1a'
-        const title = document.createElement('div')
-        title.style.fontWeight = '700'
-        title.style.marginBottom = '6px'
-        title.textContent = r.title || 'Report'
-        const location = document.createElement('div')
-        location.style.fontSize = '12px'
-        location.style.opacity = '0.8'
-        location.textContent = r.location_name || ''
-        popupContent.append(title, location)
-
-        const marker = new maplibregl.Marker({ element: el })
-          .setLngLat([r.longitude, r.latitude])
-          .setPopup(new maplibregl.Popup({ offset: 12 }).setDOMContent(popupContent))
-          .addTo(mapRef.current)
-
-        el.addEventListener('click', () => setSelectedReport(r))
-
-        markersRef.current.push(marker)
-      })
-  }, [reports])
-
-  return (
-    <div className="authority-page">
+  return (<div className="authority-page">
       <div className="header">
         <h1>AUTHORITY DASHBOARD</h1>
         <div>
@@ -159,10 +90,8 @@ function AuthorityDashboard() {
         </div>
       </div>
 
-      <div className="main">
-        <div className="map-container">
-          <div ref={mapContainerRef} className="map" />
-        </div>
+      {connection && <p role="status">{connection}</p>}<div className="main">
+        <FloodMap reports={reports} onSelect={setSelectedReport} selection={selectedReport} />
 
         <div className="side-panel">
           {selectedReport ? (
@@ -206,7 +135,7 @@ function AuthorityDashboard() {
         </div>
         <div className="stat">
           <div className="stat-value">{reports.filter(r => r.status === 'verified').length}</div>
-          <div className="stat-label">ACTIVE</div>
+          <div className="stat-label">VERIFIED</div>
         </div>
       </div>
     </div>
