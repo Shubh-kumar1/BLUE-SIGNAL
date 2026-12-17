@@ -289,3 +289,5 @@
     gap: 8px;
   }
 }
+.home-feed .post-content {min-width:0;overflow-wrap:anywhere}
+.home-feed .report-picture {display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#102f5120}

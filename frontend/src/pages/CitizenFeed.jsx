@@ -1,152 +1,124 @@
-import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
+import LocationPicker from '../components/LocationPicker'
+import PhotoPicker from '../components/PhotoPicker'
 import '../styles/CitizenFeed.css'
 
-function CitizenFeed() {
-  const navigate = useNavigate()
-  const [user, setUser] = useState(null)
+const types = ['Water on road', 'Road blocked', 'Building flooded', 'River overflow']
+const endpoint = API_BASE_URL + '/api/auth/citizen/posts'
+const headers = () => ({ Authorization: 'Bearer ' + localStorage.getItem('token') })
+
+function History() {
   const [posts, setPosts] = useState([])
-  const [showModal, setShowModal] = useState(false)
-  const [formData, setFormData] = useState({ title: '', description: '', latitude: '', longitude: '' })
-  const [imageFile, setImageFile] = useState(null)
-  const [uploading, setUploading] = useState(false)
-  const [message, setMessage] = useState('')
-
-  useEffect(() => {
-    const token = localStorage.getItem('token')
-    const userData = JSON.parse(localStorage.getItem('user') || '{}')
-    if (!token || userData.role !== 'citizen') {
-      navigate('/auth')
-      return
-    }
-    setUser(userData)
-    loadFeed()
-    const interval = setInterval(loadFeed, 5000)
-    return () => clearInterval(interval)
-  }, [navigate])
-
-  const loadFeed = async () => {
+  const [status, setStatus] = useState('')
+  async function load(e) {
+    if (!e.currentTarget.open) return
+    setStatus('Loading…')
     try {
-      const token = localStorage.getItem('token')
-      const response = await axios.get(`${API_BASE_URL}/api/auth/citizen/posts`, {
-        headers: { Authorization: `Bearer ${token}` }
-      })
-      setPosts(response.data.posts || [])
-    } catch (err) {
-      console.error(err)
+      const { data } = await axios.get(endpoint, { headers: headers(), timeout: 30000 })
+      setPosts(data.posts)
+      setStatus(data.posts.length ? '' : 'No reports yet.')
+    } catch {
+      setStatus('Could not load your reports. Close and reopen to retry.')
     }
   }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setUploading(true)
-    setMessage('')
-    try {
-      const token = localStorage.getItem('token')
-      const fd = new FormData()
-      fd.append('title', formData.title)
-      fd.append('description', formData.description)
-      if (formData.latitude) fd.append('latitude', String(parseFloat(formData.latitude)))
-      if (formData.longitude) fd.append('longitude', String(parseFloat(formData.longitude)))
-      fd.append('location_name', 'Current Location')
-      if (imageFile) fd.append('image', imageFile)
-
-      const response = await axios.post(`${API_BASE_URL}/api/auth/citizen/posts`, fd, {
-        headers: { 
-          Authorization: `Bearer ${token}`
-        }
-      })
-      
-      console.log('Response:', response.data)
-      setMessage('Report submitted successfully! AI is processing your report.')
-      setFormData({ title: '', description: '', latitude: '', longitude: '' })
-      setImageFile(null)
-      setShowModal(false)
-      
-      // Redirect to feed after successful submission
-      setTimeout(() => {
-        navigate('/feed')
-      }, 2000)
-      
-    } catch (err) {
-      console.error('Submission error:', err)
-      setMessage('Failed to submit report: ' + (err.response?.data?.error || 'Unknown error'))
-    } finally {
-      setUploading(false)
-    }
-  }
-
-  const handleLocation = () => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition((pos) => {
-        setFormData(prev => ({
-          ...prev,
-          latitude: pos.coords.latitude.toFixed(6),
-          longitude: pos.coords.longitude.toFixed(6)
-        }))
-        setMessage('Location captured')
-      })
-    }
-  }
-
-  return (
-    <div className="citizen-page">
-      <div className="header">
-        <h1>FLOOD REPORTS</h1>
-        <div>
-          <button onClick={() => navigate('/feed')} className="btn btn-secondary">VIEW COMMUNITY FEED</button>
-          <button onClick={() => setShowModal(true)} className="btn">SUBMIT REPORT</button>
-          <button onClick={() => { localStorage.clear(); navigate('/auth') }} className="btn-secondary">LOGOUT</button>
-        </div>
-      </div>
-
-      {message && <div className="message">{message}</div>}
-
-      <div className="posts">
-        {posts.length === 0 ? (
-          <p className="empty">No reports yet</p>
-        ) : (
-          posts.map(post => (
-            <div key={post.id} className="card">
-              <div className="card-header">
-                <h2>{post.title}</h2>
-                <span className={`status ${post.status}`}>{post.status.toUpperCase()}</span>
-              </div>
-              <p>{post.description}</p>
-              <div className="meta">
-                <span>{post.location_name || 'No location'}</span>
-                <span>{new Date(post.created_at).toLocaleString()}</span>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-
-      {showModal && (
-        <div className="modal" onClick={() => setShowModal(false)}>
-          <div className="modal-content" onClick={e => e.stopPropagation()}>
-            <h2>NEW REPORT</h2>
-            <form onSubmit={handleSubmit}>
-              <input type="text" placeholder="TITLE" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} required />
-              <textarea placeholder="DESCRIPTION" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} required></textarea>
-              <div className="row">
-                <input type="number" step="any" placeholder="LATITUDE" value={formData.latitude} onChange={e => setFormData({...formData, latitude: e.target.value})} />
-                <input type="number" step="any" placeholder="LONGITUDE" value={formData.longitude} onChange={e => setFormData({...formData, longitude: e.target.value})} />
-              </div>
-              <input type="file" accept="image/*" onChange={e => setImageFile(e.target.files?.[0] || null)} />
-              <button type="button" onClick={handleLocation} className="btn-secondary">USE MY LOCATION</button>
-              <div className="actions">
-                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">CANCEL</button>
-                <button type="submit" disabled={uploading} className="btn">{uploading ? 'SUBMITTING...' : 'SUBMIT'}</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-    </div>
-  )
+  return <details className="rf-panel" onToggle={load}>
+    <summary>My reports</summary>
+    {status || posts.map(post => <article key={post.id}>
+      <strong>{post.title} · {post.status}</strong>
+      <div>{post.description}</div>
+      <small>{post.location_name} · {new Date(post.created_at).toLocaleString()}</small>
+    </article>)}
+  </details>
 }
 
-export default CitizenFeed
+export default function CitizenFeed() {
+  const navigate = useNavigate()
+  const lock = useRef(false)
+  const [point, setPoint] = useState(null)
+  const [type, setType] = useState('')
+  const [photo, setPhoto] = useState(null)
+  const [preparing, setPreparing] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+
+  async function submit(event) {
+    event.preventDefault()
+    if (lock.current || preparing) return
+    const { landmark, notes } = event.currentTarget.elements
+    const description = notes.value.trim()
+    if (!point) return setError('Use GPS or pin the flood location on the map.')
+    if (!type && !description) return setError('Choose a flood type or describe what you see.')
+    lock.current = true
+    setSending(true)
+    setError('')
+    const body = new FormData()
+    body.append('title', type || 'Flood report')
+    body.append('description', description || type)
+    body.append('latitude', point[0].toFixed(6))
+    body.append('longitude', point[1].toFixed(6))
+    body.append('location_name', landmark.value.trim() || 'Pinned location')
+    if (photo) body.append('image', photo)
+    try {
+      await axios.post(endpoint, body, { headers: headers(), timeout: 90000 })
+      setSent(true)
+      window.scrollTo(0, 0)
+    } catch (err) {
+      const message = err.response?.data?.error
+      setError(!err.response ? 'Delivery uncertain. Check My reports before trying again.' :
+        err.response.status === 401 ? 'Session expired. Sign in again to report.' :
+        typeof message === 'string' ? message : 'Could not send your report. Please retry.')
+    } finally {
+      lock.current = false
+      setSending(false)
+    }
+  }
+
+  return <main className="report-flow">
+    <nav><Link to="/">≋ BlueSignal</Link><Link to="/feed">Community feed</Link>
+      <button onClick={() => {
+        localStorage.removeItem('user')
+        localStorage.removeItem('token')
+        navigate('/auth')
+      }}>Sign out</button>
+    </nav>
+    {sent ? <section className="rf-panel rf-success" role="status">
+      <h1>Report sent</h1>
+      <div>Thanks for sharing what you saw. Check My reports for its status.</div>
+      <Link to="/feed">View community feed →</Link>
+      <button onClick={() => {
+        setType('')
+        setPhoto(null)
+        setPoint(null)
+        setSent(false)
+      }}>Report another flood</button>
+    </section> : <>
+      <h1>Report flooding</h1>
+      <div>This is a community report. It won’t dispatch emergency help.</div>
+      <form onSubmit={submit}>
+        <fieldset disabled={sending}>
+          <LocationPicker point={point} onChange={next => { setPoint(next); setError('') }}/>
+          <section className="rf-panel">
+            <h2>What do you see?</h2>
+            <div>Choose one or add a description.</div>
+            <div className="rf-choices">
+              {types.map(item => <button key={item} type="button" aria-pressed={type === item}
+                onClick={() => { setType(item === type ? '' : item); setError('') }}>{item}</button>)}
+            </div>
+            <label>Details
+              <textarea name="notes" rows="2" maxLength="2000" placeholder="Water is rising near the bus stop…" onChange={() => setError('')}/>
+            </label>
+            <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>
+            <div>Your location pin, details and photo may be visible to the community.</div>
+            {error && <div role="alert">{error}</div>}
+            <button className="rf-send" disabled={sending || preparing} type="submit">{sending ? 'Sending…' : 'Send flood report →'}</button>
+          </section>
+        </fieldset>
+      </form>
+    </>}
+    <History/>
+  </main>
+}

@@ -177,7 +177,11 @@ function HomeFeed() {
               </div>
 
               <h3 className="post-title">{post.title}</h3>
-              <p className="post-description">{post.description}</p>
+              {post.description !== post.title && <p className="post-description">{post.description}</p>}
+              {/^\/uploads\/[\w.-]+$/.test(post.media_url) && (
+                <img className="report-picture" loading="lazy" src={API_BASE_URL + post.media_url}
+                  alt={'Photo attached to ' + post.title} />
+              )}
               
               {post.location_name && (
                 <div className="post-location">
