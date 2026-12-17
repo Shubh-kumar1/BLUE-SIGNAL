@@ -182,6 +182,19 @@ class BlueSignalAPITests(unittest.TestCase):
             self.assertEqual(job_status, "completed", "AI job did not finish")
         return response.json(), token
 
+    def test_local_notifications_follow_commit_only(self):
+        with patch.dict(os.environ, {"SINGLE_WORKER_STREAMS": "true"}), patch.object(main, "publish") as send:
+            with SessionLocal() as db:
+                main.queue_stream_change(db)
+                send.assert_not_called()
+                db.commit()
+                self.assertEqual(send.call_count, 2)
+            with SessionLocal() as db:
+                main.queue_stream_change(db)
+                db.rollback()
+                self.assertEqual(send.call_count, 2)
+        self.assertEqual(self.client.get("/healthz").json(), {"status": "ok"})
+
     def test_health_and_test_endpoints(self):
         health = self.client.get("/api/health")
         self.assertEqual(health.status_code, 200)

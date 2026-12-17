@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.responses import Response, FileResponse
 from pydantic import ValidationError
-from sqlalchemy import select, text
+from sqlalchemy import event, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from starlette.datastructures import UploadFile as StarletteUploadFile
@@ -83,6 +83,11 @@ MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
 
 
+def single_worker_streams() -> bool:
+    """Use local fan-out on one process, including with a transaction pooler."""
+    return os.getenv("SINGLE_WORKER_STREAMS", "false").lower() == "true"
+
+
 def manual_review_only() -> bool:
     return os.getenv("MANUAL_REVIEW_ONLY", os.getenv("RENDER", "false")).lower() == "true"
 
@@ -104,7 +109,8 @@ async def lifespan(app: FastAPI):
         ai_job_worker.start()
     postgres_listener = None
     try:
-        postgres_listener = start_postgres_listener(engine, refresh_streams)
+        if not single_worker_streams():
+            postgres_listener = start_postgres_listener(engine, refresh_streams)
         logger.info("FastAPI application started with %s", engine.dialect.name)
         yield
     finally:
@@ -150,6 +156,12 @@ async def compatibility_http_exception_handler(request: Request, exc: HTTPExcept
 async def unhandled_exception_handler(request: Request, exc: Exception):
     logger.exception("Unhandled request error for %s %s", request.method, request.url.path)
     return JSONResponse(status_code=500, content={"error": "Internal server error"})
+
+
+@app.get("/healthz")
+def liveness() -> dict:
+    # Platform probes should not continuously wake a suspended database.
+    return {"status": "ok"}
 
 
 @app.get("/api/health")
@@ -583,6 +595,14 @@ def process_report(report_id: int, image_path: str | None) -> bool:
 
 
 def queue_stream_change(db: Session) -> None:
+    if single_worker_streams():
+        # An SSE client refreshes its snapshot only after the transaction succeeds.
+        def committed(session: Session) -> None:
+            publish(hotspot_listeners, {"type": "_resync"})
+            publish(post_listeners, {"type": "_resync"})
+
+        event.listen(db, "after_commit", committed, once=True)
+        return
     if db.get_bind().dialect.name == "postgresql":
         db.execute(text("SELECT pg_notify('bluesignal_changes', 'refresh')"))
 

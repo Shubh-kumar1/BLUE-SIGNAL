@@ -11,3 +11,9 @@ The current legacy Flask service writes SQLite and photos to its local filesyste
 7. Switch the frontend API origin only after testing. Preserve the former system until the new system is accepted. If a check fails before cutover, keep the existing origin. After cutover, reconcile new writes before any rollback.
 
 Free hosts can sleep or exhaust quotas. This application must not be relied on for emergency dispatch.
+
+## Fresh Neon Free deployment
+
+Use a new empty Neon Free project. Keep production secrets in the host environment only. Run the backend from the backend directory with pip install -r requirements.txt and sh start-free.sh. Set the canonical CORS_ORIGINS, a pooled TLS DATABASE_URL, SECRET_KEY and AUTHORITY_REGISTRATION_TOKEN. The invitation code is available to the owner in the web service environment and must stay private.
+
+This entry point runs Alembic before accepting traffic and uses a single process with after-commit events. It needs no dedicated LISTEN connection. Use /healthz for platform liveness checks and /api/health to test the database. This setup disables paid AI services and background inference. For multiple replicas switch to direct PostgreSQL connections and disable SINGLE_WORKER_STREAMS.
