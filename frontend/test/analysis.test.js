@@ -20,3 +20,13 @@ test('Synthetic demo events do not trigger model downloads, but citizen practice
   assert.equal(nextAnalysis([row],true,{}).kind,'text')
   assert.equal(nextAnalysis([row],true,{practice:{text:{label:'test'}}}).kind,'photo')
 })
+
+test('Server jobs take priority and failed jobs resume in the browser', () => {
+  const row = {id:1, media_url:'/api/posts/1/photo', analysis_status:'queued'}
+  assert.equal(nextAnalysis([row],false,{}), null)
+  row.analysis_status = 'processing'
+  row.browser_analysis = {text:{label:'flooding or rising water'}}
+  assert.equal(nextAnalysis([row],false,{}), null)
+  row.analysis_status = 'failed'
+  assert.equal(nextAnalysis([row],false,{}).kind, 'photo')
+})

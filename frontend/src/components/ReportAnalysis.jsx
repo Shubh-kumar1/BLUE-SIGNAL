@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { kindsFor, nextAnalysis } from '../utils/analysisQueue'
+import { kindsFor, nextAnalysis, serverPending } from '../utils/analysisQueue'
 import { API_BASE_URL } from '../api/api'
 import '../styles/ReportAnalysis.css'
 
@@ -169,7 +169,7 @@ export function ScoreLine({row, demo, analysis}) {
   if (demo && !row.local && !values.requested) return null
   return <small className="score-line">{kindsFor(row).map(kind => {
     const value = values[kind]
-    return (kind === 'text' ? 'Text ' : 'Photo ') + (value?.label ? Math.round(value.score * 100) + '%' : value || 'queued')
+    return (kind === 'text' ? 'Text ' : 'Photo ') + (value?.label ? Math.round(value.score * 100) + '%' : value || (serverPending(row) ? 'processing' : 'queued'))
   }).join(' · ')}</small>
 }
 
@@ -181,7 +181,7 @@ export default function ReportAnalysis({ row, demo, analysis }) {
   const busy = !manual && kinds.some(kind => !results[kind]?.label && results[kind] !== 'Unavailable')
   const retry = kinds.some(kind => results[kind] === 'Unavailable')
   return <section id="ai-review" tabIndex={-1} className="report-ai" aria-label="AI review">
-    <div className="ai-heading"><strong>AI review</strong><small>{demo ? 'On this device' : kinds.every(k => results[k]?.label) ? 'Saved' : 'Automatic'}</small></div>
+    <div className="ai-heading"><strong>AI review</strong><small>{demo ? 'On this device' : kinds.every(k => results[k]?.label) ? 'Saved' : serverPending(row) ? 'Server processing' : 'Automatic'}</small></div>
     {kinds.map(kind => {
       const result = results[kind]
       const percent = result?.label && Math.round(result.score * 100)
@@ -190,13 +190,13 @@ export default function ReportAnalysis({ row, demo, analysis }) {
         {result?.label ? <>
           <div className="ai-score"><span>{result.label}</span><b>{percent}%</b></div>
           <meter min="0" max="1" value={result.score} aria-label={kind + ' model confidence'}/>
-        </> : <small role="status">{result || (manual ? 'Ready to analyze' : 'Queued')}</small>}
+        </> : <small role="status">{result || (manual ? 'Ready to analyze' : serverPending(row) ? 'Processing on server…' : 'Queued')}</small>}
       </div>
     })}
     {!demo && !busy && results.text === 'Unavailable' && <TextFallback id={row.id}/>}
     {!hasPhoto && <small>No photo attached</small>}
     {!busy && (retry || manual) && <button type="button" onClick={() => analysis.request(row)}>{retry ? 'Retry analysis' : 'Analyze report'}</button>}
-    <small>{!results.text ? 'First use downloads model files (about 90 MB for text, 160 MB more for photos). Use Wi-Fi if data is limited.' :
+    <small>{serverPending(row) ? 'Analysis continues if you close this dashboard.' : !results.text ? 'First use downloads model files (about 90 MB for text, 160 MB more for photos). Use Wi-Fi if data is limited.' :
       'Confidence shows relative matches among possible labels. Check the evidence before verifying.'}</small>
   </section>
 }

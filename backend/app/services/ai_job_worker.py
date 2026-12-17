@@ -23,10 +23,13 @@ class AIJobWorker:
         upload_folder: Path,
         process_report: Callable[[int, str | None], bool],
         poll_interval: float = 0.5,
+        on_change: Callable[[Session], None] | None = None,
     ) -> None:
         self.upload_folder = upload_folder
         self.process_report = process_report
         self.poll_interval = poll_interval
+        self.on_change = on_change
+        self._wake = threading.Event()
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -41,8 +44,12 @@ class AIJobWorker:
         )
         self._thread.start()
 
+    def wake(self) -> None:
+        self._wake.set()
+
     def stop(self) -> None:
         self._stop_event.set()
+        self.wake()
         if self._thread:
             self._thread.join(timeout=30)
             if self._thread.is_alive():
@@ -60,7 +67,8 @@ class AIJobWorker:
                 continue
             retry_delay = 1.0
             if job is None:
-                self._stop_event.wait(self.poll_interval)
+                self._wake.wait(self.poll_interval)
+                self._wake.clear()
                 continue
 
             job_id, report_id, image_filename = job
@@ -73,7 +81,7 @@ class AIJobWorker:
             self._finish_job(job_id, report_id, succeeded)
 
     def _claim_next_job(self) -> tuple[int, int, str | None] | None:
-        stale_before = datetime.now(timezone.utc) - timedelta(minutes=30)
+        stale_before = datetime.now(timezone.utc) - timedelta(minutes=8 if self.on_change else 30)
         with SessionLocal() as db:
             job = db.scalar(
                 select(AIJob)
@@ -97,6 +105,8 @@ class AIJobWorker:
                 job.locked_at = None
                 job.last_error = "Worker lease expired"
                 self._mark_report_failed(db, job.report_id)
+                if self.on_change:
+                    self.on_change(db)
                 db.commit()
                 return None
 
@@ -112,10 +122,13 @@ class AIJobWorker:
                 if job is None:
                     logger.error("AI job %s disappeared while processing", job_id)
                     return
-                job.status = "completed" if succeeded else "failed"
+                retry = self.on_change and not succeeded and job.attempts < 2
+                job.status = "completed" if succeeded else ("queued" if retry else "failed")
                 job.locked_at = None
                 job.last_error = None if succeeded else "Report analysis failed"
-                if not succeeded:
+                if self.on_change:
+                    self.on_change(db)
+                elif not succeeded:
                     self._mark_report_failed(db, report_id)
                 db.commit()
         except SQLAlchemyError:

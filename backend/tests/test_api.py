@@ -169,6 +169,44 @@ class BlueSignalAPITests(unittest.TestCase):
         self.assertFalse(row["verified"])
         self.assertEqual(row["status"], "pending_review")
 
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true", "SERVER_SCORES": "true"})
+    def test_dashboard_independent_analysis(self):
+        from app.services.server_scores import score_report
+        worker = main.app.state.ai_job_worker
+        worker.stop()
+        self.register("offlinewriter")
+        headers = self.auth(self.login("offlinewriter"))
+        created = self.client.post("/api/auth/citizen/posts", headers=headers,
+                                   data={"description": "Road flooded", "latitude": 19, "longitude": 72},
+                                   files={"image": ("test.jpg", b"\xff\xd8\xffsample", "image/jpeg")})
+        self.assertEqual(created.status_code, 202, created.text)
+        result = {"label": "flooding or rising water", "score": 0.99, "source": "server"}
+        worker.process_report = lambda rid, _: score_report(rid, main.queue_stream_change)
+        worker.on_change = main.queue_stream_change
+        try:
+            with patch("app.services.server_scores.predict", side_effect=[
+                result, RuntimeError("transient"), dict(result, label="a flooded street or submerged buildings")
+            ]) as predict:
+                worker.start()
+                for _ in range(100):
+                    with SessionLocal() as db:
+                        job = db.scalar(select(AIJob))
+                        if job.status == "completed":
+                            report = db.get(Report, job.report_id)
+                            self.assertEqual(set(report.browser_analysis), {"text", "photo"})
+                            self.assertFalse(report.verified)
+                            self.assertEqual(job.attempts, 2)
+                            break
+                    time.sleep(0.05)
+                else:
+                    self.fail("Job did not complete")
+                self.assertEqual([call.args[0] for call in predict.call_args_list], ["text", "photo", "photo"])
+        finally:
+            worker.stop()
+            worker.on_change = None
+            worker.process_report = main.process_report
+            worker.start()
+
     def test_hotspot_digest_compares_nearby_report_windows(self):
         self.assertEqual(self.register("digestcitizen").status_code, 201)
         self.assertEqual(self.register(

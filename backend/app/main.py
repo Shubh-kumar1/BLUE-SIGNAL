@@ -57,6 +57,7 @@ from app.services.classification_service import (
     ImageClassificationResult,
 )
 from app.services.ai_job_worker import AIJobWorker
+from app.services.server_scores import score_report
 from app.services.hotspot_digest import build_hotspot_digest
 from app.services.report_service import all_reports, create_post, create_report, map_reports, posts_with_votes, user_posts, user_profile
 from app.services.sse_service import (
@@ -89,6 +90,10 @@ def single_worker_streams() -> bool:
     return os.getenv("SINGLE_WORKER_STREAMS", "false").lower() == "true"
 
 
+def server_scores() -> bool:
+    return os.getenv("SERVER_SCORES", "false").lower() == "true"
+
+
 def manual_review_only() -> bool:
     return os.getenv("MANUAL_REVIEW_ONLY", os.getenv("RENDER", "false")).lower() == "true"
 
@@ -104,9 +109,15 @@ async def lifespan(app: FastAPI):
     await startup_healthcheck()
     if not manual_review_only():
         classification_service.load_in_background()
-    ai_job_worker = AIJobWorker(UPLOAD_FOLDER, process_report)
+    if server_scores():
+        ai_job_worker = AIJobWorker(
+            UPLOAD_FOLDER, lambda report_id, _: score_report(report_id, queue_stream_change),
+            poll_interval=180, on_change=queue_stream_change,
+        )
+    else:
+        ai_job_worker = AIJobWorker(UPLOAD_FOLDER, process_report)
     app.state.ai_job_worker = ai_job_worker
-    if not manual_review_only():
+    if server_scores() or not manual_review_only():
         ai_job_worker.start()
     postgres_listener = None
     try:
@@ -283,6 +294,8 @@ async def create_citizen_post(request: Request, tasks: BackgroundTasks, user: Us
         location_name,
         body,
     )
+    if server_scores():
+        request.app.state.ai_job_worker.wake()
     tasks.add_task(push.notify, report_id)
     return {
         "message": "Report received for review.",
@@ -353,7 +366,7 @@ def persist_citizen_report(
                 post.media_url = f"/api/posts/{post.id}/photo"
             if manual_review_only():
                 post.status = "pending_review"
-            else:
+            if server_scores() or not manual_review_only():
                 db.add(AIJob(report_id=report.id))
             queue_stream_change(db)
             db.commit()

@@ -1,6 +1,7 @@
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
+from app.models.ai_job import AIJob
 from app.models.post import Post
 from app.models.report import Report
 from app.models.user import User
@@ -63,19 +64,20 @@ def user_posts(db: Session, user_id: int) -> list[dict]:
 
 def map_reports(db: Session) -> list[dict]:
     rows = db.execute(
-        select(Report, Post).join(Post, Post.id == Report.post_id).order_by(Report.created_at.desc())
+        select(Report, Post, AIJob.status).join(Post, Post.id == Report.post_id)
+        .outerjoin(AIJob, AIJob.report_id == Report.id).order_by(Report.created_at.desc())
     ).all()
     return [{
         "id": report.id, "post_id": report.post_id, "title": post.title,
         "media_url": post.media_url, "verified": report.verified, "verified_at": report.verified_at,
-        "browser_analysis": report.browser_analysis,
+        "browser_analysis": report.browser_analysis, "analysis_status": job_status,
         "can_verify": report.verified_by is None, "created_at": report.created_at,
         "description": post.description, "urgency_level": report.urgency_level,
         "flood_type": report.flood_type, "ai_summary": report.ai_summary,
         "image_classification": report.image_classification,
         "latitude": report.latitude, "longitude": report.longitude,
         "location_name": report.location_name, "status": post.status,
-    } for report, post in rows]
+    } for report, post, job_status in rows]
 
 
 def all_reports(db: Session) -> list[dict]:

@@ -20,11 +20,16 @@ This entry point runs Alembic before accepting traffic and uses a single process
 
 ## Browser AI and free-only fallback
 
-An open authority dashboard processes reports automatically, including missing scores on startup.
+The free API sets SERVER_SCORES=true. Posts, photos and AI jobs commit together.
+One CPU worker runs quantized DistilBERT and CLIP ViT sequentially with no browser required.
+Weights are downloaded from pinned revisions and checked against SHA-256 hashes.
+The first job after a fresh deployment may take longer. A stopped host resumes the queue
+when it wakes. Rebuild the CLIP label vectors with python app/services/cpu_inference.py build-prompts
+if the model or labels change. The authority browser handles missing legacy results and failed jobs.
 The browser loads pinned quantized DistilBERT MNLI and CLIP ViT-B/32 weights from
 Hugging Face on demand. Real report results are saved in PostgreSQL and streamed to other reviewers. Practice results stay in the tab. These are relative
 label scores, not calibrated flood probabilities. Human verification remains required.
-The free host does not load PyTorch.
+The free host uses ONNX Runtime and does not load PyTorch.
 
 Cloud text review is off by default. Only an operator who has confirmed the
 provider account has no billing or payment method should configure a server-side
