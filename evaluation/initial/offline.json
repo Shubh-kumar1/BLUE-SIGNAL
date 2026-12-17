@@ -1,0 +1,305 @@
+{
+  "chrome": "159.0.8154.60",
+  "samples": [
+    {
+      "id": 1,
+      "cleared": 325,
+      "eventMs": 252,
+      "writes": 1
+    },
+    {
+      "id": 2,
+      "cleared": 89,
+      "eventMs": 31,
+      "writes": 2
+    },
+    {
+      "id": 3,
+      "cleared": 97,
+      "eventMs": 41,
+      "writes": 3
+    },
+    {
+      "id": 4,
+      "cleared": 104,
+      "eventMs": 37,
+      "writes": 4
+    },
+    {
+      "id": 5,
+      "cleared": 98,
+      "eventMs": 38,
+      "writes": 5
+    },
+    {
+      "id": 6,
+      "cleared": 88,
+      "eventMs": 31,
+      "writes": 6
+    },
+    {
+      "id": 7,
+      "cleared": 97,
+      "eventMs": 34,
+      "writes": 7
+    },
+    {
+      "id": 8,
+      "cleared": 90,
+      "eventMs": 32,
+      "writes": 8
+    },
+    {
+      "id": 9,
+      "cleared": 91,
+      "eventMs": 26,
+      "writes": 9
+    },
+    {
+      "id": 10,
+      "cleared": 86,
+      "eventMs": 30,
+      "writes": 10
+    },
+    {
+      "id": 11,
+      "cleared": 94,
+      "eventMs": 27,
+      "writes": 11
+    },
+    {
+      "id": 12,
+      "cleared": 87,
+      "eventMs": 30,
+      "writes": 12
+    },
+    {
+      "id": 13,
+      "cleared": 94,
+      "eventMs": 30,
+      "writes": 13
+    },
+    {
+      "id": 14,
+      "cleared": 95,
+      "eventMs": 37,
+      "writes": 14
+    },
+    {
+      "id": 15,
+      "cleared": 94,
+      "eventMs": 42,
+      "writes": 15
+    },
+    {
+      "id": 16,
+      "cleared": 89,
+      "eventMs": 27,
+      "writes": 16
+    },
+    {
+      "id": 17,
+      "cleared": 91,
+      "eventMs": 31,
+      "writes": 17
+    },
+    {
+      "id": 18,
+      "cleared": 106,
+      "eventMs": 50,
+      "writes": 18
+    },
+    {
+      "id": 19,
+      "cleared": 105,
+      "eventMs": 36,
+      "writes": 19
+    },
+    {
+      "id": 20,
+      "cleared": 93,
+      "eventMs": 23,
+      "writes": 20
+    },
+    {
+      "id": 21,
+      "cleared": 91,
+      "eventMs": 33,
+      "writes": 21
+    },
+    {
+      "id": 22,
+      "cleared": 96,
+      "eventMs": 51,
+      "writes": 22
+    },
+    {
+      "id": 23,
+      "cleared": 91,
+      "eventMs": 30,
+      "writes": 23
+    },
+    {
+      "id": 24,
+      "cleared": 95,
+      "eventMs": 33,
+      "writes": 24
+    },
+    {
+      "id": 25,
+      "cleared": 88,
+      "eventMs": 29,
+      "writes": 25
+    },
+    {
+      "id": 26,
+      "cleared": 92,
+      "eventMs": 29,
+      "writes": 26
+    },
+    {
+      "id": 27,
+      "cleared": 90,
+      "eventMs": 28,
+      "writes": 27
+    },
+    {
+      "id": 28,
+      "cleared": 97,
+      "eventMs": 38,
+      "writes": 28
+    },
+    {
+      "id": 29,
+      "cleared": 99,
+      "eventMs": 52,
+      "writes": 29
+    },
+    {
+      "id": 30,
+      "cleared": 87,
+      "eventMs": 25,
+      "writes": 30
+    },
+    {
+      "id": 31,
+      "cleared": 104,
+      "eventMs": 42,
+      "writes": 31
+    },
+    {
+      "id": 32,
+      "cleared": 99,
+      "eventMs": 37,
+      "writes": 32
+    },
+    {
+      "id": 33,
+      "cleared": 88,
+      "eventMs": 42,
+      "writes": 33
+    },
+    {
+      "id": 34,
+      "cleared": 99,
+      "eventMs": 30,
+      "writes": 34
+    },
+    {
+      "id": 35,
+      "cleared": 94,
+      "eventMs": 37,
+      "writes": 35
+    },
+    {
+      "id": 36,
+      "cleared": 93,
+      "eventMs": 34,
+      "writes": 36
+    },
+    {
+      "id": 37,
+      "cleared": 83,
+      "eventMs": 26,
+      "writes": 37
+    },
+    {
+      "id": 38,
+      "cleared": 86,
+      "eventMs": 28,
+      "writes": 38
+    },
+    {
+      "id": 39,
+      "cleared": 93,
+      "eventMs": 31,
+      "writes": 39
+    },
+    {
+      "id": 40,
+      "cleared": 96,
+      "eventMs": 30,
+      "writes": 40
+    },
+    {
+      "id": 41,
+      "cleared": 93,
+      "eventMs": 42,
+      "writes": 41
+    },
+    {
+      "id": 42,
+      "cleared": 91,
+      "eventMs": 37,
+      "writes": 42
+    },
+    {
+      "id": 43,
+      "cleared": 104,
+      "eventMs": 50,
+      "writes": 43
+    },
+    {
+      "id": 44,
+      "cleared": 93,
+      "eventMs": 39,
+      "writes": 44
+    },
+    {
+      "id": 45,
+      "cleared": 86,
+      "eventMs": 31,
+      "writes": 45
+    },
+    {
+      "id": 46,
+      "cleared": 95,
+      "eventMs": 40,
+      "writes": 46
+    },
+    {
+      "id": 47,
+      "cleared": 100,
+      "eventMs": 37,
+      "writes": 47
+    },
+    {
+      "id": 48,
+      "cleared": 108,
+      "eventMs": 37,
+      "writes": 48
+    },
+    {
+      "id": 49,
+      "cleared": 98,
+      "eventMs": 29,
+      "writes": 49
+    },
+    {
+      "id": 50,
+      "cleared": 103,
+      "eventMs": 48,
+      "writes": 50
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "case": 1,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.996111
+  },
+  {
+    "case": 2,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.494419
+  },
+  {
+    "case": 3,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.475539
+  },
+  {
+    "case": 4,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.38165
+  },
+  {
+    "case": 5,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.754722
+  },
+  {
+    "case": 6,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.637176
+  },
+  {
+    "case": 7,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.617308
+  },
+  {
+    "case": 8,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.570664
+  },
+  {
+    "case": 9,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.997625
+  },
+  {
+    "case": 10,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.672709
+  },
+  {
+    "case": 11,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.969223
+  },
+  {
+    "case": 12,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.996895
+  },
+  {
+    "case": 13,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.780968
+  },
+  {
+    "case": 14,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.598474
+  },
+  {
+    "case": 15,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.974519
+  },
+  {
+    "case": 16,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.465157
+  },
+  {
+    "case": 17,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.812605
+  },
+  {
+    "case": 18,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.508638
+  },
+  {
+    "case": 19,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.914839
+  },
+  {
+    "case": 20,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.474342
+  },
+  {
+    "case": 21,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.912389
+  },
+  {
+    "case": 22,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.982296
+  },
+  {
+    "case": 23,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.63767
+  },
+  {
+    "case": 24,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.506135
+  },
+  {
+    "case": 25,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.957771
+  },
+  {
+    "case": 26,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.595799
+  },
+  {
+    "case": 27,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.535266
+  },
+  {
+    "case": 28,
+    "truth": 0,
+    "prediction": 2,
+    "confidence": 0.42674
+  },
+  {
+    "case": 29,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.96773
+  },
+  {
+    "case": 30,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.986453
+  },
+  {
+    "case": 31,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.62667
+  },
+  {
+    "case": 32,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.995064
+  },
+  {
+    "case": 33,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.52137
+  },
+  {
+    "case": 34,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.497032
+  },
+  {
+    "case": 35,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.562494
+  },
+  {
+    "case": 36,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.755223
+  },
+  {
+    "case": 37,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.946375
+  },
+  {
+    "case": 38,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.766113
+  },
+  {
+    "case": 39,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.525201
+  },
+  {
+    "case": 40,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.646844
+  },
+  {
+    "case": 41,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.89532
+  },
+  {
+    "case": 42,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.411874
+  },
+  {
+    "case": 43,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.439544
+  },
+  {
+    "case": 44,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.78386
+  },
+  {
+    "case": 45,
+    "truth": 0,
+    "prediction": 1,
+    "confidence": 0.490141
+  },
+  {
+    "case": 46,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.995032
+  },
+  {
+    "case": 47,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.490478
+  },
+  {
+    "case": 48,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.986337
+  },
+  {
+    "case": 49,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.942216
+  },
+  {
+    "case": 50,
+    "truth": 0,
+    "prediction": 0,
+    "confidence": 0.59457
+  },
+  {
+    "case": 51,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.593649
+  },
+  {
+    "case": 52,
+    "truth": 1,
+    "prediction": 0,
+    "confidence": 0.941752
+  },
+  {
+    "case": 53,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.890165
+  },
+  {
+    "case": 54,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.993626
+  },
+  {
+    "case": 55,
+    "truth": 1,
+    "prediction": 0,
+    "confidence": 0.905133
+  },
+  {
+    "case": 56,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.595511
+  },
+  {
+    "case": 57,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.751678
+  },
+  {
+    "case": 58,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.528474
+  },
+  {
+    "case": 59,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.510295
+  },
+  {
+    "case": 60,
+    "truth": 1,
+    "prediction": 0,
+    "confidence": 0.922963
+  },
+  {
+    "case": 61,
+    "truth": 1,
+    "prediction": 0,
+    "confidence": 0.992145
+  },
+  {
+    "case": 62,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.667118
+  },
+  {
+    "case": 63,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.656933
+  },
+  {
+    "case": 64,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.933702
+  },
+  {
+    "case": 65,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.529226
+  },
+  {
+    "case": 66,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.420503
+  },
+  {
+    "case": 67,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.927533
+  },
+  {
+    "case": 68,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.439769
+  },
+  {
+    "case": 69,
+    "truth": 1,
+    "prediction": 0,
+    "confidence": 0.976278
+  },
+  {
+    "case": 70,
+    "truth": 1,
+    "prediction": 0,
+    "confidence": 0.590828
+  },
+  {
+    "case": 71,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.967451
+  },
+  {
+    "case": 72,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.522574
+  },
+  {
+    "case": 73,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.881818
+  },
+  {
+    "case": 74,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.721373
+  },
+  {
+    "case": 75,
+    "truth": 1,
+    "prediction": 1,
+    "confidence": 0.717193
+  },
+  {
+    "case": 76,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.424572
+  },
+  {
+    "case": 77,
+    "truth": 2,
+    "prediction": 0,
+    "confidence": 0.464793
+  },
+  {
+    "case": 78,
+    "truth": 2,
+    "prediction": 0,
+    "confidence": 0.395764
+  },
+  {
+    "case": 79,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.492627
+  },
+  {
+    "case": 80,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.488707
+  },
+  {
+    "case": 81,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.47366
+  },
+  {
+    "case": 82,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.478746
+  },
+  {
+    "case": 83,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.74447
+  },
+  {
+    "case": 84,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.453059
+  },
+  {
+    "case": 85,
+    "truth": 2,
+    "prediction": 2,
+    "confidence": 0.432778
+  },
+  {
+    "case": 86,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.563658
+  },
+  {
+    "case": 87,
+    "truth": 2,
+    "prediction": 0,
+    "confidence": 0.429022
+  },
+  {
+    "case": 88,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.640958
+  },
+  {
+    "case": 89,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.655323
+  },
+  {
+    "case": 90,
+    "truth": 2,
+    "prediction": 2,
+    "confidence": 0.376469
+  },
+  {
+    "case": 91,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.703605
+  },
+  {
+    "case": 92,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.677292
+  },
+  {
+    "case": 93,
+    "truth": 2,
+    "prediction": 0,
+    "confidence": 0.592766
+  },
+  {
+    "case": 94,
+    "truth": 2,
+    "prediction": 0,
+    "confidence": 0.578461
+  },
+  {
+    "case": 95,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.761822
+  },
+  {
+    "case": 96,
+    "truth": 2,
+    "prediction": 2,
+    "confidence": 0.4052
+  },
+  {
+    "case": 97,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.549323
+  },
+  {
+    "case": 98,
+    "truth": 2,
+    "prediction": 0,
+    "confidence": 0.6871
+  },
+  {
+    "case": 99,
+    "truth": 2,
+    "prediction": 2,
+    "confidence": 0.397469
+  },
+  {
+    "case": 100,
+    "truth": 2,
+    "prediction": 1,
+    "confidence": 0.580293
+  }
+]

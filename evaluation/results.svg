@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 895" font-family="Arial,sans-serif" font-size="16" fill="#16314e">
+<rect width="900" height="895" fill="#f6f9ff"/>
+<text x="30" y="40" font-size="26" font-weight="700">BlueSignal   /   Local evaluation</text>
+<text x="30" y="84" font-size="19" font-weight="700">Reconnect to authority event, median ms · 50 paired reports</text>
+<text x="30" y="115" font-size="16" font-weight="400">Server-sent events</text>
+<rect x="230" y="100" width="12.968299711815561" height="19" fill="#0a827a" rx="4"/>
+<text x="255.96829971181558" y="115" font-size="16" font-weight="400">27.0</text>
+<text x="30" y="145" font-size="16" font-weight="400">2-second polling</text>
+<rect x="230" y="130" width="500.0" height="19" fill="#2864c7" rx="4"/>
+<text x="743.0" y="145" font-size="16" font-weight="400">1041.0</text>
+<text x="30" y="200" font-size="19" font-weight="700">API read latency, p95 ms · 500 authenticated requests per level</text>
+<text x="30" y="231" font-size="16" font-weight="400">1 concurrent</text>
+<rect x="230" y="216" width="23.4869457188414" height="19" fill="#0a827a" rx="4"/>
+<text x="266.4869457188414" y="231" font-size="16" font-weight="400">9.604</text>
+<text x="30" y="261" font-size="16" font-weight="400">5 concurrent</text>
+<rect x="230" y="246" width="103.05741144707366" height="19" fill="#2864c7" rx="4"/>
+<text x="346.05741144707366" y="261" font-size="16" font-weight="400">42.141</text>
+<text x="30" y="291" font-size="16" font-weight="400">10 concurrent</text>
+<rect x="230" y="276" width="192.6130083050466" height="19" fill="#2864c7" rx="4"/>
+<text x="435.6130083050466" y="291" font-size="16" font-weight="400">78.761</text>
+<text x="30" y="321" font-size="16" font-weight="400">20 concurrent</text>
+<rect x="230" y="306" width="500.0" height="19" fill="#2864c7" rx="4"/>
+<text x="743.0" y="321" font-size="16" font-weight="400">204.454</text>
+<text x="30" y="375" font-size="19" font-weight="700">CPU inference, median ms · 50 paired photo and text inputs</text>
+<text x="30" y="406" font-size="16" font-weight="400">Reused sessions</text>
+<rect x="230" y="391" width="48.196979916643414" height="19" fill="#0a827a" rx="4"/>
+<text x="291.1969799166434" y="406" font-size="16" font-weight="400">219.37</text>
+<text x="30" y="436" font-size="16" font-weight="400">Fresh processes</text>
+<rect x="230" y="421" width="500.0" height="19" fill="#2864c7" rx="4"/>
+<text x="743.0" y="436" font-size="16" font-weight="400">2275.765</text>
+<text x="30" y="490" font-size="19" font-weight="700">Flood detection on 100 images · percent</text>
+<text x="30" y="521" font-size="16" font-weight="400">Accuracy</text>
+<rect x="230" y="506" width="442.7083333333333" height="19" fill="#0a827a" rx="4"/>
+<text x="685.7083333333333" y="521" font-size="16" font-weight="400">85</text>
+<text x="30" y="551" font-size="16" font-weight="400">Precision</text>
+<rect x="230" y="536" width="409.84375" height="19" fill="#2864c7" rx="4"/>
+<text x="652.84375" y="551" font-size="16" font-weight="400">78.69</text>
+<text x="30" y="581" font-size="16" font-weight="400">Recall</text>
+<rect x="230" y="566" width="500.0" height="19" fill="#2864c7" rx="4"/>
+<text x="743.0" y="581" font-size="16" font-weight="400">96.0</text>
+<text x="30" y="611" font-size="16" font-weight="400">F1</text>
+<rect x="230" y="596" width="450.46875" height="19" fill="#2864c7" rx="4"/>
+<text x="693.46875" y="611" font-size="16" font-weight="400">86.49</text>
+<text x="30" y="650" font-size="19" font-weight="700">Chrome worker latency, median ms · 50 paired inputs</text>
+<text x="30" y="681" font-size="16" font-weight="400">Reused worker</text>
+<rect x="230" y="666" width="132.76588692110994" height="19" fill="#0a827a" rx="4"/>
+<text x="375.76588692110994" y="681" font-size="16" font-weight="400">560.75</text>
+<text x="30" y="711" font-size="16" font-weight="400">Fresh worker</text>
+<rect x="230" y="696" width="499.99999999999994" height="19" fill="#2864c7" rx="4"/>
+<text x="743.0" y="711" font-size="16" font-weight="400">2111.8</text>
+<text x="30" y="760" font-size="19" font-weight="700">Model process memory, median peak MiB · 10 paired inputs</text>
+<text x="30" y="791" font-size="16" font-weight="400">Sequential workers</text>
+<rect x="230" y="776" width="350.4696516574702" height="19" fill="#0a827a" rx="4"/>
+<text x="593.4696516574702" y="791" font-size="16" font-weight="400">166.41</text>
+<text x="30" y="821" font-size="16" font-weight="400">Both sessions loaded</text>
+<rect x="230" y="806" width="500.0" height="19" fill="#2864c7" rx="4"/>
+<text x="743.0" y="821" font-size="16" font-weight="400">237.41</text>
+<text x="30" y="875" font-size="14" font-weight="400">Localhost measurements. Reused Python sessions are an experiment. See README for design and limitations.</text>
+</svg>

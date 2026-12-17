@@ -1,0 +1,100 @@
+0|Flood water has reached my front door.
+0|The underpass is filled with water and cars cannot cross.
+0|Water is rising inside houses in our lane.
+0|My ground floor is submerged.
+0|River overflow has covered the bridge approach.
+0|School courtyard under knee deep water.
+0|Shops near the station are flooding now.
+0|The entire market road is under water.
+0|Drain is overflowing into our kitchen.
+0|Street outside is a river after the storm.
+0|People stranded on roofs as water rises.
+0|The hospital entrance is flooded.
+0|Water has covered both railway tracks.
+0|Cars are floating down the street.
+0|Sea water entered the homes by the beach.
+0|The bus depot is waist deep in water.
+0|Waterlogging near the mall has stopped traffic.
+0|Our basement has two feet of standing water.
+0|Flooding is getting worse by the canal.
+0|Ankle deep water across the playground.
+0|Rescue needed, flood water around the school bus.
+0|High tide flooded the entire pier parking lot.
+0|Rapidly rising water cutting off village access.
+0|Rain stopped but the road is still flooded.
+0|Flooded road, no one is hurt.
+0|Not raining here, but the river has burst its banks.
+0|Water is pouring into the metro station.
+0|The road is completely submerged, avoid this route.
+0|Flood water swept away a motorcycle.
+0|Canal breached, fields and homes inundated.
+0|Water up to my knees on the main street.
+0|Both sides of our building have standing floodwater.
+0|Storm surge covered the access road.
+0|Bridge deck now below the water line.
+0|We are wading to the bus stop.
+0|Water covering all lanes at the junction.
+0|The dam overflowed and flooded our neighbourhood.
+0|Traffic diverted due to street flooding.
+0|Water level keeps rising in the parking garage.
+0|flood nr school pls help
+0|Road flooded near Gate 3!!!
+0|Gali mein paani bhar gaya hai.
+0|Pura ghar paani mein doob gaya.
+0|Flood aa gaya, road band hai.
+0|Half the village is under water.
+0|The river has spilled across the road.
+0|Waterlogged street next to the library.
+0|Flash flood at the hiking trail.
+0|The rainwater has reached the seats in parked cars.
+0|Road is now a lake and we are trapped.
+1|Drain grate clogged with leaves, road still dry.
+1|Heavy rain expected tomorrow.
+1|Clean the storm drains before monsoon.
+1|Water is draining normally despite the rain.
+1|Please inspect this blocked gutter.
+1|Light drizzle near the park.
+1|No flooding here despite the thunderstorm.
+1|Can we get a rain forecast?
+1|Maintenance needed on the drainage pipe.
+1|Cloudy and windy with intermittent rain.
+1|Rain started ten minutes ago.
+1|Strange smell from the roadside drain.
+1|The sewer cover needs repair.
+1|Weather alert for possible flooding tomorrow.
+1|Gutter cleaning is overdue.
+1|Nali saaf karo, baarish aane wali hai.
+1|There is no standing water after last night's rain.
+1|Is the drainage pump working?
+1|Raindrops on the window.
+1|Storm forecast issued for tonight.
+1|The flood warning was cancelled, streets are dry.
+1|Rain gauge reads ten millimetres today.
+1|Dry storm drain full of plastic.
+1|No waterlogging yet, but it is raining hard.
+1|Please clear the culvert before it rains.
+2|Traffic jam due to a broken truck.
+2|Streetlight outside my house is not working.
+2|I lost my phone on the bus.
+2|Football match this afternoon.
+2|The cafe has a new menu.
+2|Dog missing near station.
+2|School closed for holidays.
+2|Road blocked by a fallen tree.
+2|This is a test message.
+2|The bridge is closed for resurfacing.
+2|Swimming lessons start on Monday.
+2|Beautiful view of the ocean.
+2|There is a fire at the warehouse.
+2|Garbage truck missed our lane.
+2|Power cut since morning.
+2|The river looks peaceful today.
+2|Water bottle found at the library.
+2|Construction noise throughout the night.
+2|A flood of emails arrived after the sale.
+2|Drinking water supply interrupted.
+2|No parking available at the hospital.
+2|Train running late.
+2|Potholes need urgent repair.
+2|Can someone share the bus timetable?
+2|The market is crowded today.
