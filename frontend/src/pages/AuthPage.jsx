@@ -208,6 +208,7 @@ function AuthPage() {
         }}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</button>
         {!signup && <div className="try">
           <button type="button" disabled={busy} onClick={demo}>{citizen ? 'Try demo account →' : 'Try authority demo →'}</button>
+          {citizen && <button type="button" disabled={busy} onClick={() => navigate("/demo/authority")}>Authority demo →</button>}
           <div>{citizen ? 'Share practice reports with the authority demo in this browser only.' : 'Review local practice reports alongside simulated Mumbai reports.'}</div>
         </div>}
       </form>

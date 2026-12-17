@@ -1,3 +1,5 @@
+import ReportPhoto from '../components/ReportPhoto'
+import axios from 'axios'
 import { Thumbnail } from '../components/Outbox'
 import { verifyPractice } from '../utils/outbox'
 import React, { useMemo, useState } from 'react'
@@ -23,29 +25,37 @@ function Chart({ title, rows, group, palette }) {
   </section>
 }
 
-function PracticeReview({ row }) {
+function Review({ row, demo, confirmed }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   async function verify() {
     setBusy(true)
     try {
-      await verifyPractice(row.id)
+      if (demo) {
+        await verifyPractice(row.id)
+      } else {
+        const { data } = await axios.post(API_BASE_URL + '/api/auth/authority/hotspots/' + row.id + '/verify', {}, {
+          headers: { Authorization: 'Bearer ' + localStorage.getItem('token') }, timeout: 30000
+        })
+        if (data.verified !== true || data.id !== row.id) throw new Error()
+        confirmed(data)
+      }
     } catch {
-      setError('Could not verify this practice report. Reopen the dashboard and check it is still available.')
+      setError('Could not confirm verification. Check your connection and retry.')
     } finally {
       setBusy(false)
     }
   }
   return <div className="ops-review">
-    {row.image && <Thumbnail file={row.image}/>}
-    <small>Citizen demo · {new Date(row.createdAt).toLocaleString()}</small>
-    {verified(row) ? <strong role="status">✓ Verified in demo</strong> :
+    {demo ? row.image && <Thumbnail file={row.image}/> : <ReportPhoto path={row.media_url} title={row.title}/>}
+    {demo && <small>Citizen demo · {new Date(row.createdAt).toLocaleString()}</small>}
+    {verified(row) ? <strong role="status">{demo ? '✓ Verified in demo' : '✓ Verified by authority'}</strong> :
       <button disabled={busy} onClick={verify}>{busy ? 'Verifying…' : 'Verify report'}</button>}
     {error && <div role="alert">{error}</div>}
   </div>
 }
 
-function Reports({ active, rows, select, demo, ready }) {
+function Reports({ active, rows, select, demo, ready, confirmed }) {
   const [limit, setLimit] = useState(60)
   return <section className="ops-card ops-feed">
     <header><h2>{active ? 'Report details' : demo ? 'Demo reports' : 'Live reports'}</h2>
@@ -58,7 +68,7 @@ function Reports({ active, rows, select, demo, ready }) {
       <p>{located(active) ? active.latitude.toFixed(6) + ', ' + active.longitude.toFixed(6) : 'No coordinates supplied'}</p>
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
       <p>{active.description}</p>
-      {demo && active.local && <PracticeReview row={active}/> }
+      {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
     </div> : <div className="ops-list">
@@ -78,7 +88,7 @@ function Reports({ active, rows, select, demo, ready }) {
 export default function AuthorityDashboard({ practice = false }) {
   const navigate = useNavigate()
   const demo = practice || localStorage.getItem('token') === authorityDemo
-  const { rows, status, updated } = useAuthorityFeed(demo)
+  const { rows, status, updated, confirmed } = useAuthorityFeed(demo)
   const [mine, setMine] = useState(false)
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('')
@@ -169,7 +179,7 @@ export default function AuthorityDashboard({ practice = false }) {
       </div>
       <div className="ops-grid">
         <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
-        <Reports rows={filtered} {...{active,select,demo}} ready={!!rows}/>
+        <Reports rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
       </div>
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">

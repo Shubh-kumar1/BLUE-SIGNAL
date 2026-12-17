@@ -22,6 +22,9 @@ DEFAULT_CORS_ORIGINS = (
 
 
 def require_database_url() -> str:
+    if os.getenv("RENDER") == "true" or os.getenv("APP_ENV") == "production":
+        if not os.getenv("DATABASE_URL") or not DATABASE_URL.startswith("postgresql+psycopg://"):
+            raise RuntimeError("Production requires an explicit PostgreSQL DATABASE_URL")
     return DATABASE_URL
 
 

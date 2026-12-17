@@ -114,5 +114,9 @@ export default function useAuthorityFeed(demo) {
       stream?.close()
     }
   }, [demo])
-  return { rows, status, updated }
+  function confirmed(report) {
+    setRows(old => updateReports(old || [], { ...report, can_verify: false }))
+    setUpdated(new Date())
+  }
+  return { rows, status, updated, confirmed }
 }

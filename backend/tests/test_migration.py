@@ -1,4 +1,5 @@
 import os
+from contextlib import closing
 import sqlite3
 import subprocess
 import sys
@@ -32,17 +33,17 @@ class DatabaseMigrationTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
-        with sqlite3.connect(self.directory / "alembic.db") as connection:
+        with closing(sqlite3.connect(self.directory / "alembic.db")) as connection:
             tables = {
                 row[0]
                 for row in connection.execute(
                     "SELECT name FROM sqlite_master WHERE type = 'table'"
                 )
             }
-            self.assertTrue({"users", "posts", "reports", "votes", "ai_jobs", "alembic_version"} <= tables)
+            self.assertTrue({"users", "posts", "reports", "votes", "ai_jobs", "report_photos", "alembic_version"} <= tables)
             self.assertEqual(
                 connection.execute("SELECT version_num FROM alembic_version").fetchone()[0],
-                "0003_durable_ai_jobs",
+                "0004_authority_review",
             )
             report_columns = {
                 row[1] for row in connection.execute("PRAGMA table_info(reports)")
@@ -58,7 +59,7 @@ class DatabaseMigrationTests(unittest.TestCase):
 
     def test_sqlite_import_validation_reads_legacy_records_without_mutating_source(self):
         source = self.directory / "legacy.db"
-        with sqlite3.connect(source) as connection:
+        with closing(sqlite3.connect(source)) as connection, connection:
             connection.executescript(
                 """
                 PRAGMA foreign_keys = ON;

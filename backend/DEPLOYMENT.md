@@ -1,0 +1,13 @@
+# Production cutover checklist
+
+The current legacy Flask service writes SQLite and photos to its local filesystem. A replacement instance cannot read that disk. Do not switch traffic until a consistent backup is restored and checked or an empty launch has been explicitly approved.
+
+1. Confirm web, database and build quotas, the absence of automatic paid overages, and a non-expiring PostgreSQL destination. Keep automatic service deploys off during cutover. Never commit a database, photos, environment files or credentials.
+2. Quiesce writes. Obtain a consistent SQLite backup, including committed WAL changes, and its matching uploads directory. Preserve an independent copy and test recovery before proceeding.
+3. On Python 3.12 or newer, install requirements.txt from the backend directory. Set APP_ENV=production, MANUAL_REVIEW_ONLY=true, LOAD_AI_MODELS=false and the exact frontend origin in CORS_ORIGINS. Use separate random secrets for SECRET_KEY (at least 32 characters) and AUTHORITY_REGISTRATION_TOKEN. Set DATABASE_URL privately to a direct TLS PostgreSQL connection supporting LISTEN. Use a small pool with room for the listener. No AI provider or API key is needed for manual review.
+4. Run python -m alembic upgrade head on the new, isolated database. Revision 0004 preserves older automated approvals as legacy_review for human confirmation. Never rely on a schema downgrade as a substitute for a backup.
+5. Run python scripts/migrate_sqlite_to_postgres.py /backup/bluesignal.db --uploads /backup/uploads --dry-run and review the counts. For an approved legacy import, repeat without --dry-run. The importer expects empty tables, disables the public fixture accounts, and rejects missing images. Confirm IDs, user access, votes, review status and photo retrieval before switching. Skip the importer only for an explicitly approved empty launch.
+6. Start with python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log. Do not log query strings at the proxy. Existing browser stream and export clients pass access tokens in URLs. Check that /api/health reports postgresql. Test citizen upload and authority-only verification on a staging copy. Confirm a second client receives the update. Verify backups, restore procedures, rate limits and capacity for photos before inviting real users.
+7. Switch the frontend API origin only after testing. Preserve the former system until the new system is accepted. If a check fails before cutover, keep the existing origin. After cutover, reconcile new writes before any rollback.
+
+Free hosts can sleep or exhaust quotas. This application must not be relied on for emergency dispatch.

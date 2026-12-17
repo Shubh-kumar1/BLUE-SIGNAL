@@ -1,3 +1,4 @@
+import ReportPhoto from '../components/ReportPhoto'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -178,10 +179,7 @@ function HomeFeed() {
 
               <h3 className="post-title">{post.title}</h3>
               {post.description !== post.title && <p className="post-description">{post.description}</p>}
-              {/^\/uploads\/[\w.-]+$/.test(post.media_url) && (
-                <img className="report-picture" loading="lazy" src={API_BASE_URL + post.media_url}
-                  alt={'Photo attached to ' + post.title} />
-              )}
+              <ReportPhoto path={post.media_url} title={post.title}/>
               
               {post.location_name && (
                 <div className="post-location">

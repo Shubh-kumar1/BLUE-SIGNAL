@@ -25,5 +25,5 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
     posts: Mapped[list["Post"]] = relationship(back_populates="user")
-    reports: Mapped[list["Report"]] = relationship(back_populates="user")
+    reports: Mapped[list["Report"]] = relationship(back_populates="user", foreign_keys="Report.user_id")
     votes: Mapped[list["Vote"]] = relationship(back_populates="user")

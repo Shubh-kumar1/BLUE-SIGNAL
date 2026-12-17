@@ -17,6 +17,9 @@ os.environ.update(
         "AUTHORITY_REGISTRATION_TOKEN": "test-authority-invitation",
         "CORS_ORIGINS": "http://testserver",
         "LOAD_AI_MODELS": "false",
+        "MANUAL_REVIEW_ONLY": "false",
+        "APP_ENV": "test",
+        "RENDER": "false",
         "UPLOAD_FOLDER": f"{_test_directory.name}/uploads",
     }
 )
@@ -258,8 +261,13 @@ class BlueSignalAPITests(unittest.TestCase):
             "/api/auth/citizen/posts",
             headers=self.auth(token),
         ).json()["posts"]
-        self.assertEqual(own_posts[0]["status"], "verified")
-        self.assertTrue(own_posts[0]["media_url"].startswith("/uploads/"))
+        self.assertEqual(own_posts[0]["status"], "pending_review")
+        photo_url = own_posts[0]["media_url"]
+        self.assertEqual(photo_url, f"/api/posts/{post_id}/photo")
+        self.assertEqual(self.client.get(photo_url).status_code, 401)
+        photo = self.client.get(photo_url, headers=self.auth(token))
+        self.assertEqual(photo.headers["content-type"], "image/png")
+        self.assertTrue(photo.content.startswith(b"\x89PNG"))
 
         feed = self.client.get("/api/posts", headers=self.auth(token))
         self.assertEqual(feed.status_code, 200)
@@ -329,6 +337,16 @@ class BlueSignalAPITests(unittest.TestCase):
             hotspots.json()["hotspots"][0]["image_classification"]["type"],
             "Urban Flooding",
         )
+        url = f"/api/auth/authority/hotspots/{report_id}/verify"
+        self.assertEqual(self.client.post(url, headers=self.auth(token)).status_code, 403)
+        first = self.client.post(url, headers=self.auth(authority_token))
+        self.assertEqual(first.status_code, 200, first.text)
+        self.assertTrue(first.json()["verified"])
+        again = self.client.post(url, headers=self.auth(authority_token))
+        self.assertEqual(again.json(), first.json())
+        with SessionLocal() as db:
+            self.assertIsNotNone(db.get(Report, report_id).verified_by)
+            self.assertEqual(db.get(Post, post_id).status, "verified")
         json_export = self.client.get(
             f"/api/auth/authority/reports/export?format=json&token={authority_token}"
         )
@@ -343,6 +361,27 @@ class BlueSignalAPITests(unittest.TestCase):
             main.csv_safe_value("=HYPERLINK(\"https://example.com\")"),
             "'=HYPERLINK(\"https://example.com\")",
         )
+
+    def test_manual_review_mode_and_late_inference_do_not_override_authority(self):
+        self.register("reporter")
+        self.register("reviewer", "authority", authority_registration_token="test-authority-invitation")
+        citizen = self.auth(self.login("reporter"))
+        authority = self.auth(self.login("reviewer"))
+        with patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true"}):
+            response = self.client.post("/api/auth/citizen/posts", headers=citizen,
+                                        json={"description": "Rain", "latitude": 19, "longitude": 72})
+        self.assertEqual(response.json()["status"], "pending_review")
+        report_id = response.json()["report_id"]
+        with SessionLocal() as db:
+            self.assertIsNone(db.scalar(select(AIJob).where(AIJob.report_id == report_id)))
+        verified = self.client.post(f"/api/auth/authority/hotspots/{report_id}/verify", headers=authority)
+        self.assertEqual(verified.status_code, 200)
+        with patch.object(main.classification_service, "classify_urgency", side_effect=RuntimeError("Unavailable")):
+            self.assertFalse(main.process_report(report_id, None))
+        row = self.client.get("/api/auth/authority/hotspots", headers=authority).json()["hotspots"][0]
+        self.assertTrue(row["verified"])
+        self.assertEqual(row["status"], "verified")
+        self.assertFalse(row["can_verify"])
 
     def test_report_creation_returns_while_ai_inference_is_running(self):
         self.register("citizen1")

@@ -21,6 +21,8 @@ class Report(Base):
     flood_type: Mapped[str | None] = mapped_column(String, nullable=True)
     confidence_score: Mapped[float | None] = mapped_column(Float, nullable=True)
     verified: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    verified_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     ai_summary: Mapped[str | None] = mapped_column(String, nullable=True)
     image_classification: Mapped[dict[str, str | float] | None] = mapped_column(JSON, nullable=True)
     latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
@@ -29,4 +31,4 @@ class Report(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
     post: Mapped["Post"] = relationship(back_populates="reports")
-    user: Mapped["User"] = relationship(back_populates="reports")
+    user: Mapped["User"] = relationship(back_populates="reports", foreign_keys=[user_id])

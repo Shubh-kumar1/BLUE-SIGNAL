@@ -5,7 +5,7 @@ import json
 import logging
 import os
 import re
-import uuid
+import tempfile
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,14 +16,14 @@ import requests
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import Response, FileResponse
 from pydantic import ValidationError
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from starlette.datastructures import UploadFile as StarletteUploadFile
 from starlette.concurrency import run_in_threadpool
-from werkzeug.utils import secure_filename
+from app.models.photo import ReportPhoto
 
 from app.database import SessionLocal, get_db, engine
 from app.config import get_cors_origins
@@ -83,22 +83,29 @@ MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
 
 
+def manual_review_only() -> bool:
+    return os.getenv("MANUAL_REVIEW_ONLY", os.getenv("RENDER", "false")).lower() == "true"
+
+
 async def startup_healthcheck() -> None:
     with engine.connect() as connection:
-        connection.exec_driver_sql("SELECT 1")
+        connection.exec_driver_sql("SELECT verified_by, verified_at FROM reports LIMIT 0")
+        connection.exec_driver_sql("SELECT post_id FROM report_photos LIMIT 0")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await startup_healthcheck()
-    classification_service.load_in_background()
+    if not manual_review_only():
+        classification_service.load_in_background()
     ai_job_worker = AIJobWorker(UPLOAD_FOLDER, process_report)
     app.state.ai_job_worker = ai_job_worker
-    ai_job_worker.start()
+    if not manual_review_only():
+        ai_job_worker.start()
     postgres_listener = None
     try:
         postgres_listener = start_postgres_listener(engine, refresh_streams)
-        logger.info("FastAPI application started with PostgreSQL")
+        logger.info("FastAPI application started with %s", engine.dialect.name)
         yield
     finally:
         ai_job_worker.stop()
@@ -113,7 +120,23 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
 )
-app.mount("/uploads", StaticFiles(directory=str(UPLOAD_FOLDER)), name="uploads")
+@app.get("/api/posts/{post_id:int}/photo")
+def read_photo(post_id: int, db: Session = Depends(get_db), user: User = Depends(current_user)):
+    photo = db.get(ReportPhoto, post_id)
+    headers = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}
+    if photo:
+        return Response(photo.content, media_type=photo.content_type, headers=headers)
+    raise HTTPException(404, {"error": "Photo not found"})
+
+
+@app.get("/uploads/{filename}")
+def legacy_photo(filename: str, db: Session = Depends(get_db), user: User = Depends(current_user)):
+    path = (UPLOAD_FOLDER / filename).resolve()
+    if path.parent != UPLOAD_FOLDER or not path.is_file() or not db.scalar(
+        select(Post.id).where(Post.media_url == f"/uploads/{filename}")
+    ):
+        raise HTTPException(404, {"error": "Photo not found"})
+    return FileResponse(path, headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @app.exception_handler(HTTPException)
@@ -132,7 +155,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)) -> dict:
     db.execute(text("SELECT 1"))
-    return {"status": "success", "message": "API is running"}
+    return {"status": "success", "message": "API is running", "database": db.get_bind().dialect.name}
 
 
 @app.get("/api/test")
@@ -213,9 +236,7 @@ async def create_citizen_post(request: Request, user: User = Depends(citizen_use
     latitude = report_data.latitude
     longitude = report_data.longitude
     location_name = report_data.location_name.strip()
-    media_url = report_data.media_url
-
-    saved_path = None
+    content_type = None
     body = None
     try:
         if image and image.filename:
@@ -233,30 +254,22 @@ async def create_citizen_post(request: Request, user: User = Depends(citizen_use
         if form is not None:
             await form.close()
 
-    if image and image.filename:
-        filename = f"{uuid.uuid4().hex}_{secure_filename(image.filename)}"
-        saved_path = UPLOAD_FOLDER / filename
-        try:
-            await run_in_threadpool(saved_path.write_bytes, body)
-        except OSError as exc:
-            saved_path.unlink(missing_ok=True)
-            logger.exception("Failed to store citizen image")
-            raise HTTPException(500, {"error": "Failed to store uploaded image"}) from exc
-        media_url = f"/uploads/{filename}"
+    if body:
+        content_type = image.content_type
 
     post_id, report_id, post_status = await run_in_threadpool(
         persist_citizen_report,
         user.id,
         title,
         description,
-        media_url,
+        content_type,
         latitude,
         longitude,
         location_name,
-        saved_path,
+        body,
     )
     return {
-        "message": "Report received; AI processing is underway.",
+        "message": "Report received for review.",
         "post_id": post_id,
         "report_id": report_id,
         "status": post_status,
@@ -289,11 +302,11 @@ def persist_citizen_report(
     user_id: int,
     title: str,
     description: str,
-    media_url: str | None,
+    content_type: str | None,
     latitude: float | None,
     longitude: float | None,
     location_name: str,
-    saved_path: Path | None,
+    body: bytes | None,
 ) -> tuple[int, int, str]:
     with SessionLocal() as db:
         try:
@@ -302,7 +315,7 @@ def persist_citizen_report(
                 user_id,
                 title,
                 description,
-                media_url,
+                None,
                 latitude,
                 longitude,
                 location_name,
@@ -319,23 +332,20 @@ def persist_citizen_report(
                 longitude,
                 location_name,
             )
-            db.add(
-                AIJob(
-                    report_id=report.id,
-                    image_filename=saved_path.name if saved_path else None,
-                )
-            )
+            if body and content_type:
+                db.add(ReportPhoto(post_id=post.id, content=body, content_type=content_type))
+                post.media_url = f"/api/posts/{post.id}/photo"
+            if manual_review_only():
+                post.status = "pending_review"
+            else:
+                db.add(AIJob(report_id=report.id))
+            queue_stream_change(db)
             db.commit()
             db.refresh(post)
             db.refresh(report)
             return post.id, report.id, post.status
         except Exception:
             db.rollback()
-            if saved_path:
-                try:
-                    saved_path.unlink(missing_ok=True)
-                except OSError:
-                    logger.exception("Failed to remove an orphaned uploaded image")
             logger.exception("Failed to persist citizen report")
             raise HTTPException(500, {"error": "Failed to save report"})
 
@@ -343,6 +353,24 @@ def persist_citizen_report(
 @app.get("/api/auth/authority/hotspots")
 def hotspots(db: Session = Depends(get_db), user: User = Depends(authority_user)) -> dict:
     return {"hotspots": map_reports(db)}
+
+
+@app.post("/api/auth/authority/hotspots/{report_id:int}/verify")
+def verify_report(report_id: int, db: Session = Depends(get_db), user: User = Depends(authority_user)):
+    report = db.get(Report, report_id, with_for_update=True)
+    if report is None:
+        raise HTTPException(404, {"error": "Report not found"})
+    if report.verified_by is None:
+        report.verified_by = user.id
+        report.verified_at = datetime.now(timezone.utc)
+        report.verified = True
+        db.get(Post, report.post_id).status = "verified"
+        queue_stream_change(db)
+        db.commit()
+    timestamp = report.verified_at
+    if timestamp and timestamp.tzinfo is None:
+        timestamp = timestamp.replace(tzinfo=timezone.utc)
+    return {"id": report.id, "verified": True, "status": "verified", "verified_at": timestamp}
 
 
 @app.get("/api/auth/authority/hotspots/{report_id:int}/digest")
@@ -486,6 +514,7 @@ def process_report(report_id: int, image_path: str | None) -> bool:
             return False
         description = post.description
         location_name = post.location_name
+        photo = task_db.get(ReportPhoto, post.id) if not image_path else None
 
     analysis_result: tuple[
         ClassificationResult,
@@ -497,7 +526,12 @@ def process_report(report_id: int, image_path: str | None) -> bool:
         urgency = classification_service.classify_urgency(description)
         flood_type = classification_service.classify_flood_type(description)
         image_result = None
-        if image_path:
+        if photo:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "photo"
+                path.write_bytes(photo.content)
+                image_result = classification_service.classify_image(str(path))
+        elif image_path:
             image_result = classification_service.classify_image(image_path)
         summary = generate_summary(
             description,
@@ -510,7 +544,7 @@ def process_report(report_id: int, image_path: str | None) -> bool:
         logger.exception("AI processing failed for report %s", report_id)
 
     with SessionLocal() as task_db:
-        report = task_db.get(Report, report_id)
+        report = task_db.get(Report, report_id, with_for_update=True)
         if report is None:
             logger.error("Queued report %s disappeared during AI processing", report_id)
             return False
@@ -526,10 +560,9 @@ def process_report(report_id: int, image_path: str | None) -> bool:
             report.confidence_score = urgency.confidence
             report.ai_summary = summary
             report.image_classification = image_result.model_dump() if image_result else None
-            report.verified = True
-            post.status = "verified"
-        else:
-            report.verified = False
+            if not report.verified:
+                post.status = "pending_review"
+        elif not report.verified:
             report.ai_summary = "AI processing failed. Please review this report manually."
             post.status = "processing_failed"
         queue_stream_change(task_db)

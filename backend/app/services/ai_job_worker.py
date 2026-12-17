@@ -123,7 +123,7 @@ class AIJobWorker:
 
     @staticmethod
     def _mark_report_failed(db: Session, report_id: int) -> None:
-        report = db.get(Report, report_id)
+        report = db.get(Report, report_id, with_for_update=True)
         if report is None:
             return
         post = db.get(Post, report.post_id)
