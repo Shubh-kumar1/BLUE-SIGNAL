@@ -1,0 +1,90 @@
+hi|0|स्टेशन के बाहर सड़क पर घुटनों तक पानी है
+hi|0|हमारे घर में पानी घुस गया है
+hi|0|नदी का पानी पुल के ऊपर बह रहा है
+hi|0|बस्ती में बाढ़ आ गई है मदद चाहिए
+hi|0|बारिश बंद है लेकिन बाजार डूब गया
+hi|0|अस्पताल के सामने जलभराव है
+hi|0|स्कूल का मैदान पानी से भर गया
+hi|0|पानी बढ़ रहा है लोग छत पर हैं
+hi|0|गाड़ियां आधी पानी में डूबी हैं
+hi|0|नाला उफन रहा है पानी दुकानों में भर गया
+hi|1|कल तेज बारिश की संभावना है
+hi|1|नाली की सफाई करनी है
+hi|1|अभी सड़क पर पानी नहीं है
+hi|1|हल्की बूंदाबांदी हो रही है
+hi|1|नाला बंद है उसे खोलिए
+hi|1|बाढ़ की चेतावनी मिली है अभी सब सूखा है
+hi|1|जलभराव का खतरा है
+hi|1|बारिश कब रुकेगी
+hi|1|गटर का ढक्कन टूटा है
+hi|1|नदी अभी खतरे के निशान से नीचे है
+hi|2|आज स्कूल की छुट्टी है
+hi|2|बिजली का खंभा गिरा है
+hi|2|बस देर से आई है
+hi|2|पुल की मरम्मत चल रही है
+hi|2|पानी की बोतल खो गई
+hi|2|दुकान में आग लगी है
+hi|2|ट्रेन का समय बताओ
+hi|2|आधा शहर ट्रैफिक में फंसा है
+hi|2|पीने का पानी नहीं मिल रहा
+hi|2|सड़क पर कूड़ा पड़ा है
+mix|0|Ghar ke andar pani aa gaya hai
+mix|0|Footpath tak paani bhar chuka hai
+mix|0|Andheri subway doob gaya pls help
+mix|0|Road pe knee deep paani hai
+mix|0|Baarish ruk gayi but colony flooded hai
+mix|0|Nadi overflow ho rahi hai
+mix|0|Gali me jal bharav hua hai
+mix|0|Pani badh raha hai rescue needed
+mix|0|Mandir ke paas baadh aa gayi
+mix|0|Paani ghus gaya shop mein
+mix|1|Kal heavy rain ka chance hai
+mix|1|Nala block hai please clean
+mix|1|Abhi flood nahi hai road dry hai
+mix|1|Barish ho rahi hai bas
+mix|1|Drain se smell aa rahi hai
+mix|1|Paani nahi bhara ab tak
+mix|1|Nali saaf karwao
+mix|1|Baadh ki warning aayi hai
+mix|1|Monsoon kab start hoga
+mix|1|Yaha waterlogging nahi hai
+mix|2|Traffic ki wajah se road jam hai
+mix|2|Bus stand pe bag chhut gaya
+mix|2|Pani ki supply band hai
+mix|2|Office ke bahar car khadi hai
+mix|2|Train late hai kya
+mix|2|Aaj match hai stadium mein
+mix|2|Bridge construction chal raha hai
+mix|2|Bijli nahi aa rahi
+mix|2|Kal school band rahega
+mix|2|Yahan aag lagi hai
+amb|0|Not a drill, water has entered two houses
+amb|0|No more rain but the lane is still submerged
+amb|0|No injuries reported after floodwater entered the garage
+amb|0|Not sure how deep but water is covering the road
+amb|0|Flood warning lifted but the road remains flooded
+amb|0|Yesterday was dry, now we are knee deep in water
+amb|0|No power and rising water in the basement
+amb|0|Drain cleared yet the shops are still underwater
+amb|0|No one trapped, the river is flooding the road
+amb|0|Dry at the station but water has filled the underpass
+amb|1|No flood here, just a precaution
+amb|1|Is there a chance the bridge will flood?
+amb|1|The road was flooded yesterday but is dry now
+amb|1|Flood risk only, no water on the ground
+amb|1|Reports of flooding are false
+amb|1|Water hasn't reached the homes
+amb|1|No standing water today
+amb|1|Flooding expected if the drains clog
+amb|1|Can you confirm whether the market is flooded?
+amb|1|Floodwater has receded completely
+amb|2|A flood of job applications came in
+amb|2|Water delivery is delayed by traffic
+amb|2|Someone left the tap running
+amb|2|Burst tyre on the river bridge
+amb|2|New floodlights installed at the ground
+amb|2|Flood relief concert tickets available
+amb|2|The swimming pool is full
+amb|2|The bus broke down near the canal
+amb|2|People are flooding the stadium for the match
+amb|2|Water supply stopped after repairs

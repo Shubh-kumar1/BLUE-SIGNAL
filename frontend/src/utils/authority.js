@@ -1,4 +1,3 @@
-export const authorityDemo = 'blue-authority-simulation'
 
 export function urgency(row) {
   const label = String(row.urgency_level || '').toLowerCase()

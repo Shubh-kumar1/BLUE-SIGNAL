@@ -2,7 +2,6 @@ import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { isDemo } from '../utils/outbox'
 import FloodMap from '../components/FloodMap'
 import '../styles/Home.css'
 
@@ -22,8 +21,8 @@ export default function Home() {
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         window.location.reload()
-      }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : isDemo() ? '/report' : '/feed'}>
-        {!user ? 'Sign in' : user.role === 'authority' ? 'Dashboard' : isDemo() ? 'Practice' : 'My feed'} ↗
+      }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : '/feed'}>
+        {!user ? 'Sign in' : user.role === 'authority' ? 'Dashboard' : 'My feed'} ↗
       </Link></div></header>
     <div className="overview">
       <section className="intro">
@@ -31,10 +30,10 @@ export default function Home() {
         <h1>Flood reports,<br/><em>street by street.</em></h1>
         <p>Pin the flooding, add a photo and share what you see. Lose your connection? Save your report offline and send it when you reconnect.</p>
         <Link to={user?.role === 'authority' ? '/dashboard' : user ? '/report' : '/auth'}>
-          {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>{!user && <Link className="tour" to="/auth?portal=authority">Authority demo</Link>}
+          {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>{!user && <Link className="tour" to="/auth?portal=authority">Authority sign in</Link>}
       </section>
       <section className="sample">
-        <small>MUMBAI &nbsp; / &nbsp; INTERACTIVE DEMO</small>
+        <small>MUMBAI &nbsp; / &nbsp; SAMPLE MAP</small>
         <div>Fictional reports for practice. No live alerts.</div>
         <FloodMap reports={examples}/>
       </section>

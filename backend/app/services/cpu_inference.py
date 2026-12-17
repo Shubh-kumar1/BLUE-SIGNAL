@@ -107,15 +107,22 @@ def photo_logits(data):
     return 100 * (np.load(PROMPTS, allow_pickle=False) @ unit(vector))
 
 
+def text_scores(data):
+    from text_review import review
+    values = text_logits(data)
+    probs = np.exp(values - values.max())
+    return np.array(review(data.decode('utf8')[:1500], probs/probs.sum()))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "build-prompts":
         build_prompts()
     else:
         data = sys.stdin.buffer.read()
         if sys.argv[1] == "text":
-            labels, values = TEXT_LABELS, text_logits(data)
+            labels, probabilities = TEXT_LABELS, text_scores(data)
         else:
             labels, values = PHOTO_LABELS, photo_logits(data)
-        probabilities = np.exp(values - values.max())
-        print(json.dumps({"label": labels[int(values.argmax())],
+            probabilities = np.exp(values - values.max())
+        print(json.dumps({"label": labels[int(probabilities.argmax())],
                           "score": float(probabilities.max() / probabilities.sum())}, allow_nan=False))

@@ -207,6 +207,22 @@ class BlueSignalAPITests(unittest.TestCase):
             worker.process_report = main.process_report
             worker.start()
 
+    def test_private_practice_isolation(self):
+        with patch.dict(os.environ, {"PRACTICE_AUTHORITY_NAME":"privatefixture",
+                                     "PRACTICE_AUTHORITY_HASH":main.hash_password("testpass123")}):
+            self.assertEqual(self.register("privatefixture").status_code,409)
+            self.assertEqual(self.client.get("/api/auth/practice").status_code,401)
+            token = self.login("privatefixture")
+            headers = self.auth(token)
+            self.assertEqual(self.client.get("/api/auth/practice", headers=headers).json()["role"],"authority")
+            for endpoint in ("/api/auth/authority/hotspots", "/api/posts", "/api/auth/citizen/posts"):
+                self.assertEqual(self.client.get(endpoint,headers=headers).status_code,401)
+            with self.assertRaises(main.HTTPException):
+                main.query_user(None, token, "authority")
+            self.register("normalcitizen")
+            normal = self.auth(self.login("normalcitizen"))
+            self.assertEqual(self.client.get("/api/auth/practice",headers=normal).status_code,401)
+
     def test_hotspot_digest_compares_nearby_report_windows(self):
         self.assertEqual(self.register("digestcitizen").status_code, 201)
         self.assertEqual(self.register(

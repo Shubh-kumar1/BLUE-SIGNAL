@@ -1,3 +1,4 @@
+import { review } from './utils/textReview'
 import { env, pipeline, RawImage } from '@huggingface/transformers'
 
 env.allowLocalModels = false
@@ -34,7 +35,10 @@ self.onmessage = async ({data: {kind, input}}) => {
     self.postMessage({running:true})
     if (kind === 'text') {
       const result = await model(input, labels.text, { hypothesis_template: 'This report describes {}.' })
-      self.postMessage({label:result.labels[0], score:result.scores[0]})
+      const probs = labels.text.map(label => result.scores[result.labels.indexOf(label)])
+      const adjusted = review(input, probs)
+      const score = Math.max(...adjusted)
+      self.postMessage({label:labels.text[adjusted.indexOf(score)], score})
     } else {
       const results = await model(await RawImage.fromBlob(input), labels.photo)
       self.postMessage(results[0])

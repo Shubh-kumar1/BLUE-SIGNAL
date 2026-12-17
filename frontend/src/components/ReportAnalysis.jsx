@@ -3,7 +3,7 @@ import { kindsFor, nextAnalysis, serverPending } from '../utils/analysisQueue'
 import { API_BASE_URL } from '../api/api'
 import '../styles/ReportAnalysis.css'
 
-const names = {text:'DistilBERT', photo:'CLIP ViT-B/32'}
+const names = {text:'DistilBERT + language rules', photo:'CLIP ViT-B/32'}
 
 
 async function photo(row, signal) {
@@ -186,7 +186,7 @@ export default function ReportAnalysis({ row, demo, analysis }) {
       const result = results[kind]
       const percent = result?.label && Math.round(result.score * 100)
       return <div key={kind} className="ai-result">
-        <div><b>{kind === 'text' ? 'Report text' : 'Photo'}</b> · {names[kind]}</div>
+        <div><b>{kind === 'text' ? 'Report text' : 'Photo'}</b> · {result?.model === 'distilbert-mnli-v1' ? 'DistilBERT v1' : names[kind]}</div>
         {result?.label ? <>
           <div className="ai-score"><span>{result.label}</span><b>{percent}%</b></div>
           <meter min="0" max="1" value={result.score} aria-label={kind + ' model confidence'}/>
@@ -197,6 +197,6 @@ export default function ReportAnalysis({ row, demo, analysis }) {
     {!hasPhoto && <small>No photo attached</small>}
     {!busy && (retry || manual) && <button type="button" onClick={() => analysis.request(row)}>{retry ? 'Retry analysis' : 'Analyze report'}</button>}
     <small>{serverPending(row) ? 'Analysis continues if you close this dashboard.' : !results.text ? 'First use downloads model files (about 90 MB for text, 160 MB more for photos). Use Wi-Fi if data is limited.' :
-      'Confidence shows relative matches among possible labels. Check the evidence before verifying.'}</small>
+      'Text scores combine model and language cues. Scores are relative matches, not flood probabilities. Check the evidence before verifying.'}</small>
   </section>
 }

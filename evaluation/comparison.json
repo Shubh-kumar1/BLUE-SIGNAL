@@ -1,0 +1,162 @@
+{
+  "original": {
+    "baseline": {
+      "n": 100,
+      "correct": 55,
+      "accuracy": 55.0,
+      "binary_accuracy": 70.0,
+      "tp": 32,
+      "fp": 12,
+      "fn": 18,
+      "tn": 38,
+      "flood_f1": 68.09
+    },
+    "predicted": {
+      "n": 100,
+      "correct": 93,
+      "accuracy": 93.0,
+      "binary_accuracy": 96.0,
+      "tp": 48,
+      "fp": 2,
+      "fn": 2,
+      "tn": 48,
+      "flood_f1": 96.0
+    }
+  },
+  "hi": {
+    "baseline": {
+      "n": 30,
+      "correct": 10,
+      "accuracy": 33.33,
+      "binary_accuracy": 66.67,
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "tn": 20,
+      "flood_f1": 0.0
+    },
+    "predicted": {
+      "n": 30,
+      "correct": 30,
+      "accuracy": 100.0,
+      "binary_accuracy": 100.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "flood_f1": 100.0
+    }
+  },
+  "mix": {
+    "baseline": {
+      "n": 30,
+      "correct": 10,
+      "accuracy": 33.33,
+      "binary_accuracy": 66.67,
+      "tp": 3,
+      "fp": 3,
+      "fn": 7,
+      "tn": 17,
+      "flood_f1": 37.5
+    },
+    "predicted": {
+      "n": 30,
+      "correct": 30,
+      "accuracy": 100.0,
+      "binary_accuracy": 100.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "flood_f1": 100.0
+    }
+  },
+  "amb": {
+    "baseline": {
+      "n": 30,
+      "correct": 11,
+      "accuracy": 36.67,
+      "binary_accuracy": 56.67,
+      "tp": 6,
+      "fp": 9,
+      "fn": 4,
+      "tn": 11,
+      "flood_f1": 48.0
+    },
+    "predicted": {
+      "n": 30,
+      "correct": 28,
+      "accuracy": 93.33,
+      "binary_accuracy": 93.33,
+      "tp": 10,
+      "fp": 2,
+      "fn": 0,
+      "tn": 18,
+      "flood_f1": 90.91
+    }
+  },
+  "challenge": {
+    "baseline": {
+      "n": 90,
+      "correct": 31,
+      "accuracy": 34.44,
+      "binary_accuracy": 63.33,
+      "tp": 9,
+      "fp": 12,
+      "fn": 21,
+      "tn": 48,
+      "flood_f1": 35.29
+    },
+    "predicted": {
+      "n": 90,
+      "correct": 88,
+      "accuracy": 97.78,
+      "binary_accuracy": 97.78,
+      "tp": 30,
+      "fp": 2,
+      "fn": 0,
+      "tn": 58,
+      "flood_f1": 96.77
+    }
+  },
+  "titles": {
+    "baseline": {
+      "n": 100,
+      "binary_accuracy": 70.0,
+      "tp": 26,
+      "fp": 6,
+      "fn": 24,
+      "tn": 44,
+      "flood_f1": 63.41
+    },
+    "predicted": {
+      "n": 100,
+      "binary_accuracy": 70.0,
+      "tp": 25,
+      "fp": 5,
+      "fn": 25,
+      "tn": 45,
+      "flood_f1": 62.5
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "n": 1199,
+      "binary_accuracy": 73.48,
+      "tp": 173,
+      "fp": 95,
+      "fn": 223,
+      "tn": 708,
+      "flood_f1": 52.11
+    },
+    "predicted": {
+      "n": 1199,
+      "binary_accuracy": 75.48,
+      "tp": 189,
+      "fp": 87,
+      "fn": 207,
+      "tn": 716,
+      "flood_f1": 56.25
+    }
+  }
+}

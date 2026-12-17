@@ -11,14 +11,25 @@ async function run() {
     })
     context.setDefaultTimeout(12000)
     let calls = 0
-    await context.route('**/api/**', route => { calls++; return route.abort() })
+    await context.route('**/api/auth/**', route => {
+      const path = new URL(route.request().url()).pathname
+      if (['/api/auth/login','/api/auth/practice'].includes(path)) return route.continue()
+      calls++
+      return route.abort()
+    })
     const citizen = await context.newPage()
     const base = process.env.DEMO_ORIGIN || 'http://localhost:4195'
-    await citizen.goto(base + '/auth', { waitUntil: 'domcontentloaded' })
-    await citizen.getByText('Try demo account →').click()
-    const opened = context.waitForEvent('page')
-    await citizen.getByText('Open authority demo ↗').click()
-    const authority = await opened
+    const authority = await context.newPage()
+    for (const [page, role] of [[citizen,'citizen'], [authority,'authority']]) {
+      await page.goto(base + '/demo/' + role, { waitUntil: 'domcontentloaded' })
+      await page.waitForURL('**/auth?portal=' + role)
+      assert.equal(await page.locator('form .try').count(), 0)
+      const prefix = 'PRACTICE_' + role.toUpperCase()
+      await page.fill('[name=username]', process.env[prefix + '_NAME'])
+      await page.fill('[name=password]', process.env[prefix + '_PASSWORD'])
+      await page.locator('button.primary').click()
+      await page.waitForURL('**/demo/' + role, {timeout:100000})
+    }
     await authority.getByText('Citizen submissions (0)').click()
     await citizen.getByText('Use my location').click()
     await citizen.getByText('19.012345, 72.821234').waitFor()
@@ -58,6 +69,9 @@ async function run() {
     citizen.once('dialog', dialog => dialog.accept())
     await citizen.getByText('Delete',{exact:true}).click()
     await authority.getByText('Citizen submissions (0)').waitFor()
+    await authority.getByText('Exit demo').click()
+    await authority.goto(base + '/demo/authority', {waitUntil:'domcontentloaded'})
+    await authority.waitForURL('**/auth?portal=authority')
     assert.equal(calls,0)
     console.log('PASS two-tab photo, GPS, live delivery, verification, reload, deletion and API isolation')
   } finally {

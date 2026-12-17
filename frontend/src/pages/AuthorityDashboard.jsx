@@ -12,7 +12,7 @@ import { API_BASE_URL } from '../api/api'
 import AuthorityMap from '../components/AuthorityMap'
 import HotspotDigest from '../components/HotspotDigest'
 import useAuthorityFeed from '../components/useAuthorityFeed'
-import { authorityDemo, breakdown, colors, located, urgency, verified } from '../utils/authority'
+import { breakdown, colors, located, urgency, verified } from '../utils/authority'
 import '../styles/AuthorityDashboard.css'
 
 function Chart({ title, rows, group, palette }) {
@@ -94,7 +94,7 @@ function Reports({ analysis, active, rows, select, demo, ready, confirmed }) {
 
 export default function AuthorityDashboard({ practice = false }) {
   const navigate = useNavigate()
-  const demo = practice || localStorage.getItem('token') === authorityDemo
+  const demo = practice
   const { rows, status, updated, confirmed } = useAuthorityFeed(demo)
   const analysis = useReportAnalysis(rows, demo)
   const [mine, setMine] = useState(false)
@@ -140,10 +140,13 @@ export default function AuthorityDashboard({ practice = false }) {
 
   return <main className="ops">
     <nav><Link to="/">≋ BlueSignal</Link><span>Authority</span>
-      {demo && <a href="/demo/citizen" target="_blank" rel="noopener">Open citizen demo ↗</a>}
+      {demo && <a href="/auth" target="_blank" rel="noopener">Citizen sign in ↗</a>}
       <a href="#monitor">Overview</a><a href="#analytics">Analytics</a>
       <button onClick={async () => {
-        if (practice) return navigate('/auth?portal=authority')
+        if (practice) {
+          sessionStorage.removeItem('practice-authority')
+          return navigate('/auth?portal=authority', { replace:true })
+        }
         await disableAlerts().catch(() => {})
         await clearBackground()
         localStorage.removeItem('user')

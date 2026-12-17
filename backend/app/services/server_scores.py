@@ -29,7 +29,7 @@ def predict(kind: str, payload: bytes):
     if not math.isfinite(score) or not 0 <= score <= 1:
         raise ValueError("Invalid model score")
     return {"label": result["label"], "score": score,
-            "model": "distilbert-mnli-v1" if kind == "text" else "clip-vit-b32-v1",
+            "model": "distilbert-hybrid-v2" if kind == "text" else "clip-vit-b32-v1",
             "source": "server", "analyzed_at": datetime.now(timezone.utc).isoformat()}
 
 

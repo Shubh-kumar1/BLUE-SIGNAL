@@ -21,13 +21,8 @@ const assert=require('node:assert/strict')
  const click=s=>p.getByText(s,{exact:true}).first().click()
  await p.goto('http://localhost:4191/auth',{waitUntil:'domcontentloaded'})
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
- await click('Try demo account →')
- await p.locator('.rf-map').waitFor()
- await p.waitForTimeout(1000)
-
- const file=await p.locator('h1').screenshot()
- for(const demo of [true,false]){
-   if(!demo){
+ const file=await p.locator('h2').screenshot()
+ {
      await p.evaluate(()=>{
        localStorage.setItem('user','{"role":"citizen","id":111,"username":"test"}')
        localStorage.setItem('token','local-only')
@@ -35,7 +30,6 @@ const assert=require('node:assert/strict')
      await p.goto('http://localhost:4191/report',{waitUntil:'domcontentloaded'})
      await p.locator('.rf-map').waitFor()
      assert.equal(await p.locator('.queue article').count(),0)
-   }
    await ctx.setOffline(true)
    await click('Use my location')
    await p.getByText('19.010000, 72.820000').waitFor()
@@ -49,8 +43,7 @@ const assert=require('node:assert/strict')
    assert((await p.locator('.queue article').innerText()).includes('19.010000'))
    assert.equal(calls,0)
    await ctx.setOffline(false)
-   if(demo)await p.getByText('Awaiting verification').waitFor()
-   else {
+   {
      await p.locator('.queue article').waitFor({state:'detached'})
      await p.getByText(/Saved report sent/).waitFor()
      await click('Dismiss')
@@ -63,8 +56,8 @@ const assert=require('node:assert/strict')
      await p.locator('.rf-map').waitFor()
      assert.equal(await p.locator('.queue article').count(),0)
    }
-   assert.equal(calls,demo?0:1)
-   console.log('PASS offline reload and reconnect',demo?'demo':'citizen')
+   assert.equal(calls,1)
+   console.log('PASS offline reload and reconnect','citizen')
  }
  for(const v of ['19.010000','72.820000','Road blocked','image/jpeg'])assert(body.includes(v),v)
  for(const width of [1024,1280,1440,1920]){

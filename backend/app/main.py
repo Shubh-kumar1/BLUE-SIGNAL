@@ -189,10 +189,33 @@ def test_route() -> dict:
     return {"status": "success", "message": "FastAPI Backend is working!", "data": {"timestamp": datetime.now().isoformat()}}
 
 
+def practice_accounts():
+    return {name: role for role in ("authority", "citizen")
+            if (name := os.getenv(f"PRACTICE_{role.upper()}_NAME"))}
+
+
+@app.get("/api/auth/practice")
+def practice_session(request: Request):
+    try:
+        scheme, token = request.headers.get("authorization", "").split()
+        if scheme.lower() != "bearer":
+            raise ValueError
+        claims = jwt.decode(token, SECRET_KEY, audience="practice", algorithms=["HS256"],
+                            options={"require": ["exp", "aud", "practice"]})
+        role = claims["practice"]
+        if role not in practice_accounts().values() or not os.getenv(f"PRACTICE_{role.upper()}_HASH"):
+            raise ValueError
+        return {"role": role, "expires": claims["exp"]}
+    except (jwt.InvalidTokenError, ValueError):
+        raise HTTPException(401, "Sign in again")
+
+
 @app.post("/api/auth/register", status_code=201)
 def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> dict:
     username = payload.username.strip()
     email = str(payload.email).strip().lower()
+    if username.casefold() in {name.casefold() for name in practice_accounts()}:
+        raise HTTPException(409, {"error": "Username unavailable"})
     if payload.role not in {"citizen", "authority"}:
         raise HTTPException(400, {"error": "Role must be citizen or authority"})
     if payload.role == "authority":
@@ -219,6 +242,17 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> dict:
 
 @app.post("/api/auth/login")
 def login(payload: LoginRequest, db: Session = Depends(get_db)) -> dict:
+    name = payload.username.strip()
+    if name in practice_accounts():
+        role = practice_accounts()[name]
+        hashed = os.getenv(f"PRACTICE_{role.upper()}_HASH")
+        if not hashed or not verify_password(payload.password, hashed):
+            raise HTTPException(401, {"error": "Invalid username or password"})
+        # No production username claim. Normal bearer and query routes reject this audience.
+        token = jwt.encode({"aud": "practice", "practice": role,
+                            "exp": datetime.now(timezone.utc) + timedelta(hours=8)},
+                           SECRET_KEY, algorithm="HS256")
+        return {"token": token, "user": {"role": role, "username": name, "practice": True}}
     username = payload.username.strip()
     user = db.scalar(select(User).where(User.username == username))
     if not user or not verify_password(payload.password, user.password):
@@ -390,7 +424,7 @@ class BrowserScore(BaseModel):
 
 
 BROWSER_MODELS = {
-    "text": ("distilbert-mnli-v1", {"flooding or rising water", "drainage or rain concerns", "an unrelated topic"}),
+    "text": ("distilbert-hybrid-v2", {"flooding or rising water", "drainage or rain concerns", "an unrelated topic"}),
     "photo": ("clip-vit-b32-v1", {"a flooded street or submerged buildings", "a river, lake or sea",
                                  "a dry street or unrelated scene", "a screenshot, text or document"}),
 }

@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 
 
+import PracticeGate from './components/PracticeGate'
 import ProtectedRoute from './components/ProtectedRoute'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -22,8 +23,8 @@ function App() {
               <Route path="/" element={<Home />} />
 
               {/* Each practice role has its own URL and never changes the signed-in account. */}
-              <Route path="/demo/citizen" element={<CitizenFeed key="practice" />} />
-              <Route path="/demo/authority" element={<AuthorityDashboard practice />} />
+              <Route path="/demo/citizen" element={<PracticeGate role="citizen"><CitizenFeed key="practice" /></PracticeGate>} />
+              <Route path="/demo/authority" element={<PracticeGate role="authority"><AuthorityDashboard practice /></PracticeGate>} />
               <Route path="/auth" element={<AuthPage />} />
 
               {/* Protected Routes - Citizen (No Navbar) */}

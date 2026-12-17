@@ -128,10 +128,13 @@ export default function CitizenFeed() {
   const queued = waiting.some(item => item.id === sent)
   return <main className="report-flow">
     <nav><Link to="/">≋ BlueSignal</Link>
-      {demo ? <a href="/demo/authority" target="_blank" rel="noopener">Open authority demo ↗</a> : <Link to="/feed">Community feed</Link>}
+      {demo ? <a href="/auth?portal=authority" target="_blank" rel="noopener">Authority sign in ↗</a> : <Link to="/feed">Community feed</Link>}
       <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
       <button onClick={async () => {
-        if (demo && location.pathname.startsWith('/demo/')) return navigate('/auth')
+        if (demo) {
+          sessionStorage.removeItem('practice-citizen')
+          return navigate('/auth', { replace:true })
+        }
         await disableAlerts().catch(() => {})
         await clearBackground()
         localStorage.removeItem('user')

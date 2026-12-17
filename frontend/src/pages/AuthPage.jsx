@@ -93,6 +93,12 @@ function AuthPage() {
         const authData = parseAuthResponse(response, 'citizen')
 
         try {
+          if (authData.user.practice) {
+            const role = authData.user.role
+            sessionStorage.setItem('practice-' + role, authData.token)
+            navigate('/demo/' + role)
+            return
+          }
           await disableAlerts().catch(() => {})
           await clearBackground()
           localStorage.setItem('token', authData.token)
@@ -150,6 +156,12 @@ function AuthPage() {
         const authData = parseAuthResponse(response, 'authority')
 
         try {
+          if (authData.user.practice) {
+            const role = authData.user.role
+            sessionStorage.setItem('practice-' + role, authData.token)
+            navigate('/demo/' + role)
+            return
+          }
           await disableAlerts().catch(() => {})
           await clearBackground()
           localStorage.setItem('token', authData.token)
@@ -181,7 +193,6 @@ function AuthPage() {
         value={data[name]} onChange={citizen ? handleCitizenChange : handleAuthorityChange}/>
     </label>
   }
-  function demo() { navigate("/demo/" + portal) }
   return <main className="access">
     <aside>
       <a href="/">≋ BlueSignal</a>
@@ -213,11 +224,7 @@ function AuthPage() {
           (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
           setErrors({citizen:'',authority:''})
         }}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</button>
-        {!signup && <div className="try">
-          <button type="button" disabled={busy} onClick={demo}>{citizen ? 'Try demo account →' : 'Try authority demo →'}</button>
-          {citizen && <button type="button" disabled={busy} onClick={() => navigate("/demo/authority")}>Authority demo →</button>}
-          <div>{citizen ? 'Share practice reports with the authority demo in this browser only.' : 'Review local practice reports alongside simulated Mumbai reports.'}</div>
-        </div>}
+
       </form>
     </section>
   </main>

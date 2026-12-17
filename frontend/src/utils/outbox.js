@@ -2,13 +2,10 @@ import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
 
 export const endpoint = API_BASE_URL + '/api/auth/citizen/posts'
-export const demoToken = 'bluesignal-local-demo'
-export const isDemo = () => localStorage.getItem('token') === demoToken
 export function owner() {
-  if (/^\/demo\/(citizen|authority)\/?$/.test(location.pathname)) return 'demo'
+  if (location.pathname.startsWith('/demo/')) return 'demo'
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   if (!localStorage.getItem('token') || user?.role !== 'citizen') return null
-  if (isDemo()) return 'demo'
   return user.username ? JSON.stringify([API_BASE_URL, user.id, user.username]) : null
 }
 
