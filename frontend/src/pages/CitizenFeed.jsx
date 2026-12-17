@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { endpoint, owner, save } from '../utils/outbox'
@@ -11,24 +11,56 @@ const types = ['Water on road', 'Road blocked', 'Building flooded', 'River overf
 
 const headers = () => ({ Authorization: 'Bearer ' + localStorage.getItem('token') })
 
-function History() {
+function History({ delivered }) {
+  const [open, setOpen] = useState(false)
   const [posts, setPosts] = useState([])
   const [status, setStatus] = useState('')
-  async function load(e) {
-    if (!e.currentTarget.open) return
-    setStatus('Loading…')
-    try {
-      const { data } = await axios.get(endpoint, { headers: headers(), timeout: 30000 })
-      setPosts(data.posts)
-      setStatus(data.posts.length ? '' : 'No reports yet.')
-    } catch {
-      setStatus('Could not load your reports. Close and reopen to retry.')
+  useEffect(() => {
+    if (!open) return
+    const controller = new AbortController()
+    const { signal } = controller
+    let timer, busy = false
+    async function load() {
+      if (busy || document.hidden || !navigator.onLine) return
+      clearTimeout(timer)
+      busy = true
+      try {
+        const { data } = await axios.get(endpoint, { headers: headers(), timeout: 30000, signal })
+        if (signal.aborted) return
+        setPosts(data.posts)
+        setStatus(data.posts.length ? '' : 'No reports yet.')
+        if (data.posts.some(post => post.status !== 'verified')) {
+          timer = setTimeout(load, 10000)
+        }
+      } catch (error) {
+        if (signal.aborted) return
+        if ([401, 403].includes(error.response?.status)) {
+          setPosts([])
+          setStatus('Sign in again to see your reports.')
+        } else {
+          setStatus('Could not refresh reports. Retrying shortly.')
+          timer = setTimeout(load, 30000)
+        }
+      } finally {
+        busy = false
+      }
     }
-  }
-  return <details className="rf-panel" onToggle={load}>
+    setStatus(navigator.onLine ? 'Loading…' : 'Reconnect to refresh your reports.')
+    load()
+    document.addEventListener('visibilitychange', load)
+    window.addEventListener('online', load)
+    return () => {
+      controller.abort()
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', load)
+      window.removeEventListener('online', load)
+    }
+  }, [open, delivered])
+  return <details className="rf-panel" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>My reports</summary>
-    {status || posts.map(post => <article key={post.id}>
-      <strong>{post.title} · {post.status}</strong>
+    {status && <div role="status">{status}</div>}
+    {posts.map(post => <article key={post.id}>
+      <strong>{post.title} · <span aria-live="polite">{post.status === 'verified' ? 'Verified by authority' : post.status === 'pending_review' ? 'Awaiting verification' : post.status.replaceAll('_', ' ')}</span></strong>
       <div>{post.description}</div>
       <small>{post.location_name} · {new Date(post.created_at).toLocaleString()}</small>
     </article>)}
@@ -134,6 +166,6 @@ export default function CitizenFeed() {
       </fieldset>
     </form>}
     <Outbox {...{items, online, demo}}/>
-    {!demo && <History/>}
+    {!demo && <History delivered={delivered}/>}
   </main>
 }
