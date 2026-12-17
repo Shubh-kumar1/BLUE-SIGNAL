@@ -17,3 +17,21 @@ Free hosts can sleep or exhaust quotas. This application must not be relied on f
 Use a new empty Neon Free project. Keep production secrets in the host environment only. Run the backend from the backend directory with pip install -r requirements.txt and sh start-free.sh. Set the canonical CORS_ORIGINS, a pooled TLS DATABASE_URL, SECRET_KEY and AUTHORITY_REGISTRATION_TOKEN. The invitation code is available to the owner in the web service environment and must stay private.
 
 This entry point runs Alembic before accepting traffic and uses a single process with after-commit events. It needs no dedicated LISTEN connection. Use /healthz for platform liveness checks and /api/health to test the database. This setup disables paid AI services and background inference. For multiple replicas switch to direct PostgreSQL connections and disable SINGLE_WORKER_STREAMS.
+
+## Browser AI and free-only fallback
+
+On the authority dashboard, open a report and choose AI review, then Analyze report.
+The browser loads pinned quantized DistilBERT MNLI and CLIP ViT-B/32 weights from
+Hugging Face on demand. Results stay in that browser session. These are relative
+label scores, not calibrated flood probabilities. Human verification remains required.
+The free host does not load PyTorch.
+
+Cloud text review is off by default. Only an operator who has confirmed the
+provider account has no billing or payment method should configure a server-side
+GEMINI_API_KEY or GROQ_API_KEY and its matching GEMINI_FREE_ONLY_CONFIRMED or
+GROQ_FREE_ONLY_CONFIRMED flag (exact value true). Never use VITE_ for secrets.
+The flags are operator attestations and cannot verify provider billing changes.
+Remove the flag before changing a provider plan. Leave both unset for local-only use.
+On local text failure, an authority can explicitly request text review.
+Gemini runs first when enabled, then Groq on failure. Do not submit sensitive text.
+The fallback does not send the photo or separate location or identity fields.

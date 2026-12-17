@@ -1,3 +1,4 @@
+import ReportAnalysis from '../components/ReportAnalysis'
 import PushAlerts from '../components/PushAlerts'
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
@@ -66,12 +67,14 @@ function Reports({ active, rows, select, demo, ready, confirmed }) {
     </header>
     {active ? <div className="ops-details" key={active.id}>
       <small>#{String(active.id).slice(0,8)} · {verified(active) ? 'Verified' : active.status || 'Unverified'}</small>
+      <button className="ai-jump" onClick={() => document.getElementById('ai-review')?.focus()}>AI review ↓</button>
       <h3>{active.title}</h3>
       <strong>{active.location_name || 'Unnamed location'}</strong>
       <p>{located(active) ? active.latitude.toFixed(6) + ', ' + active.longitude.toFixed(6) : 'No coordinates supplied'}</p>
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
       <p>{active.description}</p>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
+      <ReportAnalysis row={active} demo={demo}/>
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
     </div> : <div className="ops-list">

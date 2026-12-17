@@ -24,6 +24,7 @@ async function run() {
     await citizen.getByText('19.012345, 72.821234').waitFor()
     await citizen.locator('[name=landmark]').fill('Practice bridge')
     await citizen.getByText('Road blocked').click()
+    await citizen.locator('[name=notes]').fill('Flood water is rising across the bridge and covering the road.')
     const file = await citizen.locator('h1').screenshot()
     await citizen.locator('input[type=file]').last().setInputFiles({
       name: 'practice.png', mimeType: 'image/png', buffer: file
@@ -35,6 +36,17 @@ async function run() {
     await authority.getByText('19.012345, 72.821234').waitFor()
     await authority.locator('.ops-review img').evaluate(img => img.decode())
     assert.equal(await authority.locator('.ops-canvas .leaflet-interactive').count(),1)
+    if (process.env.TEST_MODELS) {
+      context.on('response', r=>{if(/onnx|inference|huggingface/.test(r.url())) console.log(r.status(),new URL(r.url()).pathname.split('/').pop())})
+      context.on('requestfailed',r=>{if(/onnx|inference|huggingface/.test(r.url())) console.log(new URL(r.url()).hostname,r.failure().errorText)})
+      await authority.getByText('Analyze report', {exact:true}).click()
+      await authority.waitForFunction(()=>document.querySelectorAll('.ai-score').length===2 ||
+        document.querySelector('.report-ai button')?.innerText==='Retry analysis',null,{timeout:490000})
+      console.log(await authority.locator('.report-ai').innerText())
+      assert.equal(await authority.locator('.ai-score').count(),2)
+      await authority.getByText('flooding or rising water', {exact:true}).waitFor()
+      await authority.getByText('a screenshot, text or document', {exact:true}).waitFor()
+    }
     await authority.getByText('Verify report', {exact:true}).click()
     await authority.getByText('✓ Verified in demo').waitFor()
     await citizen.getByText('Verified by authority').waitFor()

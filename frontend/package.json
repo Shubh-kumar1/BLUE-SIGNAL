@@ -11,6 +11,7 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "axios": "^1.6.2",
     "framer-motion": "^12.23.24",
     "leaflet": "^1.9.4",

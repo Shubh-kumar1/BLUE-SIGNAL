@@ -116,6 +116,36 @@ class BlueSignalAPITests(unittest.TestCase):
             self.assertIsNone(db.get(Subscription, ids[0]))
             self.assertIsNotNone(db.get(Subscription, ids[1]))
 
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true", "GEMINI_API_KEY": "fixture",
+                             "GROQ_API_KEY": "fixture", "GEMINI_FREE_ONLY_CONFIRMED": "false",
+                             "GROQ_FREE_ONLY_CONFIRMED": "false"})
+    def test_free_only_fallback(self):
+        from unittest.mock import Mock
+        from requests import HTTPError
+        self.register("observer")
+        self.register("reviewer", "authority", authority_registration_token="test-authority-invitation")
+        citizen = self.auth(self.login("observer"))
+        authority = self.auth(self.login("reviewer"))
+        created = self.client.post("/api/auth/citizen/posts", headers=citizen,
+                                   json={"description": "Road flooded call 9999999999", "latitude": 19.123,
+                                         "longitude": 72.345, "location_name": "Private landmark"})
+        path = "/api/auth/authority/hotspots/%s/analyze" % created.json()["report_id"]
+        with patch("app.ai_fallback.requests.post") as send:
+            self.assertEqual(self.client.post(path, headers=citizen).status_code, 403)
+            self.assertEqual(self.client.post(path, headers=authority).status_code, 503)
+            send.assert_not_called()
+            os.environ.update(GEMINI_FREE_ONLY_CONFIRMED="true", GROQ_FREE_ONLY_CONFIRMED="true")
+            gemini, groq = Mock(), Mock()
+            gemini.json.return_value = {"candidates": [{"content": {"parts": [{"text": "0"}]}}]}
+            groq.json.return_value = {"choices": [{"message": {"content": "1"}}]}
+            send.side_effect = [gemini, HTTPError(), groq, HTTPError(), HTTPError()]
+            self.assertEqual(self.client.post(path, headers=authority).json()["provider"], "GEMINI")
+            self.assertEqual(self.client.post(path, headers=authority).json()["provider"], "GROQ")
+            self.assertEqual(self.client.post(path, headers=authority).status_code, 503)
+            for call in send.call_args_list:
+                for private in ("9999999999", "19.123", "72.345", "Private landmark"):
+                    self.assertNotIn(private, str(call))
+
     def test_hotspot_digest_compares_nearby_report_windows(self):
         self.assertEqual(self.register("digestcitizen").status_code, 201)
         self.assertEqual(self.register(

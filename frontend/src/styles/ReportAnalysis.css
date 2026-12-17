@@ -1,0 +1,15 @@
+.ops .report-ai {background:#f4f8ff;border:1px solid #d2e1f5;border-radius:14px;padding:15px;margin:16px 0;display:grid;gap:10px;color:#183553;font-size:14px}
+.report-ai .ai-heading,.report-ai .ai-score {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.report-ai .ai-heading strong {font-size:16px;color:#103d78}
+.ops .report-ai small {display:block;font-size:12px;line-height:1.5;color:#516881}
+.report-ai .ai-heading small {padding:3px 8px;border-radius:12px;background:#dff4ec;color:#12664c}
+.report-ai .ai-result {display:grid;gap:5px;border-top:1px solid #d8e4f4;padding-top:10px}
+.report-ai .ai-score span:first-letter {text-transform:uppercase}
+.report-ai .ai-score b {font-size:17px;color:#1057ae;font-variant-numeric:tabular-nums}
+.report-ai meter {width:100%;height:12px}
+.report-ai meter::-webkit-meter-optimum-value {background:#1b70d4}
+.ops .report-ai button {margin:0;background:#fff;color:#134c99;border-color:#abc6ea}
+.ops .report-ai button:hover {background:#e2edff}
+
+.ops .ops-details .ai-jump {float:right;margin:0 0 6px 10px;padding:5px 9px;color:#1453a0;font-size:12px}
+.report-ai:focus-visible {outline:2px solid #2570cc;outline-offset:2px}

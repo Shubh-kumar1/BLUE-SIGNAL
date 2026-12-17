@@ -13,7 +13,7 @@ from typing import Any
 
 import jwt
 import requests
-from app import push
+from app import push, ai_fallback
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -122,6 +122,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="BlueSignal API", lifespan=lifespan)
 app.include_router(push.router)
+app.include_router(ai_fallback.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
@@ -638,7 +639,7 @@ def load_post_snapshot() -> list[dict]:
 
 def generate_summary(description: str, urgency: dict, flood: dict, location: str | None) -> str:
     groq_key = os.getenv("GROQ_API_KEY")
-    if not groq_key:
+    if not groq_key or os.getenv("GROQ_FREE_ONLY_CONFIRMED") != "true":
         return "Issue: AI summary generation unavailable."
     try:
         response = requests.post(

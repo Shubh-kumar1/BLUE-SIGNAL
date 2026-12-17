@@ -1,0 +1,46 @@
+import { env, pipeline, RawImage } from '@huggingface/transformers'
+
+env.allowLocalModels = false
+env.backends.onnx.wasm.numThreads = 1
+env.backends.onnx.wasm.wasmPaths = new URL(import.meta.env.DEV ? '/node_modules/@huggingface/transformers/dist/' : '/inference/', self.location.origin).href
+
+const models = {
+  text: ['zero-shot-classification', 'Xenova/distilbert-base-uncased-mnli', 'fddd480db7392a87114a6813c6acb5ede13ff4ee'],
+  photo: ['zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523']
+}
+const labels = {
+  text: ['flooding or rising water', 'drainage or rain concerns', 'an unrelated topic'],
+  photo: ['a flooded street or submerged buildings', 'a river, lake or sea', 'a dry street or unrelated scene', 'a screenshot, text or document']
+}
+
+self.onmessage = async ({data: {kind, input}}) => {
+  const [task, name, revision] = models[kind]
+  let model
+  try {
+    let last = -1
+    model = await pipeline(task, name, {
+      revision, dtype: 'q8', device: 'wasm',
+      progress_callback(event) {
+        if (event.status === 'progress' && event.file.endsWith('.onnx')) {
+          const progress = Math.floor(event.progress)
+          if (Number.isFinite(progress) && progress !== last) {
+            last = progress
+            self.postMessage({progress})
+          }
+        }
+      }
+    })
+    self.postMessage({running:true})
+    if (kind === 'text') {
+      const result = await model(input, labels.text, { hypothesis_template: 'This report describes {}.' })
+      self.postMessage({label:result.labels[0], score:result.scores[0]})
+    } else {
+      const results = await model(await RawImage.fromBlob(input), labels.photo)
+      self.postMessage(results[0])
+    }
+  } catch (e) {
+    self.postMessage({error: e.name || 'Error'})
+  } finally {
+    await model?.dispose()
+  }
+}
