@@ -21,7 +21,7 @@ export function useRiverRisk(active){
 }
 const color={'Elevated':'#c2410c','Below trigger':'#335eaa','Unavailable':'#64748b'}
 export function RiverMarkers({data,choose}){
-  return (data?.rows || sites).map(r=><CircleMarker key={r.name} center={coords(r)} radius={9}
+  return (data?.rows || sites).map(r=><CircleMarker key={r.name+Boolean(r.features)} center={coords(r)} radius={9}
     interactive={!!r.features} eventHandlers={{click:()=>{if(r.features)choose(r.name)}}}
     pathOptions={{color:'white',weight:2,fillColor:color[r.label] || '#64748b',fillOpacity:1}}>
     <Tooltip permanent direction={r.name==='Varanasi'?'left':'right'}>{r.name} · {r.label || (data?.error?'Unavailable':'Loading')}</Tooltip>
