@@ -1,11 +1,11 @@
 import React, {useLayoutEffect, useRef, useState} from 'react'
 import {Navigate} from 'react-router-dom'
 import {API_BASE_URL} from '../api/api'
-import {consumePractice} from '../utils/practiceSession'
+import {consumePractice,pendingPractice} from '../utils/practiceSession'
 
 export default function PracticeGate({role, children}) {
-  const [allowed, setAllowed] = useState(null)
   const token = sessionStorage.getItem('practice-' + role)
+  const [allowed, setAllowed] = useState(()=>pendingPractice(role,token)?true:null)
   const accepted = useRef(null)
   useLayoutEffect(() => {
     if (!token) return
@@ -20,6 +20,7 @@ export default function PracticeGate({role, children}) {
       const timer=setTimeout(()=>setAllowed(false),Math.max(0,fresh*1000-Date.now()))
       return ()=>clearTimeout(timer)
     }
+    setAllowed(null)
     let expiry
     const controller = new AbortController()
     fetch(API_BASE_URL + '/api/auth/practice', {
