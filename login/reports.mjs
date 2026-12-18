@@ -1,3 +1,4 @@
+import {earlyFlood} from './early.mjs'
 import {waitUntil} from '@neon/functions'
 import {SignJWT,jwtVerify} from 'jose'
 import {createPublicKey} from 'node:crypto'
@@ -8,12 +9,14 @@ const map='/api/auth/authority/hotspots'
 const snapshot='SELECT p.id,p.user_id,p.title,p.description,p.media_url,p.latitude,p.longitude,p.location_name,p.status,p.created_at,u.username'
 const hotspots='SELECT r.id,r.post_id,p.title,p.media_url,r.verified,r.verified_at,r.browser_analysis,j.status analysis_status,r.verified_by IS NULL can_verify,r.created_at,p.description,r.urgency_level,r.flood_type,r.ai_summary,r.image_classification,r.latitude,r.longitude,r.location_name,p.status FROM reports r JOIN posts p ON p.id=r.post_id LEFT JOIN ai_jobs j ON j.report_id=r.id ORDER BY r.created_at DESC'
 
-export function preview(raw){
+export function preview(raw,description=raw){
   const rescue=/\b(trapped|stranded|drowning|rescue|sos|marooned|bachao|phanse|fase|fas[ae] hue)\b|फंस|फँस|बचाओ|डूब रहे|बचाव/i.test(raw)
   const flood=review(raw.slice(0,1500),[0,0,0])[0]>0
-  if(!rescue && !flood)return null
+  const match=earlyFlood(description)
+  if(!rescue && !flood && !match)return null
   return {version:1,priority:rescue?'First':'Soon',check:'pending',duplicates:[],
-    reasons:[rescue?'Possible rescue request':'Possible flooding','Preliminary text rules · AI pending']}
+    preliminary:match?'Possible flooding · early text match':'',
+    reasons:[rescue?'Possible rescue request':'Possible flooding',match?'Early text match · full analysis pending':'Preliminary text rules · full analysis pending']}
 }
 
 async function signal(report_id,key,issuer){
@@ -81,7 +84,7 @@ export async function reports(req,path,{sql,key,issuer,reply,headers}){
   if(image && (image.type!=='image/jpeg'||image.size>4000000))return reply({},413)
   const bytes=image?Buffer.from(await image.arrayBuffer()):null
   if(bytes && bytes.toString('hex',0,3)!=='ffd8ff')return reply({},400)
-  const analysis={submission_id:id,triage:preview(title+'. '+desc)}
+  const analysis={submission_id:id,triage:preview(title+'. '+desc,desc)}
   const [,rows]=await db.transaction([
     db.query('SELECT pg_advisory_xact_lock(hashtext($1))',[account.id+':'+id]),
     db.query(insert,[account.id,title,desc,lat,lon,place,bytes?.toString('base64')??null,JSON.stringify(analysis),id])

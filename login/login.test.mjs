@@ -37,6 +37,9 @@ test('Preliminary cues never claim model scores',()=>{
   assert.equal(preview('बचाओ').priority,'First')
   assert.equal(preview('Flood water is rising across the road').check,'pending')
   assert.equal(preview('Test'),null)
+  assert.match(preview('Water is rising in the street').preliminary,/early text match/)
+  assert.equal(preview('No flooding here'),null)
+  assert.doesNotThrow(()=>preview('बारिश रुकी लेकिन गली में पानी भर गया'))
 })
 test('Practice and citizen tokens cannot read authority reports',async()=>{
   for(const name of ['local-test','real']){

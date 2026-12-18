@@ -167,7 +167,8 @@ export function useReportAnalysis(rows, demo) {
 export function ScoreLine({row, demo, analysis}) {
   const values = analysis.results(row)
   if (demo && !row.local && !values.requested) return null
-  return <small className="score-line">{kindsFor(row).map(kind => {
+  const early = serverPending(row) && !values.text?.label && values.triage?.preliminary
+  return <small className="score-line">{early && <>{early}<br/></>}{kindsFor(row).map(kind => {
     const value = values[kind]
     return (kind === 'text' ? 'Text ' : 'Photo ') + (value?.label ? Math.round(value.score * 100) + '%' : value || (serverPending(row) ? 'processing' : 'queued'))
   }).join(' · ')}</small>

@@ -41,9 +41,12 @@ def build_prompts():
 
 def text_logits(data):
     from tokenizers import Tokenizer
-    tokenizer = Tokenizer.from_file(asset(TEXT, "tokenizer.json"))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        tokenizer_file = pool.submit(asset, TEXT, "tokenizer.json")
+        model = session(TEXT, "model_quantized.onnx")
+        tokenizer = Tokenizer.from_file(tokenizer_file.result())
     tokenizer.enable_truncation(max_length=256)
-    model = session(TEXT, "model_quantized.onnx")
     scores = []
     for label in TEXT_LABELS:
         ids = tokenizer.encode(data.decode("utf8")[:1500], "This report describes " + label + ".").ids

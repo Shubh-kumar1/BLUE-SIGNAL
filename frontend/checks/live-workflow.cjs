@@ -49,6 +49,7 @@ async function run(){
         const t=Date.now()
         await c.click('.rf-send')
         await entries.nth(i).waitFor()
+        if(cold && !i)assert.match(await entries.first().innerText(),/early text match/i)
         console.log('live row',i+1,Date.now()-t,await a.locator('.ops-status').innerText())
       }
     }
