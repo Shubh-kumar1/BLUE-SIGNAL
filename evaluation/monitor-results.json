@@ -1,0 +1,41 @@
+{
+  "benchmarks": {
+    "text": {
+      "tp": 189,
+      "fp": 87,
+      "fn": 207,
+      "tn": 716,
+      "n": 1199
+    },
+    "photo": {
+      "tp": 48,
+      "fp": 13,
+      "fn": 2,
+      "tn": 37,
+      "n": 100
+    },
+    "duplicate": {
+      "tp": 32,
+      "fp": 1,
+      "fn": 13,
+      "tn": 134,
+      "n": 180
+    },
+    "river": {
+      "tp": 85,
+      "fp": 12,
+      "fn": 25,
+      "tn": 4261,
+      "n": 4383
+    }
+  },
+  "trials": 500,
+  "alerts": {
+    "text_stable": 4,
+    "text_labels": 500,
+    "text_scores": 500,
+    "photo_stable": 7,
+    "photo_labels": 500,
+    "photo_scores": 500
+  }
+}

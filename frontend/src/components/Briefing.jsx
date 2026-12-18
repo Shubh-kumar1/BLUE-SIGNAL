@@ -1,12 +1,6 @@
 import React from 'react'
 import LiveBrief from './LiveBrief'
 import {breakdown, urgency, verified} from '../utils/authority'
-import {summary} from '../../../evaluation/vector-results.json'
-
-const pct = (a,b) => (100*a/b).toFixed(1)+'%'
-const {tp,fp,fn,tn} = summary.duplicates.combined
-const {semantic,words} = summary.retrieval.All
-
 export default function Briefing({rows,open,status,updated}) {
   const pending = rows.filter(row=>!verified(row) && urgency(row)==='High')
   const areas = breakdown(rows.filter(r=>r.location_name && r.location_name!=='Pinned location'),r=>r.location_name)
@@ -21,12 +15,5 @@ export default function Briefing({rows,open,status,updated}) {
       </button>)}
       <small>Based on current filters. Multiple reports may describe one incident.</small>
     </>}
-    <details style={{marginTop:16}}>
-      <summary style={{cursor:'pointer'}}>AI evaluation · Development benchmark</summary>
-      <p>First result correct on {semantic[0]} of 45 queries ({pct(semantic[0],45)}), compared with {words[0]} for word overlap.</p>
-      <p>{['English','Hindi','Hinglish'].map(lang=>lang+' '+summary.retrieval[lang].semantic[0]+'/15').join(' · ')}</p>
-      <p>Duplicate suggestions across {tp+fp+fn+tn} pairs · {pct(tp,tp+fp)} precision · {pct(tp,tp+fn)} recall</p>
-      <small>Threshold tuned on synthetic examples. Live accuracy is unknown. Review each match manually.</small>
-    </details>
   </section>
 }

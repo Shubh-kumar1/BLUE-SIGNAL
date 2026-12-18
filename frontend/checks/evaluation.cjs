@@ -1,0 +1,25 @@
+const {chromium}=require('playwright-core')
+async function run(){
+  const browser=await chromium.launch({channel:'chrome'})
+  try{
+    const page=await browser.newPage()
+    await page.goto(process.env.DEMO_ORIGIN+'/auth?portal=authority',{waitUntil:'domcontentloaded'})
+    await page.fill('[name=username]',process.env.PRACTICE_AUTHORITY_NAME)
+    await page.fill('[name=password]',process.env.PRACTICE_AUTHORITY_PASSWORD)
+    await page.locator('button.primary').click()
+    await page.waitForURL('**/demo/authority',{timeout:100000})
+    await page.getByRole('link',{name:'AI evaluation',exact:true}).click()
+    const panel=page.locator('#evaluation')
+    for(const score of ['56.25%','86.49%','82.05%','82.13%'])await panel.getByText(score,{exact:true}).waitFor()
+    await panel.getByText('DistilBERT + rules',{exact:true}).first().click()
+    await panel.getByText(/Misses 207/).waitFor()
+    await panel.getByText('Try drift example').click()
+    await panel.getByText('Review shift',{exact:true}).waitFor()
+    await panel.getByText('Within thresholds',{exact:true}).waitFor()
+    await panel.getByText('40.00%',{exact:true}).waitFor()
+    await panel.getByText('Exit example').click()
+    if(await panel.getByText('Collecting data',{exact:true}).count()!==2)throw Error('Example isolation')
+    console.log('PASS four score rows, counts, drift alert, stable model and practice isolation')
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e.name,e.stack.split('\n').filter(l=>l.includes('at run')));process.exitCode=1})

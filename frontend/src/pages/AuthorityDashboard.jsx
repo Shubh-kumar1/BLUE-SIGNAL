@@ -1,3 +1,4 @@
+import Evaluation from '../components/Evaluation'
 import ReportChat from '../components/ReportChat'
 import Briefing from "../components/Briefing"
 import { Duplicates, SemanticBar, useSemantic, similarity } from '../components/Intelligence'
@@ -150,7 +151,7 @@ export default function AuthorityDashboard({ practice = false }) {
   return <main className="ops">
     <nav><Link to="/">≋ BlueSignal</Link><span>Authority</span>
       {demo && <a href="/auth" target="_blank" rel="noopener">Citizen sign in ↗</a>}
-      <a href="#monitor">Overview</a><a href="#analytics">Analytics</a>
+      <a href="#monitor">Overview</a><a href="#analytics">Analytics</a><a href="#evaluation">AI evaluation</a>
       <button onClick={async () => {
         if (practice) {
           sessionStorage.removeItem('practice-authority')
@@ -207,6 +208,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
       </div>
       {rows && !search.loading && !search.error && <Briefing rows={filtered} {...{open,status,updated}}/>}
+      <Evaluation {...{rows,status,updated,demo}}/>
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">
         <Chart title="Urgency" rows={filtered} group={urgency} palette={colors}/>
