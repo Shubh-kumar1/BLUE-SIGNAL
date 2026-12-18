@@ -4,9 +4,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 
 import PracticeGate from './components/PracticeGate'
 import ProtectedRoute from './components/ProtectedRoute'
+import AuthPage from './pages/AuthPage'
 
 const Home = lazy(() => import('./pages/Home'))
-const AuthPage = lazy(() => import('./pages/AuthPage'))
 const CitizenFeed = lazy(() => import('./pages/CitizenFeed'))
 const HomeFeed = lazy(() => import('./pages/HomeFeed'))
 const UserProfile = lazy(() => import('./pages/UserProfile'))
@@ -17,7 +17,7 @@ function App() {
     <Router>
 
         <div className="app">
-          <Suspense fallback={<div role="status">Loading page...</div>}>
+          <Suspense fallback={<div className="session-loading" role="status">Opening BlueSignal…</div>}>
             <Routes>
               {/* Public routes */}
               <Route path="/" element={<Home />} />

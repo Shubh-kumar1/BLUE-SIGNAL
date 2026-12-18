@@ -1,5 +1,6 @@
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
+import { rememberPractice } from '../utils/practiceSession'
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -41,12 +42,26 @@ function AuthPage() {
   const citizenSubmissionLock = useRef(false)
   const authoritySubmissionLock = useRef(false)
   const loadingTimers = useRef({})
+  const warmed=useRef(false)
+  const destination=useRef(null)
+  function prepare(){
+    if(destination.current!==portal){
+      destination.current=portal
+      const next=portal==='authority'?import('./AuthorityDashboard'):import('./CitizenFeed')
+      next.catch(()=>{destination.current=null})
+    }
+    if(warmed.current || !navigator.onLine)return
+    warmed.current=true
+    // One lightweight wake-up on user intent, never a keep-alive loop.
+    fetch(API_BASE_URL+'/healthz',{cache:'no-store',credentials:'omit'}).catch(()=>{})
+  }
 
   useEffect(() => () => {
     Object.values(loadingTimers.current).forEach(clearTimeout)
   }, [])
 
   const setPortalLoading = (portal, isLoading) => {
+    if(isLoading)prepare()
     setLoading((current) => ({ ...current, [portal]: isLoading }))
     clearTimeout(loadingTimers.current[portal])
     if (isLoading) {
@@ -96,11 +111,11 @@ function AuthPage() {
           if (authData.user.practice) {
             const role = authData.user.role
             sessionStorage.setItem('practice-' + role, authData.token)
+            rememberPractice(authData)
             navigate('/demo/' + role)
             return
           }
-          await disableAlerts().catch(() => {})
-          await clearBackground()
+          await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
           localStorage.setItem('token', authData.token)
           localStorage.setItem('user', JSON.stringify(authData.user))
         } catch (storageError) {
@@ -159,11 +174,11 @@ function AuthPage() {
           if (authData.user.practice) {
             const role = authData.user.role
             sessionStorage.setItem('practice-' + role, authData.token)
+            rememberPractice(authData)
             navigate('/demo/' + role)
             return
           }
-          await disableAlerts().catch(() => {})
-          await clearBackground()
+          await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
           localStorage.setItem('token', authData.token)
           localStorage.setItem('user', JSON.stringify(authData.user))
         } catch (storageError) {
@@ -207,7 +222,7 @@ function AuthPage() {
       <span>{citizen ? '01  Pin location　 /　 02  Add details　 /　 03  Send' : 'Flood map　 /　 Live reports　 /　 Analytics'}</span>
     </aside>
     <section>
-      <form onSubmit={citizen ? handleCitizenSubmit : handleAuthoritySubmit}>
+      <form onFocus={prepare} onSubmit={citizen ? handleCitizenSubmit : handleAuthoritySubmit}>
         <h2>{signup ? 'Create an account' : 'Welcome back'}</h2>
         <div className="portals">{['citizen','authority'].map(role =>
           <button type="button" key={role} disabled={busy} aria-pressed={portal === role}

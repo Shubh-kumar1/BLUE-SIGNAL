@@ -14,7 +14,7 @@ export async function enabled() {
   return !!(await registration?.pushManager.getSubscription())
 }
 
-export async function disableAlerts() {
+export async function disableAlerts({leaving=false}={}) {
   const id = localStorage.getItem(binding)
   if (!id) return
   await caches.delete(binding)
@@ -31,7 +31,13 @@ export async function disableAlerts() {
   for (const alert of await registration?.getNotifications() || []) {
     if (alert.tag.startsWith('blue-')) alert.close()
   }
-  await sub?.unsubscribe()
+  // The worker binding is gone and visible alerts are closed. Only the
+  // provider's confirmation can lag behind a change of session.
+  if (sub) {
+    const removal = sub.unsubscribe()
+    if (leaving) removal.catch(()=>{})
+    else await removal
+  }
 }
 
 export async function enableAlerts() {

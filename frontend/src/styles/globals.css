@@ -19,8 +19,17 @@ html {
 body {
   font-family: 'Roboto Mono', monospace;
   color: #FFFCEF;
-  background-color: #659BB9;
+  background-color: #f1f5f9;
   line-height: 1.4;
+}
+
+.session-loading {
+  display:grid;
+  place-items:center;
+  min-height:100svh;
+  background:#f1f5f9;
+  color:#123552;
+  font:600 16px system-ui,sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {

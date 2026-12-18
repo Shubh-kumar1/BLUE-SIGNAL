@@ -49,6 +49,13 @@ def decision(state, scores):
                 duplicates=state.get('matches', []), check=state['check'])
 
 
+def initial_triage(title, description):
+    # A previous report may still occupy the only inference slot.
+    if RESCUE.search(f'{title} {description}'):
+        return decision(dict(rescue=True, scored=False, check='pending'), {})
+    return None
+
+
 def build_graph(screen, analyze, index, compare, save):
     graph = StateGraph(State)
     for name, fn in [('screen', screen), ('analyze', analyze), ('index', index),

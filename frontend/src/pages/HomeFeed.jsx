@@ -92,8 +92,7 @@ function HomeFeed() {
   }
 
   const handleLogout = async () => {
-    await disableAlerts().catch(() => {})
-    await clearBackground()
+    await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     navigate('/')

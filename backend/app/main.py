@@ -57,7 +57,7 @@ from app.services.classification_service import (
     ImageClassificationResult,
 )
 from app.services.ai_job_worker import AIJobWorker
-from app.services.triage import run_triage, workflow
+from app.services.triage import run_triage, workflow, initial_triage
 from app.services.hotspot_digest import build_hotspot_digest
 from app.services.report_service import all_reports, create_post, create_report, map_reports, posts_with_votes, user_posts, user_profile
 from app.services.sse_service import (
@@ -252,10 +252,10 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> dict:
         if not hashed or not verify_password(payload.password, hashed):
             raise HTTPException(401, {"error": "Invalid username or password"})
         # No production username claim. Normal bearer and query routes reject this audience.
-        token = jwt.encode({"aud": "practice", "practice": role,
-                            "exp": datetime.now(timezone.utc) + timedelta(hours=8)},
+        expires = int((datetime.now(timezone.utc) + timedelta(hours=8)).timestamp())
+        token = jwt.encode({"aud": "practice", "practice": role, "exp": expires},
                            SECRET_KEY, algorithm="HS256")
-        return {"token": token, "user": {"role": role, "username": name, "practice": True}}
+        return {"token": token, "expires": expires, "user": {"role": role, "username": name, "practice": True}}
     username = payload.username.strip()
     user = db.scalar(select(User).where(User.username == username))
     if not user or not verify_password(payload.password, user.password):
@@ -398,6 +398,10 @@ def persist_citizen_report(
                 longitude,
                 location_name,
             )
+            if server_scores():
+                preliminary = initial_triage(title, description)
+                if preliminary:
+                    report.browser_analysis = {"triage": preliminary}
             if body and content_type:
                 db.add(ReportPhoto(post_id=post.id, content=body, content_type=content_type))
                 post.media_url = f"/api/posts/{post.id}/photo"

@@ -1,7 +1,7 @@
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import FloodMap from '../components/FloodMap'
 import '../styles/Home.css'
 
@@ -12,15 +12,15 @@ const examples = [
 ]
 
 export default function Home() {
+  const navigate=useNavigate()
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   return <main className="landing">
     <header><strong><span>≋</span> BlueSignal</strong>
       <div>{user && <button onClick={async () => {
-        await disableAlerts().catch(() => {})
-        await clearBackground()
+        await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
         localStorage.removeItem('user')
         localStorage.removeItem('token')
-        window.location.reload()
+        navigate('/auth',{replace:true})
       }}>Sign out</button>} <Link to={!user ? '/auth' : user.role === 'authority' ? '/dashboard' : '/feed'}>
         {!user ? 'Sign in' : user.role === 'authority' ? 'Dashboard' : 'My feed'} ↗
       </Link></div></header>

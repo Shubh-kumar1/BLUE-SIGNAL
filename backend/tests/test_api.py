@@ -220,6 +220,9 @@ class BlueSignalAPITests(unittest.TestCase):
         self.assertEqual(result.status_code,202,result.text)
         with SessionLocal() as db:
             rid = db.scalar(select(Report.id))
+            before_worker = db.get(Report,rid).browser_analysis["triage"]
+            self.assertEqual(before_worker["priority"],"First")
+            self.assertEqual(before_worker["check"],"pending")
         with patch("app.services.triage.score_report",side_effect=RuntimeError()), patch(
             "app.semantic.index_report",side_effect=RuntimeError()), patch("app.semantic.duplicates") as check:
             self.assertFalse(main.process_free_job(rid,None))

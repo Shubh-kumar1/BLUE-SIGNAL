@@ -1,12 +1,19 @@
-import React, {useEffect, useState} from 'react'
+import React, {useLayoutEffect, useState} from 'react'
 import {Navigate} from 'react-router-dom'
 import {API_BASE_URL} from '../api/api'
+import {consumePractice} from '../utils/practiceSession'
 
 export default function PracticeGate({role, children}) {
   const [allowed, setAllowed] = useState(null)
   const token = sessionStorage.getItem('practice-' + role)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!token) return
+    const fresh=consumePractice(role,token)
+    if(fresh){
+      setAllowed(true)
+      const timer=setTimeout(()=>setAllowed(false),Math.max(0,fresh*1000-Date.now()))
+      return ()=>clearTimeout(timer)
+    }
     let expiry
     const controller = new AbortController()
     fetch(API_BASE_URL + '/api/auth/practice', {
@@ -21,5 +28,5 @@ export default function PracticeGate({role, children}) {
     return () => { clearTimeout(expiry); controller.abort() }
   }, [role, token])
   if (!token || allowed === false) return <Navigate to={'/auth?portal=' + role} replace/>
-  return allowed ? children : <p role="status">Checking private session…</p>
+  return allowed ? children : <div className="session-loading" role="status">Checking private session…</div>
 }

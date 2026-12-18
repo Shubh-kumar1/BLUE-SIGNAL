@@ -1,0 +1,71 @@
+// Explicitly opt in only for an approved two-report QA run. Default is read-only.
+const {chromium}=require('playwright-core')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+async function run(){
+  const browser=await chromium.launch({channel:'chrome'})
+  try{
+    const origin=process.env.QA_ORIGIN
+    const pages={}
+    for(const role of ['authority','citizen']){
+      const page=pages[role]=await browser.newPage({permissions:['geolocation'],viewport:{width:1440,height:960}})
+      page.setDefaultTimeout(90000)
+      await page.goto(origin+'/auth?portal='+role,{waitUntil:'domcontentloaded'})
+      await page.fill('[name=username]','bslgqa01'+role[0])
+      await page.fill('[name=password]',process.env.QAKEY+role[0].toUpperCase()+'!')
+      const started=Date.now()
+      const login=page.waitForResponse(r=>r.url().endsWith('/api/auth/login') && r.request().method()==='POST')
+      await page.click('button.primary')
+      const response=await login
+      console.log(role,'login',response.status(),Date.now()-started)
+      assert.equal(response.status(),200)
+      await page.waitForURL('**/'+(role==='authority'?'dashboard':'report'))
+      await page.locator(role==='authority'?'.ops-list':'.rf-send').waitFor()
+      console.log(role,'page ms',Date.now()-started)
+    }
+    const {authority:a,citizen:c}=pages
+    await a.locator('.ops-status').filter({hasText:/Live|Polling/}).waitFor()
+    const entries=a.locator('.ops-list button').filter({hasText:'LANGGRAPH QA'})
+    if(process.env.QA_SUBMIT==='two'){
+      assert.equal(await entries.count(),0)
+      for(const [i,file] of ['4819212386.jpg','5911665149.jpg'].entries()){
+        if(i)await c.getByText('Report another flood').click()
+        const latitude=i?19.012745:19.012345
+        await c.context().setGeolocation({latitude,longitude:72.821234,accuracy:5})
+        await c.getByText('Use my location').click()
+        await c.getByText(latitude+', 72.821234').waitFor()
+        await c.fill('[name=landmark]','LANGGRAPH QA '+(i+1))
+        await c.fill('[name=notes]','LANGGRAPH QA TEST ONLY. Flood water is rising across the road under the railway bridge.'+(i?' Test scenario: people trapped.':''))
+        await c.locator('input[type=file]').last().setInputFiles(path.join(process.env.QA_PHOTOS,file))
+        await c.locator('.rf-photo img').waitFor()
+        const t=Date.now()
+        await c.click('.rf-send')
+        await entries.nth(i).waitFor()
+        console.log('live row',i+1,Date.now()-t,await a.locator('.ops-status').innerText())
+      }
+    }
+    await entries.nth(1).waitFor()
+    await entries.first().filter({hasText:'LANGGRAPH QA 2'}).filter({hasText:'Review · First'}).filter({hasText:'Possible duplicate'}).waitFor({timeout:360000})
+    for(const i of [2,1]){
+      const entry=entries.filter({hasText:'LANGGRAPH QA '+i})
+      console.log('rank',i,await entry.locator('.triage-label').innerText())
+      await entry.click()
+      await a.locator('.report-picture').evaluate(img=>img.decode())
+      await a.locator('.ops-details').getByText((i===2?'19.012745':'19.012345')+', 72.821234',{exact:true}).waitFor()
+      await a.locator('.ai-score').nth(1).waitFor()
+      console.log('scores',i,await a.locator('.ai-score').allTextContents())
+      const match=a.locator('.duplicates button').filter({hasText:'LANGGRAPH QA '+(3-i)})
+      await match.waitFor()
+      console.log('match',await match.locator('small').innerText())
+      await a.getByText('Back to list').click()
+    }
+    for(const [role,page] of Object.entries(pages)){
+      const start=Date.now()
+      await page.getByRole('button',{name:'Sign out'}).click()
+      await page.locator('[name=username]').waitFor()
+      console.log(role,'logout ms',Date.now()-start)
+    }
+    console.log('PASS')
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e.name,e.stack.split('\n').filter(l=>l.includes('at run')));process.exitCode=1})

@@ -175,8 +175,7 @@ export default function AuthorityDashboard({ practice = false }) {
           sessionStorage.removeItem('practice-authority')
           return navigate('/auth?portal=authority', { replace:true })
         }
-        await disableAlerts().catch(() => {})
-        await clearBackground()
+        await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth?portal=authority')

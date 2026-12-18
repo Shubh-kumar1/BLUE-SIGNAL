@@ -135,8 +135,7 @@ export default function CitizenFeed() {
           sessionStorage.removeItem('practice-citizen')
           return navigate('/auth', { replace:true })
         }
-        await disableAlerts().catch(() => {})
-        await clearBackground()
+        await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
         localStorage.removeItem('user')
         localStorage.removeItem('token')
         navigate('/auth')
