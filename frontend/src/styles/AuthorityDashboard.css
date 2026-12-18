@@ -46,6 +46,12 @@
 .ops-card footer {font-size:13px;padding:12px 18px;font-weight:550;flex-wrap:wrap}
 .ops-card footer i {display:inline-block;width:94px;height:9px;border-radius:8px;background:linear-gradient(90deg,#1c7df0,#0dc1c5,#fac937,#f66020,#c41842)}
 .ops-list,.ops-details {overflow:auto;overflow-wrap:anywhere}
+.ops .ops-feed header{flex-wrap:wrap;gap:6px}
+.ops .ops-feed header select{font-size:13px;padding:7px}
+.ops .triage-note{background:#f0f6fc;border-left:3px solid #1464ae;padding:12px;margin:12px 0;border-radius:6px}
+.ops .triage-note small{display:block;margin-top:6px}
+.ops .ops-list .triage-label{color:#175998;font-weight:650;display:block;margin:5px 0}
+.ops .ops-list .triage-label[data-rank="First"]{color:#b22f43}
 .ops-list button,.ops-list>div {padding:16px 18px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
 .ops-list span {align-items:baseline}
 .ops-list span+span {font-size:13px;color:#51687d;font-weight:450;margin-top:8px}

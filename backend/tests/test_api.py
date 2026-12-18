@@ -171,7 +171,6 @@ class BlueSignalAPITests(unittest.TestCase):
 
     @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true", "SERVER_SCORES": "true"})
     def test_dashboard_independent_analysis(self):
-        from app.services.server_scores import score_report
         worker = main.app.state.ai_job_worker
         worker.stop()
         self.register("offlinewriter")
@@ -181,10 +180,12 @@ class BlueSignalAPITests(unittest.TestCase):
                                    files={"image": ("test.jpg", b"\xff\xd8\xffsample", "image/jpeg")})
         self.assertEqual(created.status_code, 202, created.text)
         result = {"label": "flooding or rising water", "score": 0.99, "source": "server"}
-        worker.process_report = lambda rid, _: score_report(rid, main.queue_stream_change)
+        worker.process_report = main.process_free_job
         worker.on_change = main.queue_stream_change
         try:
-            with patch("app.services.server_scores.predict", side_effect=[
+            with patch("app.semantic.enabled",return_value=True), patch("app.semantic.index_report",return_value=True), patch(
+                "app.semantic.duplicates",return_value={"state":"ready","matches":[{"id":99}]}
+            ), patch("app.services.server_scores.predict", side_effect=[
                 result, RuntimeError("transient"), dict(result, label="a flooded street or submerged buildings")
             ]) as predict:
                 worker.start()
@@ -193,7 +194,9 @@ class BlueSignalAPITests(unittest.TestCase):
                         job = db.scalar(select(AIJob))
                         if job.status == "completed":
                             report = db.get(Report, job.report_id)
-                            self.assertEqual(set(report.browser_analysis), {"text", "photo"})
+                            self.assertEqual(set(report.browser_analysis), {"text", "photo", "triage"})
+                            self.assertEqual(report.browser_analysis["triage"]["priority"],"Soon")
+                            self.assertEqual(report.browser_analysis["triage"]["duplicates"],[99])
                             self.assertFalse(report.verified)
                             self.assertEqual(job.attempts, 2)
                             break
@@ -206,6 +209,35 @@ class BlueSignalAPITests(unittest.TestCase):
             worker.on_change = None
             worker.process_report = main.process_report
             worker.start()
+
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY":"true","SERVER_SCORES":"true","VECTOR_SEARCH":"true"})
+    def test_rescue_and_partial_failure(self):
+        main.app.state.ai_job_worker.stop()
+        self.register("workflowuser")
+        headers = self.auth(self.login("workflowuser"))
+        result = self.client.post("/api/auth/citizen/posts",headers=headers,
+            data={"description":"People trapped on roof","latitude":19,"longitude":72})
+        self.assertEqual(result.status_code,202,result.text)
+        with SessionLocal() as db:
+            rid = db.scalar(select(Report.id))
+        with patch("app.services.triage.score_report",side_effect=RuntimeError()), patch(
+            "app.semantic.index_report",side_effect=RuntimeError()), patch("app.semantic.duplicates") as check:
+            self.assertFalse(main.process_free_job(rid,None))
+            check.assert_not_called()
+        with SessionLocal() as db:
+            row = db.get(Report,rid)
+            self.assertFalse(row.verified)
+            self.assertEqual(row.browser_analysis["triage"]["priority"],"First")
+            self.assertEqual(row.browser_analysis["triage"]["check"],"unavailable")
+        with patch("app.services.server_scores.predict",return_value={"label":"an unrelated topic","score":.91}), patch(
+            "app.semantic.index_report",return_value=True), patch("app.semantic.duplicates",return_value={"state":"ready","matches":[]}):
+            self.assertTrue(main.process_free_job(rid,None))
+            self.assertTrue(main.process_free_job(rid,None))
+        with SessionLocal() as db:
+            row = db.get(Report,rid)
+            self.assertEqual(row.browser_analysis["triage"]["priority"],"First")
+            self.assertEqual(row.browser_analysis["triage"]["check"],"ready")
+            self.assertFalse(row.verified)
 
     def test_private_practice_isolation(self):
         with patch.dict(os.environ, {"PRACTICE_AUTHORITY_NAME":"privatefixture",

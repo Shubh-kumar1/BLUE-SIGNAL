@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "priority": "First",
+      "matches": [],
+      "seconds": 2.942
+    },
+    {
+      "id": 2,
+      "priority": "First",
+      "matches": [
+        1
+      ],
+      "seconds": 2.094
+    },
+    {
+      "id": 3,
+      "priority": "First",
+      "matches": [],
+      "seconds": 2.583
+    },
+    {
+      "id": 4,
+      "priority": "First",
+      "matches": [],
+      "seconds": 2.462
+    },
+    {
+      "id": 5,
+      "priority": "Soon",
+      "matches": [],
+      "seconds": 2.441
+    },
+    {
+      "id": 6,
+      "priority": "Standard",
+      "matches": [],
+      "seconds": 2.374
+    }
+  ],
+  "replays": 60,
+  "meanReplayMs": 7.65,
+  "medianSeconds": 2.4515000000000002
+}

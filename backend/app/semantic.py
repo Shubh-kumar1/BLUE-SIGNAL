@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import text
+from sqlalchemy import DateTime, text
 
 from app.database import SessionLocal
 from app.models.post import Post
@@ -109,7 +109,7 @@ def duplicates(report_id: int):
             return {"state":"missing location", "matches":[]}
         if not db.scalar(text("SELECT 1 FROM report_vectors WHERE report_id=:id"), {"id": report_id}):
             return {"state":"not indexed", "matches":[]}
-        rows = db.execute(text(CANDIDATES), {
+        rows = db.execute(text(CANDIDATES).columns(created_at=DateTime(timezone=True)), {
             "id":report_id, "start":src.created_at-timedelta(hours=2),
             "end":src.created_at+timedelta(hours=2), "south":src.latitude-.003, "north":src.latitude+.003
         }).mappings()

@@ -1,4 +1,5 @@
 import Evaluation from '../components/Evaluation'
+import {reviewQueue,triage} from '../utils/reviewQueue'
 import ReportChat from '../components/ReportChat'
 import Briefing from "../components/Briefing"
 import { Duplicates, SemanticBar, useSemantic, similarity } from '../components/Intelligence'
@@ -65,8 +66,15 @@ function Review({ row, demo, confirmed }) {
 
 function Reports({ search, allRows, open, analysis, active, rows, select, demo, ready, confirmed }) {
   const [limit, setLimit] = useState(60)
+  const [priority,setPriority]=useState(true)
+  const ordered=useMemo(()=>priority && !search.matches ? reviewQueue(rows,demo) : rows,[rows,demo,priority,search.matches])
+  const task=active && triage(active,demo)
   return <section className="ops-card ops-feed">
     <header><h2>{active ? 'Report details' : demo ? 'Demo reports' : 'Live reports'}</h2>
+      {!active && !search.matches && <select aria-label="Report order" value={priority?'queue':'recent'}
+        onChange={e=>setPriority(e.target.value==='queue')}>
+        <option value="queue">Review priority</option><option value="recent">Newest first</option>
+      </select>}
       {active ? <button onClick={() => select(null)}>Back to list</button> : <b>{ready ? rows.length : '—'}</b>}
     </header>
     {active ? <div className="ops-details" key={active.id}>
@@ -77,6 +85,12 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
       <p>{located(active) ? active.latitude.toFixed(6) + ', ' + active.longitude.toFixed(6) : 'No coordinates supplied'}</p>
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
       <p>{active.description}</p>
+      <section className="triage-note">
+        <strong>{verified(active)?'Reviewed':task.priority+' · Review priority'}{demo?' · Practice preview':''}</strong>
+        <p>{task.reasons.join(' · ')}</p>
+        {task.check==='ready' && <small>At analysis time · {task.duplicates.length} possible duplicates. See current matches below.</small>}
+        <small>Suggested order only. Check the original report before acting.</small>
+      </section>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
       <Duplicates row={active} rows={allRows} demo={demo} open={open}/>
       <ReportAnalysis analysis={analysis} row={active} demo={demo}/>
@@ -84,13 +98,17 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
     </div> : <div className="ops-list">
       {!ready ? <div>Waiting for report data…</div> : !rows.length && <div>No reports match this view.</div>}
-      {rows.slice(0,limit).map(row => <button key={row.id} onClick={() => select(row)}>
+      {ordered.slice(0,limit).map(row => <button key={row.id} onClick={() => select(row)}>
         {row.local && <small className="ops-local">Citizen demo{row.image && " · Photo"}</small>}
         <span><strong>{row.title || 'Flood report'}</strong>
           <b style={{color:colors[urgency(row)]}}>{urgency(row)}</b></span>
         <span>{row.location_name || 'Unnamed location'} · #{String(row.id).slice(0,8)}
           <small>{verified(row) ? '✓ Verified' : row.status || 'Unverified'}</small></span>
         {search.matches?.has(row.id) && <small className="match-score">{similarity(search.matches.get(row.id))}</small>}
+        {!verified(row) && <small className="triage-label" data-rank={triage(row,demo).priority}>
+          {demo?'Practice':'Review'} · {triage(row,demo).priority}
+          {!!triage(row,demo).duplicates?.length && ' · Possible duplicate'}
+        </small>}
         <ScoreLine row={row} demo={demo} analysis={analysis}/>
       </button>)}
       {rows.length > limit && <button onClick={() => setLimit(limit+60)}>Show more reports</button>}

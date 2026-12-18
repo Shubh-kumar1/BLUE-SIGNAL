@@ -4,6 +4,7 @@ set -eu
 : "${SECRET_KEY:?Set the signing secret in the host environment}"
 : "${AUTHORITY_REGISTRATION_TOKEN:?Set a private invitation code for authorities}"
 export LOCAL_AI_ONLY=true SERVER_SCORES=true VECTOR_SEARCH=true
+export LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false LANGCHAIN_TRACING=false
 export APP_ENV=production MANUAL_REVIEW_ONLY=true SINGLE_WORKER_STREAMS=true
 export DB_POOL_SIZE=3 DB_MAX_OVERFLOW=2 LOAD_AI_MODELS=false
 python -m alembic upgrade head

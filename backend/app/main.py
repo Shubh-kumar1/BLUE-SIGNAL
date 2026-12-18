@@ -57,7 +57,7 @@ from app.services.classification_service import (
     ImageClassificationResult,
 )
 from app.services.ai_job_worker import AIJobWorker
-from app.services.server_scores import score_report
+from app.services.triage import run_triage, workflow
 from app.services.hotspot_digest import build_hotspot_digest
 from app.services.report_service import all_reports, create_post, create_report, map_reports, posts_with_votes, user_posts, user_profile
 from app.services.sse_service import (
@@ -110,6 +110,7 @@ async def lifespan(app: FastAPI):
     if not manual_review_only():
         classification_service.load_in_background()
     if server_scores():
+        workflow(queue_stream_change)
         ai_job_worker = AIJobWorker(
             UPLOAD_FOLDER, process_free_job,
             poll_interval=180, on_change=queue_stream_change,
@@ -182,7 +183,8 @@ def liveness() -> dict:
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)) -> dict:
     db.execute(text("SELECT 1"))
-    return {"status": "success", "message": "API is running", "database": db.get_bind().dialect.name}
+    return {"status": "success", "message": "API is running", "database": db.get_bind().dialect.name,
+            "triage": "langgraph-v1" if server_scores() and semantic.enabled() else "limited"}
 
 
 @app.get("/api/test")
@@ -604,11 +606,7 @@ def classify_image(payload: ImageClassificationRequest) -> dict:
 
 
 def process_free_job(report_id, _):
-    try:
-        return score_report(report_id, queue_stream_change)
-    finally:
-        if semantic.enabled():
-            semantic.index_report(report_id)
+    return run_triage(report_id, queue_stream_change)
 
 
 def process_report(report_id: int, image_path: str | None) -> bool:
