@@ -4,8 +4,6 @@ import logging
 import re
 from typing import TypedDict
 
-from langgraph.graph import StateGraph, START, END
-from langsmith import tracing_context
 
 from app import semantic
 from app.database import SessionLocal
@@ -57,6 +55,7 @@ def initial_triage(title, description):
 
 
 def build_graph(screen, analyze, index, compare, save):
+    from langgraph.graph import StateGraph, START, END
     graph = StateGraph(State)
     for name, fn in [('screen', screen), ('analyze', analyze), ('index', index),
                      ('compare', compare), ('prioritize', save)]:
@@ -130,6 +129,7 @@ def workflow(notify):
 
 
 def run_triage(report_id, notify):
+    from langsmith import tracing_context
     with tracing_context(enabled=False):
         final = workflow(notify).invoke({'report_id': report_id})
     return final['saved'] and final['scored'] and final['check'] in ('ready', 'missing location', 'disabled')

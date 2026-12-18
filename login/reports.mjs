@@ -22,13 +22,22 @@ export function preview(raw,description=raw){
 async function signal(report_id,key,issuer){
   const token=await new SignJWT({report_id}).setProtectedHeader({alg:'EdDSA'}).setIssuer(issuer)
     .setAudience('bluesignal-ingest').setIssuedAt().setExpirationTime('5m').sign(key)
-  for(let i=0;i<3;i++){
+  await deliver(token)
+}
+
+// Render can return HTML during spin-up. A signed event is idempotent, so
+// retry only this pending delivery, bounded by the original token lifetime.
+export async function deliver(token, send=fetch, sleep=ms=>new Promise(r=>setTimeout(r,ms))){
+  const end=Date.now()+250000
+  for(const delay of [0,2000,4000,8000,16000,30000,45000,60000,60000]){
+    if(Date.now()+delay>=end)break
+    if(delay)await sleep(delay)
     try{
-      const r=await fetch('https://bluesignal-postgres-api.onrender.com/api/ingest/ready',{
-        method:'POST',headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(65000)})
-      if(r.ok)return
+      const r=await send('https://bluesignal-postgres-api.onrender.com/api/ingest/ready',{
+        method:'POST',headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(Math.max(1,Math.min(45000,end-Date.now())))})
+      if(r.ok && (await r.json()).accepted===true)return true
+      if([401,403,404].includes(r.status))break
     }catch{}
-    await new Promise(resolve=>setTimeout(resolve,1500*(i+1)))
   }
   console.error('Worker wake failed; job remains in PostgreSQL')
 }

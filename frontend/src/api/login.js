@@ -12,6 +12,13 @@ export function prepareLogin(){
   fetch(loginHost+'/healthz',{cache:'no-store',credentials:'omit'}).catch(()=>{})
 }
 
+let lastWake = -Infinity
+export function prepareReports(){
+  if (!fast || !navigator.onLine || performance.now()-lastWake < 14*60*1000) return
+  lastWake = performance.now()
+  fetch(API_BASE_URL+'/healthz',{cache:'no-store',credentials:'omit'}).catch(()=>{})
+}
+
 export async function signIn({username,password}){
   const path='/api/auth/login'
   if(fast){
@@ -19,7 +26,7 @@ export async function signIn({username,password}){
       const response=await axios.post(loginHost+path,{username,password},{timeout:8000})
       if(!response.data.user?.practice){
         // Start waking report services; a sleeping API cannot block navigation.
-        fetch(API_BASE_URL+'/healthz',{cache:'no-store',credentials:'omit'}).catch(()=>{})
+        prepareReports()
       }
       return response
     }catch(error){

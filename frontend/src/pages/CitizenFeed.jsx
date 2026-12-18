@@ -3,6 +3,7 @@ import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { prepareReports } from '../api/login'
 import { reportRead } from '../api/reports'
 import { endpoint, owner, save } from '../utils/outbox'
 import Outbox, { useReports } from '../components/Outbox'
@@ -169,7 +170,9 @@ export default function CitizenFeed() {
         setPoint(null)
         setSent(false)
       }}>Report another flood</button>
-    </section> : <form onSubmit={submit}>
+    </section> : <form onSubmit={submit}
+      onPointerDownCapture={demo ? undefined : prepareReports}
+      onKeyDownCapture={demo ? undefined : prepareReports}>
       <fieldset disabled={sending}>
         <LocationPicker point={point} onChange={next => { setPoint(next); setError('') }}/>
         <section className="rf-panel">

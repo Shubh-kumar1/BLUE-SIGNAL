@@ -6,9 +6,10 @@ async function run(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const origin=process.env.QA_ORIGIN
+    const sleep=process.env.QA_SLEEP==='1'
     const model=process.env.QA_MODEL==='1'
-    const cold=model || process.env.QA_COLD==='1'
-    const marker=model?'MODEL QA':cold?'COLD QA':'LANGGRAPH QA'
+    const cold=sleep || model || process.env.QA_COLD==='1'
+    const marker=sleep?'SLEEP QA':model?'MODEL QA':cold?'COLD QA':'LANGGRAPH QA'
     const render='https://bluesignal-postgres-api.onrender.com/**'
     const pages={}
     for(const role of ['authority','citizen']){
@@ -20,7 +21,7 @@ async function run(){
       })
       page.setDefaultTimeout(90000)
       await page.goto(origin+'/auth?portal='+role,{waitUntil:'domcontentloaded'})
-      await page.fill('[name=username]',(model?'bsmodel04':cold?'bscold03':'bslgqa01')+role[0])
+      await page.fill('[name=username]',(sleep?'bssleep05':model?'bsmodel04':cold?'bscold03':'bslgqa01')+role[0])
       await page.fill('[name=password]',process.env.QAKEY+role[0].toUpperCase()+'!')
       const started=Date.now()
       const login=page.waitForResponse(r=>r.url().endsWith('/api/auth/login') && r.request().method()==='POST')
@@ -48,6 +49,15 @@ async function run(){
         await c.locator('input[type=file]').last().setInputFiles(path.join(process.env.QA_PHOTOS,file))
         await c.locator('.rf-photo img').waitFor()
         const t=Date.now()
+        if(sleep && !i){
+          c.waitForResponse(r=>r.url().endsWith('/api/auth/citizen/posts') && r.status()===202)
+            .then(async()=>{
+              const start=Date.now()
+              console.log('accepted UTC',new Date(start).toISOString())
+              const res=await fetch('https://bluesignal-postgres-api.onrender.com/healthz',{signal:AbortSignal.timeout(120000)})
+              console.log('initial probe ms',Date.now()-start,res.status,res.headers.get('content-type'))
+            }).catch(e=>console.log('probe failed',e.name))
+        }
         await c.click('.rf-send')
         await entries.nth(i).waitFor()
         if(cold && !i)assert.match(await entries.first().innerText(),/early text match/i)

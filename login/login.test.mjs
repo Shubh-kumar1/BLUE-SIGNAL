@@ -52,3 +52,11 @@ test('Practice and citizen tokens cannot read authority reports',async()=>{
     assert.equal(res,name==='real'?403:401)
   }
 })
+
+import {deliver} from './reports.mjs'
+test('Wake delivery retries an upstream error and HTML until receipt',async()=>{
+  const responses=[new Response('',{status:502}),new Response('<html>'),Response.json({accepted:true})]
+  const pauses=[]
+  assert.equal(await deliver('test',async()=>responses.shift(),async n=>pauses.push(n)),true)
+  assert.deepEqual(pauses,[2000,4000])
+})

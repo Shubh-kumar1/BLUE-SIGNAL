@@ -58,7 +58,7 @@ from app.services.classification_service import (
     ImageClassificationResult,
 )
 from app.services.ai_job_worker import AIJobWorker
-from app.services.triage import run_triage, workflow, initial_triage
+from app.services.triage import run_triage, initial_triage
 from app.services.hotspot_digest import build_hotspot_digest
 from app.services.report_service import all_reports, create_post, create_report, map_reports, posts_with_votes, user_posts, user_profile
 from app.services.sse_service import (
@@ -107,11 +107,13 @@ async def startup_healthcheck() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if os.getenv("MIGRATE_ON_START") == "1":
+        from app.startup import ensure_schema
+        ensure_schema(engine)
     await startup_healthcheck()
     if not manual_review_only():
         classification_service.load_in_background()
     if server_scores():
-        workflow(queue_stream_change)
         ai_job_worker = AIJobWorker(
             UPLOAD_FOLDER, process_free_job,
             poll_interval=180, on_change=queue_stream_change,

@@ -15,10 +15,16 @@ class BuildWeights(build_py):
         dest = Path(self.build_lib) / "bluesignal_weights"
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from bluesignal_weights import FILES
+        (dest / "schema_head.txt").unlink(missing_ok=True)
         for name in FILES:
             (dest / name).unlink(missing_ok=True)
         if os.getenv("RENDER") != "true" and os.getenv("BLUESIGNAL_BUNDLE") != "1":
             return
+        from alembic.script import ScriptDirectory
+        head = ScriptDirectory(str(Path(__file__).resolve().parents[1] / "alembic")).get_current_head()
+        if not head:
+            raise RuntimeError("Missing Alembic head")
+        (dest / "schema_head.txt").write_text(head, encoding="utf8")
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app" / "services"))
         import cpu_inference_assets as cpu
         import embed_assets as embed
