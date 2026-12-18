@@ -1,4 +1,4 @@
-import React, {useLayoutEffect, useState} from 'react'
+import React, {useLayoutEffect, useRef, useState} from 'react'
 import {Navigate} from 'react-router-dom'
 import {API_BASE_URL} from '../api/api'
 import {consumePractice} from '../utils/practiceSession'
@@ -6,10 +6,16 @@ import {consumePractice} from '../utils/practiceSession'
 export default function PracticeGate({role, children}) {
   const [allowed, setAllowed] = useState(null)
   const token = sessionStorage.getItem('practice-' + role)
+  const accepted = useRef(null)
   useLayoutEffect(() => {
     if (!token) return
-    const fresh=consumePractice(role,token)
-    if(fresh){
+    // Suspense can detach and reattach layout effects as the route loads.
+    // Keep the one-use grant only for this mounted gate and its exact session.
+    if(accepted.current?.token!==token || accepted.current.role!==role){
+      accepted.current={role,token,expires:consumePractice(role,token)}
+    }
+    const fresh=accepted.current.expires
+    if(fresh && fresh*1000>Date.now()){
       setAllowed(true)
       const timer=setTimeout(()=>setAllowed(false),Math.max(0,fresh*1000-Date.now()))
       return ()=>clearTimeout(timer)
@@ -22,6 +28,7 @@ export default function PracticeGate({role, children}) {
     }).then(async response => {
       const data = response.ok ? await response.json() : {}
       if (controller.signal.aborted) return
+      if(data.role===role && Number.isSafeInteger(data.expires))accepted.current.expires=data.expires
       setAllowed(data.role === role)
       if (data.expires) expiry = setTimeout(() => setAllowed(false), Math.max(0, data.expires * 1000 - Date.now()))
     }).catch(() => { if (!controller.signal.aborted) setAllowed(false) })
