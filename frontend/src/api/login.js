@@ -6,7 +6,7 @@ import { AUTH_REQUEST_TIMEOUT_MS } from '../utils/auth'
 // retain their configured backend rather than using a production function.
 const fast = import.meta.env.PROD && location.origin==='https://blue-signal.vercel.app' &&
   API_BASE_URL==='https://bluesignal-postgres-api.onrender.com'
-const loginHost=fast?'https://br-mute-rice-bi5z1hxx-bslogin.compute.c-5.ap-southeast-1.aws.neon.tech':API_BASE_URL
+export const loginHost=fast?'https://br-mute-rice-bi5z1hxx-bslogin.compute.c-5.ap-southeast-1.aws.neon.tech':API_BASE_URL
 
 export function prepareLogin(){
   fetch(loginHost+'/healthz',{cache:'no-store',credentials:'omit'}).catch(()=>{})

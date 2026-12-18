@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { reportRead, submit } from '../api/reports'
 import { API_BASE_URL } from '../api/api'
 
 export const endpoint = API_BASE_URL + '/api/auth/citizen/posts'
@@ -120,9 +120,9 @@ async function send(item, token) {
     return
   }
   const options = { headers: { Authorization: 'Bearer ' + token }, timeout: 90000 }
-  // The API has no idempotency key. Reconcile interrupted uploads before retrying.
+  // Legacy uploads may have no idempotency key. Reconcile interrupted uploads before retrying.
   if (item.attempted) {
-    const { data } = await axios.get(endpoint, options)
+    const { data } = await reportRead(endpoint, options)
     const f = item.fields
     const exists = data.posts.some(p => p.title === f.title && p.description === f.description &&
       p.location_name === f.location_name && Math.abs(p.latitude - f.latitude) < 0.00001 &&
@@ -136,7 +136,8 @@ async function send(item, token) {
   const body = new FormData()
   for (const [key, value] of Object.entries(item.fields)) body.append(key, value)
   if (item.image) body.append('image', item.image, 'flood.jpg')
-  const response = await axios.post(endpoint, body, options)
+  body.append("submission_id", item.id)
+  const response = await submit(endpoint, body, options)
   if (!response.data?.post_id && !response.data?.message) throw new Error('Unconfirmed')
   await confirmDelivery(item.id)
 }

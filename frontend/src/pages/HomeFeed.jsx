@@ -3,6 +3,7 @@ import { clearBackground } from '../utils/outbox'
 import ReportPhoto from '../components/ReportPhoto'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { reportRead } from '../api/reports'
 import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
 import '../styles/HomeFeed.css'
@@ -52,7 +53,7 @@ function HomeFeed() {
   const loadPosts = async () => {
     try {
       const token = localStorage.getItem('token')
-      const response = await axios.get(`${API_BASE_URL}/api/posts`, {
+      const response = await reportRead(`${API_BASE_URL}/api/posts`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setPosts(response.data.posts || [])

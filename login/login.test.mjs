@@ -30,3 +30,22 @@ test('Invalid credentials rejected',async()=>{
   assert.equal((await post('real','wrong')).status,401)
   assert.equal((await post('absent')).status,401)
 })
+
+import {preview,reports} from './reports.mjs'
+test('Preliminary cues never claim model scores',()=>{
+  assert.equal(preview('Help, people trapped').priority,'First')
+  assert.equal(preview('बचाओ').priority,'First')
+  assert.equal(preview('Flood water is rising across the road').check,'pending')
+  assert.equal(preview('Test'),null)
+})
+test('Practice and citizen tokens cannot read authority reports',async()=>{
+  for(const name of ['local-test','real']){
+    const {token}=await (await post(name)).json()
+    const path='/api/auth/authority/hotspots'
+    const res=await reports(new Request('https://example.org'+path,{headers:{authorization:'Bearer '+token}}),path,{
+      key:()=>privateKey,issuer:'bluesignal-login-v1',reply:(_,status)=>status,
+      sql:()=>({query:async()=>[{id:1}]})
+    })
+    assert.equal(res,name==='real'?403:401)
+  }
+})

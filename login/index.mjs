@@ -1,3 +1,4 @@
+import {reports} from './reports.mjs'
 import {neon} from '@neondatabase/serverless'
 import {SignJWT,jwtVerify} from 'jose'
 import {createPrivateKey,createPublicKey,scrypt,pbkdf2,timingSafeEqual} from 'node:crypto'
@@ -70,6 +71,10 @@ export async function handle(req,find=lookup){
       if(!['citizen','authority'].includes(payload.practice))return invalid()
       return reply({role:payload.practice,expires:payload.exp})
     }catch{return invalid()}
+  }
+  if(['/api/auth/citizen/posts','/api/auth/authority/hotspots','/api/posts'].includes(path)||path.startsWith('/api/posts/')){
+    try{return await reports(req,path,{sql,key,issuer,reply,headers})}
+    catch(error){console.error('Report request failed',error.code||error.name);return reply({},503)}
   }
   if(path!=='/api/auth/login' || req.method!=='POST')return reply({},404)
   if(!req.headers.get('content-type')?.startsWith('application/json') || Number(req.headers.get('content-length'))>8192)return reply({},400)

@@ -3,7 +3,7 @@ import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import { reportRead } from '../api/reports'
 import { endpoint, owner, save } from '../utils/outbox'
 import Outbox, { useReports } from '../components/Outbox'
 import LocationPicker from '../components/LocationPicker'
@@ -39,7 +39,7 @@ function History({ delivered }) {
       clearTimeout(timer)
       busy = true
       try {
-        const { data } = await axios.get(endpoint, { headers: headers(), timeout: 30000, signal })
+        const { data } = await reportRead(endpoint, { headers: headers(), timeout: 30000, signal })
         if (signal.aborted) return
         setPosts(data.posts)
         setStatus(data.posts.length ? '' : 'No reports yet.')

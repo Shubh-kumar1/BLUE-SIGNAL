@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { reportRead } from '../api/reports'
 import { API_BASE_URL } from '../api/api'
 
 export default function ReportPhoto({ path, title }) {
@@ -7,13 +8,13 @@ export default function ReportPhoto({ path, title }) {
     if (!/^\/(api\/posts\/\d+\/photo|uploads\/[\w.-]+)$/.test(path)) return
     const controller = new AbortController()
     let url
-    fetch(API_BASE_URL + path, {
+    reportRead(API_BASE_URL + path, {
       signal: controller.signal,
       headers: { Authorization: 'Bearer ' + localStorage.getItem('token') },
-      redirect: 'error'
+      responseType: 'blob'
     }).then(async response => {
-      if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error()
-      const blob = await response.blob()
+      const blob = response.data
+      if (!blob.type.startsWith('image/')) throw new Error()
       if (!controller.signal.aborted) {
         url = URL.createObjectURL(blob)
         setPhoto({path,url})

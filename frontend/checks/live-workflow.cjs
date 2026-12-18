@@ -6,12 +6,20 @@ async function run(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const origin=process.env.QA_ORIGIN
+    const cold=process.env.QA_COLD==='1'
+    const marker=cold?'COLD QA':'LANGGRAPH QA'
+    const render='https://bluesignal-postgres-api.onrender.com/**'
     const pages={}
     for(const role of ['authority','citizen']){
-      const page=pages[role]=await browser.newPage({permissions:['geolocation'],viewport:{width:1440,height:960}})
+      const page=pages[role]=await browser.newPage({serviceWorkers:'block',permissions:['geolocation'],viewport:{width:1440,height:960}})
+      if(cold)await page.route(render,r=>r.abort())
+      page.on('response',r=>{
+        if(r.url().includes('.neon.tech/') && r.request().method()!=='OPTIONS')
+          console.log(role,new URL(r.url()).pathname,r.status())
+      })
       page.setDefaultTimeout(90000)
       await page.goto(origin+'/auth?portal='+role,{waitUntil:'domcontentloaded'})
-      await page.fill('[name=username]','bslgqa01'+role[0])
+      await page.fill('[name=username]',(cold?'bscold03':'bslgqa01')+role[0])
       await page.fill('[name=password]',process.env.QAKEY+role[0].toUpperCase()+'!')
       const started=Date.now()
       const login=page.waitForResponse(r=>r.url().endsWith('/api/auth/login') && r.request().method()==='POST')
@@ -25,7 +33,7 @@ async function run(){
     }
     const {authority:a,citizen:c}=pages
     await a.locator('.ops-status').filter({hasText:/Live|Polling/}).waitFor()
-    const entries=a.locator('.ops-list button').filter({hasText:'LANGGRAPH QA'})
+    const entries=a.locator('.ops-list button').filter({hasText:marker})
     if(process.env.QA_SUBMIT==='two'){
       assert.equal(await entries.count(),0)
       for(const [i,file] of ['4819212386.jpg','5911665149.jpg'].entries()){
@@ -34,8 +42,8 @@ async function run(){
         await c.context().setGeolocation({latitude,longitude:72.821234,accuracy:5})
         await c.getByText('Use my location').click()
         await c.getByText(latitude+', 72.821234').waitFor()
-        await c.fill('[name=landmark]','LANGGRAPH QA '+(i+1))
-        await c.fill('[name=notes]','LANGGRAPH QA TEST ONLY. Flood water is rising across the road under the railway bridge.'+(i?' Test scenario: people trapped.':''))
+        await c.fill('[name=landmark]',marker+' '+(i+1))
+        await c.fill('[name=notes]',marker+' TEST ONLY. Flood water is rising across the road under the railway bridge.'+(i?' Test scenario: people trapped.':''))
         await c.locator('input[type=file]').last().setInputFiles(path.join(process.env.QA_PHOTOS,file))
         await c.locator('.rf-photo img').waitFor()
         const t=Date.now()
@@ -45,16 +53,21 @@ async function run(){
       }
     }
     await entries.nth(1).waitFor()
-    await entries.first().filter({hasText:'LANGGRAPH QA 2'}).filter({hasText:'Review · First'}).filter({hasText:'Possible duplicate'}).waitFor({timeout:360000})
+    if(cold){
+      await entries.filter({hasText:marker+' 2'}).filter({hasText:'Review · First'}).waitFor()
+      console.log('First priority with Render blocked')
+      for(const page of Object.values(pages))await page.unroute(render)
+    }
+    await entries.first().filter({hasText:marker+' 2'}).filter({hasText:'Review · First'}).filter({hasText:'Possible duplicate'}).waitFor({timeout:360000})
     for(const i of [2,1]){
-      const entry=entries.filter({hasText:'LANGGRAPH QA '+i})
+      const entry=entries.filter({hasText:marker+' '+i})
       console.log('rank',i,await entry.locator('.triage-label').innerText())
       await entry.click()
       await a.locator('.report-picture').evaluate(img=>img.decode())
       await a.locator('.ops-details').getByText((i===2?'19.012745':'19.012345')+', 72.821234',{exact:true}).waitFor()
       await a.locator('.ai-score').nth(1).waitFor()
       console.log('scores',i,await a.locator('.ai-score').allTextContents())
-      const match=a.locator('.duplicates button').filter({hasText:'LANGGRAPH QA '+(3-i)})
+      const match=a.locator('.duplicates button').filter({hasText:marker+' '+(3-i)})
       await match.waitFor()
       console.log('match',await match.locator('small').innerText())
       await a.getByText('Back to list').click()

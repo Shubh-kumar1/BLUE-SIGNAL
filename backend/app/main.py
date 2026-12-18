@@ -270,6 +270,30 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> dict:
                                      "role": user.role, "full_name": user.full_name}}
 
 
+@app.post("/api/ingest/ready")
+def ingest_ready(request: Request, tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    from app.security import LOGIN_PUBLIC
+    token = request.headers.get("authorization", "").removeprefix("Bearer ")
+    try:
+        claims = jwt.decode(token, LOGIN_PUBLIC, algorithms=["EdDSA"],
+                            issuer="bluesignal-login-v1", audience="bluesignal-ingest",
+                            options={"require": ["iat", "exp", "report_id"]})
+    except jwt.InvalidTokenError:
+        raise HTTPException(401, "Invalid event")
+    report_id = claims["report_id"]
+    row = db.get(Report, report_id, with_for_update=True)
+    if not row:
+        raise HTTPException(404, "Missing report")
+    scores = row.browser_analysis or {}
+    if not scores.get("announced"):
+        row.browser_analysis = {**scores, "announced": True}
+        queue_stream_change(db)
+        db.commit()
+        tasks.add_task(push.notify, report_id)
+    request.app.state.ai_job_worker.wake()
+    return {"accepted": True}
+
+
 @app.get("/api/auth/citizen/posts")
 def citizen_posts(db: Session = Depends(get_db), user: User = Depends(citizen_user)) -> dict:
     return {"posts": user_posts(db, user.id)}

@@ -1,6 +1,6 @@
 import { list, sync } from '../utils/outbox'
 import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { reportRead } from '../api/reports'
 import { API_BASE_URL } from '../api/api'
 import { sample, updateReports } from '../utils/authority'
 
@@ -65,7 +65,7 @@ export default function useAuthorityFeed(demo) {
       pending = true
       const version = revision
       try {
-        const { data } = await axios.get(url, {
+        const { data } = await reportRead(url, {
           headers: { Authorization: 'Bearer ' + token },
           timeout: 25000, signal: controller.signal
         })
@@ -82,7 +82,7 @@ export default function useAuthorityFeed(demo) {
       } finally { pending = false }
     }
     refresh()
-    const timer = setInterval(refresh, 30000)
+    const timer = setInterval(() => { if (!document.hidden) refresh() }, 4000)
     if (window.EventSource) {
       stream = new EventSource(url + '/stream?token=' + encodeURIComponent(token))
       stream.onmessage = event => {

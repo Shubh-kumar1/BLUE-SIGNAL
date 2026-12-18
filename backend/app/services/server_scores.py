@@ -41,7 +41,25 @@ def predict(kind: str, payload: bytes):
             "source": "server", "analyzed_at": datetime.now(timezone.utc).isoformat()}
 
 
+def prefetch(photo):
+    # Download independent assets during text inference. Model sessions still
+    # run one at a time in bounded subprocesses on the free instance.
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+    from . import embed_assets, cpu_inference_assets as vision
+    root = Path(os.getenv("AI_CACHE_DIR", Path(tempfile.gettempdir()) / "blue-models"))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        if photo and not (root / (vision.CLIP + "_vision_model_quantized.onnx")).exists():
+            pool.submit(vision.asset, vision.CLIP, "vision_model_quantized.onnx")
+        if os.getenv("VECTOR_SEARCH") == "true":
+            for name in embed_assets.FILES:
+                if not (root / name).exists():
+                    pool.submit(embed_assets.asset, name)
+
+
 def score_report(report_id, stream_change):
+    from threading import Thread
+    warm = None
     for kind in ("text", "photo"):
         with SessionLocal() as db:
             report = db.get(Report, report_id)
@@ -51,6 +69,9 @@ def score_report(report_id, stream_change):
                 continue
             if kind == "text":
                 post = db.get(Post, report.post_id)
+                if os.getenv("SERVER_SCORES") == "true":
+                    warm = Thread(target=prefetch, args=(bool(post.media_url),), daemon=True)
+                    warm.start()
                 payload = (post.title + ". " + (post.description or ""))[:1500].encode()
             else:
                 photo = db.get(ReportPhoto, report.post_id)
@@ -58,6 +79,8 @@ def score_report(report_id, stream_change):
                     continue
                 payload = photo.content
         # Never hold a PostgreSQL connection while downloading or running a model.
+        if kind == "photo" and warm:
+            warm.join(timeout=4)
         value = predict(kind, payload)
         with SessionLocal() as db:
             report = db.get(Report, report_id, with_for_update=True)
