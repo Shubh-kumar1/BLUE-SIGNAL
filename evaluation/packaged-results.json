@@ -4,7 +4,7 @@
       "id": 1,
       "priority": "First",
       "matches": [],
-      "seconds": 3.383
+      "seconds": 5.399
     },
     {
       "id": 2,
@@ -12,36 +12,36 @@
       "matches": [
         1
       ],
-      "seconds": 2.969
+      "seconds": 5.372
     },
     {
       "id": 3,
       "priority": "First",
       "matches": [],
-      "seconds": 2.773
+      "seconds": 5.564
     },
     {
       "id": 4,
       "priority": "First",
       "matches": [],
-      "seconds": 3.052
+      "seconds": 5.425
     },
     {
       "id": 5,
       "priority": "Soon",
       "matches": [],
-      "seconds": 2.966
+      "seconds": 5.388
     },
     {
       "id": 6,
       "priority": "Standard",
       "matches": [],
-      "seconds": 2.95
+      "seconds": 5.464
     }
   ],
   "replays": 60,
-  "meanReplayMs": 7.11,
-  "medianSeconds": 2.9675000000000002,
+  "meanReplayMs": 13.34,
+  "medianSeconds": 5.412,
   "assetBytes": 280787549,
   "mode": "packaged, separate subprocesses, synthetic gray JPEG, local SQLite"
 }

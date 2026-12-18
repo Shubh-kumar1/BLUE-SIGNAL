@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "priority": "First",
+      "matches": [],
+      "seconds": 35.923
+    },
+    {
+      "id": 2,
+      "priority": "First",
+      "matches": [
+        1
+      ],
+      "seconds": 5.993
+    },
+    {
+      "id": 3,
+      "priority": "First",
+      "matches": [],
+      "seconds": 5.729
+    },
+    {
+      "id": 4,
+      "priority": "First",
+      "matches": [],
+      "seconds": 6.076
+    },
+    {
+      "id": 5,
+      "priority": "Soon",
+      "matches": [],
+      "seconds": 5.646
+    },
+    {
+      "id": 6,
+      "priority": "Standard",
+      "matches": [],
+      "seconds": 5.654
+    }
+  ],
+  "replays": 60,
+  "meanReplayMs": 10.79,
+  "medianSeconds": 5.861000000000001,
+  "mode": "download, separate subprocesses, synthetic gray JPEG, local SQLite"
+}

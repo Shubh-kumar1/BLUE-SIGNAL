@@ -116,3 +116,40 @@ Render installs the same package during its build. Run pip from backend/ because
 requirements.txt references the local model_bundle project. A missing package fails
 startup before the new deployment receives traffic. Keep free-tier build and storage
 quotas in mind. No timed pings or additional services are used.
+
+### Paired measurements
+
+For a baseline, set AI_CACHE_DIR to an empty temporary directory and run
+`python evaluation/workflow.py --download`, then run the packaged command above
+in the same environment. Each run creates an isolated local database.
+
+| Local measurement | Download on demand | Packaged |
+|---|---:|---:|
+| First photo report | 35.923 s | 5.399 s |
+| Median across six | 5.861 s | 5.412 s |
+| Mean cached replay over 60 | 10.79 ms | 13.34 ms |
+
+Priorities and duplicate decisions matched across the six cases. One paired
+run measures download and inference costs on this machine. Results vary with
+network, CPU and filesystem cache. See download-results.json and packaged-results.json.
+
+### Live PostgreSQL check
+
+One two-report run per revision, with the same two photos and simulated GPS.
+Elapsed seconds from PostgreSQL report creation to each saved result, including
+queue time. The first report was the first inference on a fresh deployment.
+The browser blocked direct Render requests during submission. The server could
+still reach Render. QA markers differed across runs. Neither test measured the
+host wake delay after a timed idle period.
+
+| Milestone | dfae044 | affef4a |
+|---|---:|---:|
+| First text score | 9.53 | 3.16 |
+| First photo score | 17.40 | 6.47 |
+| First job complete | 23.93 | 12.57 |
+| Second job complete | 36.26 | 22.64 |
+
+The authority dashboard showed the new rows after 1.792 and 3.408 seconds.
+Both jobs saved server text and photo scores and indexed their reports. The
+second report was prioritized First and matched the first at 94% similarity
+and 44 m. Temporary accounts and report records were removed after testing.

@@ -6,8 +6,9 @@ async function run(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const origin=process.env.QA_ORIGIN
-    const cold=process.env.QA_COLD==='1'
-    const marker=cold?'COLD QA':'LANGGRAPH QA'
+    const model=process.env.QA_MODEL==='1'
+    const cold=model || process.env.QA_COLD==='1'
+    const marker=model?'MODEL QA':cold?'COLD QA':'LANGGRAPH QA'
     const render='https://bluesignal-postgres-api.onrender.com/**'
     const pages={}
     for(const role of ['authority','citizen']){
@@ -19,7 +20,7 @@ async function run(){
       })
       page.setDefaultTimeout(90000)
       await page.goto(origin+'/auth?portal='+role,{waitUntil:'domcontentloaded'})
-      await page.fill('[name=username]',(cold?'bscold03':'bslgqa01')+role[0])
+      await page.fill('[name=username]',(model?'bsmodel04':cold?'bscold03':'bslgqa01')+role[0])
       await page.fill('[name=password]',process.env.QAKEY+role[0].toUpperCase()+'!')
       const started=Date.now()
       const login=page.waitForResponse(r=>r.url().endsWith('/api/auth/login') && r.request().method()==='POST')

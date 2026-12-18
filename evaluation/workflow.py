@@ -9,6 +9,12 @@ import atexit
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'backend'))
 packaged = '--packaged' in sys.argv
+download = '--download' in sys.argv
+if download:
+    if packaged or 'AI_CACHE_DIR' not in os.environ or any(Path(os.environ['AI_CACHE_DIR']).iterdir()):
+        raise ValueError('Use --download with a separate empty AI_CACHE_DIR')
+    os.environ.pop('BLUESIGNAL_PACKAGED', None)
+    os.environ['SERVER_SCORES']='true'
 if packaged:
     from bluesignal_weights import require_bundle, FILES
     bundle = require_bundle()
@@ -52,7 +58,7 @@ for i,(body,lat,minutes,expected) in enumerate(cases,1):
     with SessionLocal() as db:
         db.add(Post(id=i,user_id=1,title='Flood report',description=body,status='pending_review'))
         db.add(Report(id=i,post_id=i,user_id=1,latitude=lat,longitude=72,created_at=datetime(2025,1,1)+timedelta(minutes=minutes)))
-        if packaged or i==1:db.add(ReportPhoto(post_id=i,content_type='image/jpeg',content=photo.getvalue()))
+        if packaged or download or i==1:db.add(ReportPhoto(post_id=i,content_type='image/jpeg',content=photo.getvalue()))
         db.commit()
     start=time.perf_counter()
     assert triage.run_triage(i,notify)
@@ -62,7 +68,7 @@ for i,(body,lat,minutes,expected) in enumerate(cases,1):
         scores=row.browser_analysis
         result=scores['triage']
         assert result['duplicates']==expected and not row.verified and 'text' in scores
-        if packaged or i==1:assert 'photo' in scores
+        if packaged or download or i==1:assert 'photo' in scores
         if i<=4:assert result['priority']=='First'
         results.append(dict(id=i,priority=result['priority'],matches=expected,seconds=round(elapsed,3)))
 # Replay to check graph routing and persistence without recomputing cached outputs.
@@ -77,7 +83,10 @@ summary=dict(cases=results,replays=60,meanReplayMs=round((time.perf_counter()-st
 if packaged:
     summary.update(assetBytes=sum((bundle / f).stat().st_size for f in FILES),
                    mode='packaged, separate subprocesses, synthetic gray JPEG, local SQLite')
+if download:
+    summary.update(mode='download, separate subprocesses, synthetic gray JPEG, local SQLite')
 print(summary)
-(root/('evaluation/packaged-results.json' if packaged else 'evaluation/workflow-results.json')).write_text(json.dumps(summary,indent=2)+'\n')
+name = 'download' if download else 'packaged' if packaged else 'workflow'
+(root/'evaluation'/f'{name}-results.json').write_text(json.dumps(summary,indent=2)+'\n')
 engine.dispose()
 tmp.cleanup()
