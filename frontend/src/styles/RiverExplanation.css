@@ -1,0 +1,15 @@
+.river-choices{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ops .river-choices button{padding:5px 9px;font-size:13px}
+.ops .river-explain{box-sizing:border-box;width:min(590px,94vw);max-height:90vh;overflow:auto;border:0;border-radius:18px;padding:clamp(14px,3vw,26px);color:#142e49;background:white;margin:auto;font-size:14px;line-height:1.45}
+.river-explain::backdrop{background:#10294288}
+.ops .river-explain .river-close{float:right;padding:6px 12px}
+.ops .river-explain h2{margin:6px 0;font-size:21px}
+.river-explain small{display:block;color:#4b6277;font-size:12px}
+.shap-key,.shap-totals{background:#eef5fb;border-radius:8px;padding:10px;font-size:13px}
+.shap-key{display:flex;justify-content:space-between}
+.shap-factor{display:grid;grid-template-columns:1.3fr 1fr 56px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e1ebf2;font-size:13px}
+.shap-scale{height:12px;position:relative;background:#edf2f7;border-radius:4px}
+.shap-scale:before{content:'';position:absolute;left:50%;height:18px;top:-3px;border-left:1px solid #586c83}
+.shap-scale span{position:absolute;height:100%;border-radius:3px}
+.shap-factor strong{text-align:right;font-variant-numeric:tabular-nums}
+.shap-totals{margin:12px 0 6px;font-weight:600}

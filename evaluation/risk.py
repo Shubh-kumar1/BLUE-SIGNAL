@@ -46,10 +46,15 @@ results=dict(version=xgb.__version__,train=int(sum(train)),validation=metric(val
              sites={s['name']:metric(test & np.array([r[3]==s['name'] for r in samples]),scores>=threshold) for s in sites})
 def pack(node):
     if 'leaf' in node:return node['leaf']
-    return [int(node['split'][1:]),node['split_condition'],*map(pack,node['children'])]
-trees=[pack(json.loads(s)) for s in model.get_dump(dump_format='json')]
+    left,right=node['children']
+    assert left['nodeid']==node['yes']
+    return [int(node['split'][1:]),node['split_condition'],pack(left),pack(right),
+            left['cover']/node['cover'],right['cover']/node['cover']]
+trees=[pack(json.loads(s)) for s in model.get_dump(dump_format='json',with_stats=True)]
 out=root/'frontend/src/utils/flowModel.json'
 out.write_text(json.dumps(dict(sites=sites,trees=trees,base=.02,threshold=threshold),separators=(',',':'))+'\n')
 (root/'evaluation/risk-results.json').write_text(json.dumps(results,indent=2)+'\n')
 (cache/'risk-parity.json').write_text(json.dumps([X[test].tolist(),scores[test].tolist()]))
-print(results)
+contributions=model.predict(xgb.DMatrix(X[test]),pred_contribs=True,approx_contribs=False)
+(cache/'risk-shap.json').write_text(json.dumps(contributions.tolist()))
+print(contributions.shape)

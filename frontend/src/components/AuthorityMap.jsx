@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import { colors, coords, located, urgency } from '../utils/authority'
 import {sites} from '../utils/river'
 import {RiverLegend,RiverMarkers,useRiverRisk} from './RiverRisk'
+import RiverExplanation from './RiverExplanation'
 
 function Density({ points }) {
   const map = useMap()
@@ -73,6 +74,9 @@ export default function AuthorityMap({ rows, active, select, filterKey }) {
   const risk=mode==='River risk' && !active
   const heat=mode==='Heatmap'
   const outlook=useRiverRisk(risk)
+  const [site,setSite]=useState(null)
+  const selected=risk && outlook.data?.rows?.find(r=>r.name===site && r.features)
+  useEffect(()=>{if(!selected)setSite(null)},[selected])
   useEffect(()=>{if(active && mode==='River risk')setMode('Pins')},[active,mode])
   const [reset, setReset] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -88,7 +92,7 @@ export default function AuthorityMap({ rows, active, select, filterKey }) {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         eventHandlers={{tileerror:()=>setFailed(true),tileload:()=>setFailed(false)}}/>
       <View points={risk?sites:points} active={active} reset={(risk?'river':filterKey) + ':' + reset}/>
-      {risk && <RiverMarkers data={outlook.data}/>}
+      {risk && <RiverMarkers data={outlook.data} choose={setSite}/>}
       {heat && <Density points={points}/>}
       {!risk && points.map(row => <CircleMarker key={row.id} center={coords(row)}
         radius={active === row ? 10 : heat ? 5 : 8}
@@ -97,7 +101,8 @@ export default function AuthorityMap({ rows, active, select, filterKey }) {
         <Tooltip>{row.location_name} · {row.title}</Tooltip>
       </CircleMarker>)}
     </MapContainer>
-    {risk?<RiverLegend {...outlook}/>:<footer>{heat ? <span>Report density　Low <i/> High</span> : <span>Pin colour shows urgency</span>}
+    {selected && <RiverExplanation row={selected} data={outlook.data} close={()=>setSite(null)}/>}
+    {risk?<RiverLegend {...outlook} choose={setSite}/>:<footer>{heat ? <span>Report density　Low <i/> High</span> : <span>Pin colour shows urgency</span>}
       <span>{failed ? 'Street tiles unavailable' : points.length + ' of ' + rows.length + ' mapped'}</span>
     </footer>}
   </section>

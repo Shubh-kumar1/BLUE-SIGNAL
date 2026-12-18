@@ -25,8 +25,9 @@ export function predict(rivers,rainfall,now){
     if(!q || !p)return {...site,label:'Unavailable'}
     const sum=a=>a.reduce((s,n)=>s+n,0)
     const t=site.threshold
-    const result=score([q[6]/t,(q[6]-q[4])/t,p[6],sum(p.slice(4)),sum(p),t])
-    return {...site,flow:q[6],rain:sum(p),label:result>=model.threshold?'Elevated':'Below trigger'}
+    const features=[q[6]/t,(q[6]-q[4])/t,p[6],sum(p.slice(4)),sum(p),t]
+    const result=score(features)
+    return {...site,features,flow:q[6],rain:sum(p),label:result>=model.threshold?'Elevated':'Below trigger'}
   })
 }
 let cache
