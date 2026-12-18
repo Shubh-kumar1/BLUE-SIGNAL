@@ -21,6 +21,13 @@ def asset(model, name):
     cache = Path(os.environ.get("AI_CACHE_DIR", Path(tempfile.gettempdir()) / "blue-models"))
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / (model + "_" + name)
+    # Installed wheel contents were SHA-256 checked at build and are shipped
+    # with the code. Never download into or modify the installed package.
+    if os.getenv("BLUESIGNAL_PACKAGED") == "1":
+        from bluesignal_weights import require_bundle, FILES as packaged_files
+        if path.name not in packaged_files or path.parent.resolve() != require_bundle():
+            raise ValueError("Unexpected packaged model path")
+        return str(path)
     if not path.exists():
         import requests
         partial = path.with_suffix(f".{os.getpid()}.part")

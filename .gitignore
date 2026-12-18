@@ -86,3 +86,6 @@ Desktop.ini
 
 # Local background sync test build
 /frontend/dist-bg/
+
+/backend/model_bundle/build/
+/backend/model_bundle/*.egg-info/

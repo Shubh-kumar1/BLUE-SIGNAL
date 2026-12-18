@@ -185,6 +185,7 @@ def liveness() -> dict:
 def health(db: Session = Depends(get_db)) -> dict:
     db.execute(text("SELECT 1"))
     return {"status": "success", "message": "API is running", "database": db.get_bind().dialect.name,
+            "model_assets": "packaged" if os.getenv("BLUESIGNAL_PACKAGED") == "1" else "on-demand",
             "triage": "langgraph-v1" if server_scores() and semantic.enabled() else "limited"}
 
 

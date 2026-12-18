@@ -20,7 +20,7 @@ def infer(script, args, payload):
     # Keep credentials out of the model subprocess. No citizen data in arguments.
     env = {key: os.environ[key] for key in (
         "PATH", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "LD_LIBRARY_PATH", "AI_CACHE_DIR",
-        "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE",
+        "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "BLUESIGNAL_PACKAGED",
     ) if key in os.environ}
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", TOKENIZERS_PARALLELISM="false")
     with _model_slot:
@@ -79,7 +79,7 @@ def score_report(report_id, stream_change):
         if warm:
             warm.join()
         warm = None
-        if os.getenv("SERVER_SCORES") == "true":
+        if os.getenv("SERVER_SCORES") == "true" and os.getenv("BLUESIGNAL_PACKAGED") != "1":
             target = "photo" if kind == "text" and has_photo else "embedding"
             if target == "photo" or os.getenv("VECTOR_SEARCH") == "true":
                 warm = Thread(target=prefetch, args=(target,), daemon=True)

@@ -70,7 +70,9 @@ Machine used Windows x64, Intel Core i5-12450HX, 12 logical CPUs and 11.8 GiB us
 Run from the repository root in PowerShell with an isolated Python environment activated. Install PostgreSQL 18 and Chrome locally. Use a writable external cache directory. Model and dataset setup downloads public assets. The tests do not require any API key.
 
 ```powershell
-python -m pip install -r backend/requirements.txt psutil
+cd backend
+python -m pip install -r requirements.txt psutil
+cd ..
 npm ci --prefix frontend
 npm run build --prefix frontend
 $env:AI_CACHE_DIR = Join-Path $env:TEMP 'blue-eval'
@@ -90,3 +92,27 @@ python evaluation/report.py
 The local harness starts an ephemeral SCRAM-protected PostgreSQL cluster, runs migrations and shuts it down afterward. Ports 18421 and 14191 must be available. The browser test downloads its model assets before blocking external network requests for all timed pairs. Fresh runs overwrite measurement files. The summary script reads those files and the archived initial run. It uses the median and nearest-rank p95. For timing comparisons, close unrelated apps and repeat on the same machine.
 
 Raw files include [per-item model predictions](predictions.json), [synthetic text output](text.json), [API observations](api.json), [reconnect timings](offline.json) and [metric calculations](report.py). Class codes in the text test are 0 for flood, 1 for rain or drains and 2 for unrelated. In the public sample the ground truth uses 1 for flood. Model output arrays contain the winning label index and its score. API rows contain endpoint, HTTP status and elapsed milliseconds.
+
+## Packaged model benchmark
+
+Run from the repository root with the backend environment active. Set BLUESIGNAL_BUNDLE=1
+for the installation step. Installation fetches about 281 MB of pinned public model
+assets unless AI_CACHE_DIR points to an existing verified download cache.
+
+```sh
+cd backend
+BLUESIGNAL_BUNDLE=1 python -m pip install --no-cache-dir -r requirements.txt
+cd ..
+python evaluation/workflow.py --packaged
+```
+
+The packaged benchmark attaches a synthetic gray JPEG to each of six local reports
+and saves results in packaged-results.json. Each inference starts a new subprocess.
+The installed files are required and the download path is disabled. Timing includes
+LangGraph and the SQLite vector stand-in. It excludes host startup, PostgreSQL latency
+and report upload. The original workflow benchmark only includes one photo.
+
+Render installs the same package during its build. Run pip from backend/ because
+requirements.txt references the local model_bundle project. A missing package fails
+startup before the new deployment receives traffic. Keep free-tier build and storage
+quotas in mind. No timed pings or additional services are used.

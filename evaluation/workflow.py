@@ -8,6 +8,11 @@ import atexit
 
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'backend'))
+packaged = '--packaged' in sys.argv
+if packaged:
+    from bluesignal_weights import require_bundle, FILES
+    bundle = require_bundle()
+    os.environ.update(BLUESIGNAL_PACKAGED='1', AI_CACHE_DIR=str(bundle), SERVER_SCORES='true')
 tmp=tempfile.TemporaryDirectory()
 os.environ.update(DATABASE_URL=f"sqlite:///{tmp.name}/qa.db", VECTOR_SEARCH="true",
                   APP_ENV="test",SECRET_KEY="local-test-only-secret-for-workflow-tests")
@@ -47,7 +52,7 @@ for i,(body,lat,minutes,expected) in enumerate(cases,1):
     with SessionLocal() as db:
         db.add(Post(id=i,user_id=1,title='Flood report',description=body,status='pending_review'))
         db.add(Report(id=i,post_id=i,user_id=1,latitude=lat,longitude=72,created_at=datetime(2025,1,1)+timedelta(minutes=minutes)))
-        if i==1:db.add(ReportPhoto(post_id=i,content_type='image/jpeg',content=photo.getvalue()))
+        if packaged or i==1:db.add(ReportPhoto(post_id=i,content_type='image/jpeg',content=photo.getvalue()))
         db.commit()
     start=time.perf_counter()
     assert triage.run_triage(i,notify)
@@ -57,7 +62,7 @@ for i,(body,lat,minutes,expected) in enumerate(cases,1):
         scores=row.browser_analysis
         result=scores['triage']
         assert result['duplicates']==expected and not row.verified and 'text' in scores
-        if i==1:assert 'photo' in scores
+        if packaged or i==1:assert 'photo' in scores
         if i<=4:assert result['priority']=='First'
         results.append(dict(id=i,priority=result['priority'],matches=expected,seconds=round(elapsed,3)))
 # Replay to check graph routing and persistence without recomputing cached outputs.
@@ -69,7 +74,10 @@ with SessionLocal() as db:
     assert db.scalar(text('select count(*) from reports where verified'))==0
 summary=dict(cases=results,replays=60,meanReplayMs=round((time.perf_counter()-start)*1000/60,2),
              medianSeconds=statistics.median(r['seconds'] for r in results))
+if packaged:
+    summary.update(assetBytes=sum((bundle / f).stat().st_size for f in FILES),
+                   mode='packaged, separate subprocesses, synthetic gray JPEG, local SQLite')
 print(summary)
-(root/'evaluation/workflow-results.json').write_text(json.dumps(summary,indent=2)+'\n')
+(root/('evaluation/packaged-results.json' if packaged else 'evaluation/workflow-results.json')).write_text(json.dumps(summary,indent=2)+'\n')
 engine.dispose()
 tmp.cleanup()
