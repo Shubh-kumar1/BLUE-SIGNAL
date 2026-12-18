@@ -42,6 +42,7 @@ from app.schemas import (
     VoteRequest,
 )
 from app.security import (
+    session_claims,
     authority_user,
     citizen_user,
     current_user,
@@ -203,8 +204,7 @@ def practice_session(request: Request):
         scheme, token = request.headers.get("authorization", "").split()
         if scheme.lower() != "bearer":
             raise ValueError
-        claims = jwt.decode(token, SECRET_KEY, audience="practice", algorithms=["HS256"],
-                            options={"require": ["exp", "aud", "practice"]})
+        claims = session_claims(token, practice=True)
         role = claims["practice"]
         if role not in practice_accounts().values() or not os.getenv(f"PRACTICE_{role.upper()}_HASH"):
             raise ValueError

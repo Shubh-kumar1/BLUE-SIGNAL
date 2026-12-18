@@ -242,6 +242,26 @@ class BlueSignalAPITests(unittest.TestCase):
             self.assertEqual(row.browser_analysis["triage"]["check"],"ready")
             self.assertFalse(row.verified)
 
+    def test_independent_login_sessions(self):
+        import jwt
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        key = Ed25519PrivateKey.generate()
+        uid = self.register("fastlogin").json()["user_id"]
+        def issue(**overrides):
+            claims = dict(iss="bluesignal-login-v1", aud="bluesignal-api",
+                          iat=int(time.time()), exp=int(time.time()) + 600,
+                          sub=str(uid), username="fastlogin", role="citizen")
+            return jwt.encode({**claims, **overrides}, key, algorithm="EdDSA")
+        path = "/api/auth/citizen/posts"
+        with patch("app.security.LOGIN_PUBLIC",key.public_key()):
+            self.assertEqual(self.client.get(path,headers=self.auth(issue())).status_code,200)
+            for token in [issue(aud="practice",practice="citizen"),issue(sub="99999"),
+                          issue(exp=1),issue(iss="other")]:
+                self.assertEqual(self.client.get(path,headers=self.auth(token)).status_code,401)
+            self.assertEqual(self.client.get("/api/auth/authority/hotspots",
+                             headers=self.auth(issue(role="authority"))).status_code,403)
+        self.assertEqual(self.client.get(path,headers=self.auth(issue())).status_code,401)
+
     def test_private_practice_isolation(self):
         with patch.dict(os.environ, {"PRACTICE_AUTHORITY_NAME":"privatefixture",
                                      "PRACTICE_AUTHORITY_HASH":main.hash_password("testpass123")}):
