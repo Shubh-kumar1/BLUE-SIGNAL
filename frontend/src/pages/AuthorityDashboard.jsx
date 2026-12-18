@@ -206,7 +206,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
         <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
       </div>
-      {rows && !search.loading && !search.error && <Briefing rows={filtered} open={open}/>}
+      {rows && !search.loading && !search.error && <Briefing rows={filtered} {...{open,status,updated}}/>}
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">
         <Chart title="Urgency" rows={filtered} group={urgency} palette={colors}/>

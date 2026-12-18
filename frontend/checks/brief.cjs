@@ -1,0 +1,27 @@
+const {chromium}=require('playwright-core')
+async function run(){
+  const browser=await chromium.launch({channel:'chrome'})
+  try{
+    const page=await browser.newPage()
+    await page.goto(process.env.DEMO_ORIGIN+'/auth?portal=authority',{waitUntil:'domcontentloaded'})
+    await page.fill('[name=username]',process.env.PRACTICE_AUTHORITY_NAME)
+    await page.fill('[name=password]',process.env.PRACTICE_AUTHORITY_PASSWORD)
+    await page.locator('button.primary').click()
+    await page.waitForURL('**/demo/authority',{timeout:100000})
+    const brief=page.locator('.live-brief')
+    const state=brief.getByRole('status')
+    await state.filter({hasText:/FLAN-T5|unavailable/}).waitFor({timeout:250000})
+    console.log(await state.innerText())
+    await brief.getByText(/AI-selected text/).first().waitFor()
+    const first=brief.locator('article').first().getByRole('button')
+    const initial=await first.innerText()
+    await page.waitForFunction(old=>document.querySelector('.brief-grid article button')?.innerText!==old,initial,{timeout:45000})
+    await state.filter({hasText:'FLAN-T5'}).waitFor()
+    const next=await first.innerText()
+    if(!next || next===initial)throw Error('No new source')
+    await first.click()
+    await page.locator('.ops-details small').first().filter({hasText:next.replace('Source ','')+' '}).waitFor()
+    console.log('PASS local generation, automatic refresh and citation navigation')
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e.name,e.stack.split('\n').filter(l=>l.includes('at run')));process.exitCode=1})

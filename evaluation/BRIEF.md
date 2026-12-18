@@ -1,0 +1,7 @@
+# Situation brief evaluation
+
+From frontend with dependencies installed, run node ../evaluation/brief.mjs after caching the pinned Xenova/flan-t5-small q8 model in Transformers.js. The benchmark uses local files only. npm test covers selection, replacement, provenance and fallback. Run node checks/brief.cjs with the private authority environment described in CHAT.md for the deployed smoke test.
+
+The browser worker generates a candidate for each of up to three selected reports, including the newest and a high-urgency pending report when present. Counts reflect all filtered reports. Citations and verification states come directly from records. Only complete matching source sentences are displayed. Context checks are conservative heuristics and cannot guarantee meaning or truth. Original text remains available during loading and when generation fails. The dashboard must be open. No server generation or paid inference.
+
+The synthetic fixtures reuse 15 incidents in three forms. On this development run 10/15 short English reports produced matching outputs without shortening. On English reports with an added attribution sentence 7/15 produced a shorter highlight containing the intended incident. All 17 accepted highlights matched source text. The other 13 English cases and all 15 Hindi cases displayed originals. Non-ASCII and long inputs bypass generation. This measures coverage, not real-world accuracy. Timing in brief-results.json uses local Node CPU inference and cached weights, excluding initial download. Browser timing varies.

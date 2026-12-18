@@ -9,6 +9,10 @@
 .ops .duplicates button small{margin:0}
 .ops .match-score{color:#075f57;font-weight:650}
 .ops .intel button:disabled{opacity:.65}
+.ops .brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
+.ops .brief-grid article{display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere;border:1px solid #d5e2ef;border-top:3px solid #087b8b;border-radius:10px;background:#f4f9fc;padding:16px}
+.ops .brief-grid article p{flex:1;white-space:pre-wrap;max-height:10em;overflow:auto;line-height:1.5}
+.ops .brief-grid article button{margin-top:10px}
 
 .ops .report-chat summary{cursor:pointer;color:#123968;font-weight:700}
 .ops .report-chat>summary{font-size:18px}

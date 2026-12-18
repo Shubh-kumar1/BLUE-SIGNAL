@@ -1,0 +1,33 @@
+{
+  "modelName": "Xenova/flan-t5-small",
+  "loadMs": 895,
+  "groups": [
+    {
+      "group": "short",
+      "n": 15,
+      "accepted": 10,
+      "shortened": 0,
+      "expected": 10,
+      "fallback": 5,
+      "medianMs": 93
+    },
+    {
+      "group": "context",
+      "n": 15,
+      "accepted": 7,
+      "shortened": 7,
+      "expected": 7,
+      "fallback": 8,
+      "medianMs": 104
+    },
+    {
+      "group": "hindi",
+      "n": 15,
+      "accepted": 0,
+      "shortened": 0,
+      "expected": 0,
+      "fallback": 15,
+      "medianMs": 0
+    }
+  ]
+}
