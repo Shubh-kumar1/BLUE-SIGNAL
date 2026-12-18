@@ -3,6 +3,8 @@ import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from 'react-le
 import { DomUtil } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { colors, coords, located, urgency } from '../utils/authority'
+import {sites} from '../utils/river'
+import {RiverLegend,RiverMarkers,useRiverRisk} from './RiverRisk'
 
 function Density({ points }) {
   const map = useMap()
@@ -59,7 +61,7 @@ function View({ points, active, reset }) {
       if (last.current !== active.id) map.setView(coords(active), 15)
       last.current = active.id
     } else if (points.length && last.current !== reset) {
-      map.fitBounds(points.map(coords), { padding: [42,42], maxZoom: 15, animate:false })
+      map.fitBounds(points.map(coords), { padding: points===sites?[85,48]:[42,42], maxZoom: 15, animate:false })
       last.current = reset
     }
   }, [points,active,reset,map])
@@ -67,31 +69,36 @@ function View({ points, active, reset }) {
 }
 
 export default function AuthorityMap({ rows, active, select, filterKey }) {
-  const [heat, setHeat] = useState(true)
+  const [mode,setMode]=useState('Heatmap')
+  const risk=mode==='River risk' && !active
+  const heat=mode==='Heatmap'
+  const outlook=useRiverRisk(risk)
+  useEffect(()=>{if(active && mode==='River risk')setMode('Pins')},[active,mode])
   const [reset, setReset] = useState(0)
   const [failed, setFailed] = useState(false)
   const points = useMemo(() => rows.filter(located), [rows])
   return <section className="ops-card ops-map">
     <header><h2>Flood map</h2>
-      <div className="ops-tabs">{['Heatmap','Pins'].map((name,i) =>
-        <button key={name} aria-pressed={heat === (i === 0)} onClick={() => setHeat(i === 0)}>{name}</button>)}</div>
+      <div className="ops-tabs">{['Heatmap','Pins','River risk'].map(name =>
+        <button key={name} aria-pressed={mode===name} onClick={() => {if(name==='River risk')select(null);setMode(name)}}>{name}</button>)}</div>
       <button onClick={() => { select(null); setReset(v => v+1) }}>Fit map</button>
     </header>
     <MapContainer center={[21,79]} zoom={4} scrollWheelZoom={false} className="ops-canvas">
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         eventHandlers={{tileerror:()=>setFailed(true),tileload:()=>setFailed(false)}}/>
-      <View points={points} active={active} reset={filterKey + ':' + reset}/>
+      <View points={risk?sites:points} active={active} reset={(risk?'river':filterKey) + ':' + reset}/>
+      {risk && <RiverMarkers data={outlook.data}/>}
       {heat && <Density points={points}/>}
-      {points.map(row => <CircleMarker key={row.id} center={coords(row)}
+      {!risk && points.map(row => <CircleMarker key={row.id} center={coords(row)}
         radius={active === row ? 10 : heat ? 5 : 8}
         pathOptions={{ color:'white', weight:2, fillOpacity:1, fillColor:heat ? '#163856' : colors[urgency(row)] }}
         eventHandlers={{click: () => select(row)}}>
         <Tooltip>{row.location_name} · {row.title}</Tooltip>
       </CircleMarker>)}
     </MapContainer>
-    <footer>{heat ? <span>Report density　Low <i/> High</span> : <span>Pin colour shows urgency</span>}
+    {risk?<RiverLegend {...outlook}/>:<footer>{heat ? <span>Report density　Low <i/> High</span> : <span>Pin colour shows urgency</span>}
       <span>{failed ? 'Street tiles unavailable' : points.length + ' of ' + rows.length + ' mapped'}</span>
-    </footer>
+    </footer>}
   </section>
 }

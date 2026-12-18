@@ -38,6 +38,10 @@
 .ops-tabs button {border:0;background:transparent;color:#475e74}
 .ops-tabs button[aria-pressed=true] {background:white;color:var(--blue);box-shadow:0 1px 4px #193d5620}
 .ops-canvas {flex:1;isolation:isolate;min-height:0}
+.ops-map header{flex-wrap:wrap}
+.ops-map .river-legend{display:grid;gap:4px;max-height:38%;overflow:auto;line-height:1.4;background:#f4f9ff}
+.river-legend summary{cursor:pointer;color:#164b90}
+.ops-map .leaflet-tooltip{font-weight:600;white-space:normal;width:max-content;max-width:105px}
 .ops-canvas .leaflet-tile-pane {filter:saturate(.55)}
 .ops-card footer {font-size:13px;padding:12px 18px;font-weight:550;flex-wrap:wrap}
 .ops-card footer i {display:inline-block;width:94px;height:9px;border-radius:8px;background:linear-gradient(90deg,#1c7df0,#0dc1c5,#fac937,#f66020,#c41842)}
