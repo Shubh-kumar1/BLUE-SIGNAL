@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL } from '../api/api'
+import {prepareLogin,signIn} from '../api/login'
 import {
   AUTH_REQUEST_TIMEOUT_MS,
   getAuthErrorMessage,
@@ -53,7 +54,7 @@ function AuthPage() {
     if(warmed.current || !navigator.onLine)return
     warmed.current=true
     // One lightweight wake-up on user intent, never a keep-alive loop.
-    fetch(API_BASE_URL+'/healthz',{cache:'no-store',credentials:'omit'}).catch(()=>{})
+    prepareLogin()
   }
 
   useEffect(() => () => {
@@ -101,10 +102,10 @@ function AuthPage() {
           accountCreated = true
         }
 
-        const response = await axios.post(`${API_BASE_URL}/api/auth/login`, {
+        const response = await signIn({
           username: citizenData.username,
           password: citizenData.password
-        }, { timeout: AUTH_REQUEST_TIMEOUT_MS })
+        })
         const authData = parseAuthResponse(response, 'citizen')
 
         try {
@@ -164,10 +165,10 @@ function AuthPage() {
           accountCreated = true
         }
 
-        const response = await axios.post(`${API_BASE_URL}/api/auth/login`, {
+        const response = await signIn({
           username: authorityData.username,
           password: authorityData.password
-        }, { timeout: AUTH_REQUEST_TIMEOUT_MS })
+        })
         const authData = parseAuthResponse(response, 'authority')
 
         try {
@@ -232,9 +233,9 @@ function AuthPage() {
         {field('username','Username','text','username')}
         {field('password','Password','password',signup ? 'new-password' : 'current-password')}
         {signup && !citizen && field('registration_token','Authority registration token','password')}
-        {slowAuth[portal] && <div role="status">The free server may take a minute to start after inactivity. Please keep this tab open.</div>}
+        {slowAuth[portal] && <div role="status">Still connecting. Your session will open automatically.</div>}
         {errors[portal] && <div role="alert">{errors[portal]}</div>}
-        <button className="primary" disabled={busy}>{busy ? (slowAuth[portal] ? 'Waking the server…' : 'Please wait…') : signup ? 'Create account' : 'Sign in →'}</button>
+        <button className="primary" disabled={busy}>{busy ? (signup ? 'Creating account…' : 'Signing in…') : signup ? 'Create account' : 'Sign in →'}</button>
         <button type="button" disabled={busy} onClick={() => {
           (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
           setErrors({citizen:'',authority:''})

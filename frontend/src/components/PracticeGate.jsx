@@ -1,6 +1,6 @@
 import React, {useLayoutEffect, useRef, useState} from 'react'
 import {Navigate} from 'react-router-dom'
-import {API_BASE_URL} from '../api/api'
+import {validatePractice} from '../api/login'
 import {consumePractice,pendingPractice} from '../utils/practiceSession'
 
 export default function PracticeGate({role, children}) {
@@ -23,10 +23,7 @@ export default function PracticeGate({role, children}) {
     setAllowed(null)
     let expiry
     const controller = new AbortController()
-    fetch(API_BASE_URL + '/api/auth/practice', {
-      headers:{Authorization:'Bearer ' + token},
-      signal:controller.signal, cache:'no-store'
-    }).then(async response => {
+    validatePractice(token,controller.signal).then(async response => {
       const data = response.ok ? await response.json() : {}
       if (controller.signal.aborted) return
       if(data.role===role && Number.isSafeInteger(data.expires))accepted.current.expires=data.expires
