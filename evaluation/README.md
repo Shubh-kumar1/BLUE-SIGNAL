@@ -153,3 +153,44 @@ The authority dashboard showed the new rows after 1.792 and 3.408 seconds.
 Both jobs saved server text and photo scores and indexed their reports. The
 second report was prioritized First and matched the first at 94% similarity
 and 44 m. Temporary accounts and report records were removed after testing.
+
+## Confirmed Render sleep benchmark, 18–19 December 2026
+
+Revision 1e21cce. Two photo reports with simulated GPS per run. Times below
+are cumulative seconds from PostgreSQL report creation to saved scores and job
+completion. The second report includes time behind the first in the worker queue.
+
+| Run | Text | Photo | LangGraph complete |
+|---|---:|---:|---:|
+| Running worker, first | 3.22 | 6.64 | 13.35 |
+| Running worker, second | 15.11 | 18.34 | 25.63 |
+| Sleeping worker, first | 55.24 | 58.95 | 66.20 |
+| Sleeping worker, second | 67.66 | 71.15 | 78.16 |
+
+Render logs show shutdown at 19:06:23 UTC on Dec 18. The first report was
+created at 14:44:15.175 UTC on Dec 19. The start command ran at 14:44:42.930
+and FastAPI reported startup complete at 14:45:02.341. That puts 27.76 s before
+the command and 19.41 s inside service startup, subject to cross-system clock skew.
+A concurrent client health probe after acceptance returned JSON in 54.84 s.
+These timings overlap. The observed first-job cold penalty was 52.85 s.
+
+Chrome displayed the reports in 1.862 and 3.921 s from submission via Neon.
+Both server scores and vectors were saved. The second report received First
+priority and a 95% duplicate match at 44 m. The receipt markers were recorded.
+Push delivery was not tested. All six QA reports and both accounts were removed.
+
+### Method and limits
+
+Use frontend/checks/live-workflow.cjs with QA_SLEEP=1 and QA_SUBMIT=two only
+with dedicated test accounts, test photos, cleanup authorization and a confirmed
+shutdown in the service logs. Browser traffic to Render is blocked during intake
+to exclude early wake on login and form interaction. The Neon callback and
+a separate read-only health probe can both wake Render. The final test used a
+temporary Chrome DNS mapping with normal TLS because local DNS refused the
+Neon hostname. No IP is pinned in production.
+
+The previous revision timed out at six minutes with upstream 502 responses.
+Those reports finished only after redeployment, so they are excluded from the
+timing comparison. One successful cold run establishes recovery in this test,
+not a reliable improvement percentage or an upper bound. Free hosting can still
+sleep. No periodic keep-alive or paid capacity was added.
