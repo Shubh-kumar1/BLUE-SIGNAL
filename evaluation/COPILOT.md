@@ -1,5 +1,7 @@
 # Authority Copilot
 
+The [held-out evaluation](HELDOUT.md) measured 38/50 passes on new questions after freezing the same release that scored 50/50 on tuning data.
+
 See the [50-question multilingual regression](COPILOT50.md) for answer quality, raw generation errors, citation checks and local timings.
 
 ## Server generation on Vercel Hobby

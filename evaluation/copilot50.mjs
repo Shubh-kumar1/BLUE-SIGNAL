@@ -6,7 +6,9 @@ import {fastAnswer} from '../frontend/src/utils/fastAnswer.js'
 import {evidence,checkedGeneration} from '../frontend/src/utils/copilot.js'
 import {generate} from '../frontend/api/copilot.mjs'
 const file=name=>new URL(name,import.meta.url)
-const {incidents,counts,refusals}=JSON.parse(readFileSync(file('copilot50.json')))
+const dataset=process.argv[5]||'copilot50'
+assert.ok(['copilot50','heldout'].includes(dataset))
+const {incidents,counts,refusals}=JSON.parse(readFileSync(file(dataset+'.json')))
 const rows=incidents.map(([location_name,urgency_level,verified,description],i)=>({id:i+1,location_name,urgency_level,verified,description}))
 const questions=incidents.flatMap(([, , , ,facts,...queries],i)=>queries.map((question,j)=>({
   question,lang:['en','hi','mixed'][j],expected:[i+1],facts,type:'fact'
@@ -52,4 +54,4 @@ const metrics=list=>{
 }
 const summary={all:metrics(cases),...Object.fromEntries(['en','hi','mixed','fact','count','abstain'].map(k=>[k,metrics(cases.filter(c=>c.type===k||c.lang===k))])),inference:metrics(cases.filter(c=>c.attempts.length))}
 console.table(summary)
-writeFileSync(file('copilot50-'+process.argv[4]+'.json'),JSON.stringify({summary,cases},null,2)+'\n')
+writeFileSync(file(dataset+'-'+process.argv[4]+'.json'),JSON.stringify({summary,cases},null,2)+'\n')

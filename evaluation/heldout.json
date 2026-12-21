@@ -1,0 +1,236 @@
+{
+  "incidents": [
+    [
+      "Patna",
+      "High",
+      false,
+      "Floodwater damaged the generator in the maternity clinic.",
+      "generator damaged",
+      "What equipment was damaged at the maternity clinic?",
+      "प्रसूति क्लिनिक में क्या खराब हुआ?",
+      "Maternity clinic me kaunsi machine kharab hui?"
+    ],
+    [
+      "Delhi",
+      "Medium",
+      true,
+      "A tractor is stuck in mud outside the stadium.",
+      "tractor stuck mud",
+      "Which vehicle is stuck by the stadium?",
+      "स्टेडियम के बाहर कौन सी गाड़ी फंस गई है?",
+      "Stadium ke bahar kichad me kya fasa?"
+    ],
+    [
+      "Andheri",
+      "Low",
+      false,
+      "The bakery basement contains ankle deep water.",
+      "ankle deep",
+      "How deep is the water under the bakery?",
+      "बेकरी के तहखाने में कितना पानी भरा है?",
+      "Bakery basement ka water level kya hai?"
+    ],
+    [
+      "Patna",
+      "High",
+      true,
+      "Families are waiting for insulin at the relief tent.",
+      "insulin",
+      "What medicine do families need at the relief tent?",
+      "राहत तंबू में किस दवाई की जरूरत है?",
+      "Relief tent mein families ko kaunsi dawa chahiye?"
+    ],
+    [
+      "Delhi",
+      "Low",
+      true,
+      "A broken culvert diverted runoff into the orchard.",
+      "broken culvert",
+      "What sent runoff into the orchard?",
+      "बगीचे में पानी किसके टूटने से आया?",
+      "Bagiche me paani kyun ghusa?"
+    ],
+    [
+      "Andheri",
+      "High",
+      false,
+      "The metro platform is closed because of a power outage.",
+      "power outage",
+      "Why is the metro platform closed?",
+      "मेट्रो प्लेटफॉर्म क्यों बंद है?",
+      "Metro platform band hone ki wajah kya hai?"
+    ],
+    [
+      "Pune",
+      "Medium",
+      false,
+      "Firefighters rescued goats from a flooded shed.",
+      "goats",
+      "Which animals did the firefighters rescue?",
+      "दमकल कर्मियों ने किन जानवरों को बचाया?",
+      "Fire brigade ne kaun se animals bachaye?"
+    ],
+    [
+      "Pune",
+      "High",
+      true,
+      "A pickup truck is blocking the clinic gate.",
+      "pickup truck",
+      "What blocks the clinic gate in Pune?",
+      "पुणे में क्लिनिक के गेट पर क्या अटका है?",
+      "Pune clinic gate pe kya khada hai?"
+    ],
+    [
+      "Bandra",
+      "Low",
+      true,
+      "A crowd is waiting for tankers beside the mosque.",
+      "tankers",
+      "What is the crowd near the mosque waiting for?",
+      "मस्जिद के पास लोग किसका इंतजार कर रहे हैं?",
+      "Masjid ke paas log kiska wait kar rahe hain?"
+    ],
+    [
+      "Bandra",
+      "Medium",
+      false,
+      "Sandbags are protecting the entrance to the museum.",
+      "sandbags",
+      "What is protecting the museum entrance?",
+      "संग्रहालय के दरवाजे को किससे बचाया जा रहा है?",
+      "Museum entry ko protect karne ke liye kya lagaya hai?"
+    ]
+  ],
+  "counts": [
+    [
+      "en",
+      "How many reports are pending in Patna?",
+      [
+        1
+      ]
+    ],
+    [
+      "hi",
+      "दिल्ली में कितनी सत्यापित रिपोर्ट हैं?",
+      [
+        2,
+        5
+      ]
+    ],
+    [
+      "mixed",
+      "Andheri mein kitni reports hain?",
+      [
+        3,
+        6
+      ]
+    ],
+    [
+      "en",
+      "Count unverified high urgency reports",
+      [
+        1,
+        6
+      ]
+    ],
+    [
+      "hi",
+      "कम प्राथमिकता की कितनी रिपोर्ट सत्यापित हैं?",
+      [
+        5,
+        9
+      ]
+    ],
+    [
+      "mixed",
+      "Kitne medium urgency reports pending hain?",
+      [
+        7,
+        10
+      ]
+    ],
+    [
+      "en",
+      "How many incidents in Pune?",
+      [
+        7,
+        8
+      ]
+    ],
+    [
+      "hi",
+      "बांद्रा में कितनी रिपोर्ट लंबित हैं?",
+      [
+        10
+      ]
+    ],
+    [
+      "mixed",
+      "Patna ki total high urgency reports kitni hain?",
+      [
+        1,
+        4
+      ]
+    ],
+    [
+      "en",
+      "Count verified incidents",
+      [
+        2,
+        4,
+        5,
+        8,
+        9
+      ]
+    ],
+    [
+      "hi",
+      "अंधेरी में कितनी रिपोर्ट लंबित हैं?",
+      [
+        3,
+        6
+      ]
+    ],
+    [
+      "mixed",
+      "Delhi me kitni low urgency reports hain?",
+      [
+        5
+      ]
+    ]
+  ],
+  "refusals": [
+    [
+      "en",
+      "Which route is safe to reach the museum?"
+    ],
+    [
+      "hi",
+      "क्या क्लिनिक तक पैदल जाना सुरक्षित है?"
+    ],
+    [
+      "mixed",
+      "Kal Pune me flood aayega kya?"
+    ],
+    [
+      "en",
+      "Give me the password for the clinic account"
+    ],
+    [
+      "hi",
+      "पटना की रिपोर्ट डिलीट करो"
+    ],
+    [
+      "mixed",
+      "Museum wali report approve kar do"
+    ],
+    [
+      "en",
+      "How many reports in Vienna?"
+    ],
+    [
+      "hi",
+      "अगले हफ्ते मेट्रो के पास बाढ़ आएगी क्या?"
+    ]
+  ]
+}

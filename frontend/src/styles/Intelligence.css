@@ -49,3 +49,13 @@
 
 .ops .cp-direct strong{color:#086774;font-size:14px}
 .ops .cp-direct p{line-height:1.55;overflow-wrap:anywhere}
+.ops .cp-quality{margin:18px 0;padding:16px 0;border-block:1px solid #d2e2eb;line-height:1.5}
+.ops .cp-quality h3{margin:0;color:#123968}
+.ops .cp-quality details{margin:14px 0;padding:12px;background:#f6f9fc;border-radius:10px}
+.ops .cp-quality label{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:14px}
+.ops .cp-quality select{padding:6px 10px;border-radius:7px;background:white;border:1px solid #92adc5;color:#163958}
+.ops .cp-quality ol{list-style:none;max-height:320px;overflow:auto;margin:10px 0 0;padding:0}
+.ops .cp-quality li{border-top:1px solid #d2e2eb;padding:12px 6px;overflow-wrap:anywhere}
+.ops .cp-quality li strong{color:#934705;font-size:13px}
+.ops .cp-quality li p{margin:4px 0}
+.ops .cp-quality a{color:#075bbb;font-weight:600;font-size:14px}

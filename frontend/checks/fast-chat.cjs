@@ -18,6 +18,19 @@ async function main(){
       await page.route('**/api/**',route=>{remote++;return route.abort()})
       await page.goto('http://127.0.0.1:5297/checks/fast-chat.html')
       await page.locator('.report-chat summary').first().click()
+      if(i===0){
+        const panel=page.locator('.cp-eval')
+        await panel.locator('summary').first().click()
+        const quality=panel.locator('.cp-quality')
+        await quality.getByText('Review 12 failed checks').click()
+        assert.equal(await quality.locator('li').count(),12)
+        await quality.getByLabel('Question language').selectOption('mixed')
+        assert.equal(await quality.locator('li').count(),5)
+        assert.ok((await quality.innerText()).includes('38 / 50'))
+        console.log('PASS held-out scores and language filter')
+        if(process.env.QA_QUALITY_ONLY)return
+        await panel.locator('summary').first().click()
+      }
       const ai=i===5
       if(ai)await page.getByRole('checkbox').check()
       const input=page.getByLabel('Ask BlueSignal',{exact:true})

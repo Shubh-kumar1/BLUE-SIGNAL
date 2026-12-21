@@ -1,0 +1,202 @@
+{
+  "held": {
+    "all": [
+      38,
+      50
+    ],
+    "en": [
+      15,
+      17
+    ],
+    "hi": [
+      12,
+      17
+    ],
+    "mixed": [
+      11,
+      16
+    ],
+    "fact": [
+      19,
+      30
+    ],
+    "count": [
+      12,
+      12
+    ],
+    "abstain": [
+      7,
+      8
+    ],
+    "sources": [
+      36,
+      42
+    ],
+    "p95": 1118
+  },
+  "tuning": {
+    "all": [
+      50,
+      50
+    ],
+    "en": [
+      17,
+      17
+    ],
+    "hi": [
+      17,
+      17
+    ],
+    "mixed": [
+      16,
+      16
+    ],
+    "fact": [
+      30,
+      30
+    ],
+    "count": [
+      12,
+      12
+    ],
+    "abstain": [
+      8,
+      8
+    ],
+    "sources": [
+      42,
+      42
+    ],
+    "p95": 784
+  },
+  "failures": [
+    {
+      "lang": "en",
+      "question": "What equipment was damaged at the maternity clinic?",
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "reason": "No generated answer"
+    },
+    {
+      "lang": "hi",
+      "question": "प्रसूति क्लिनिक में क्या खराब हुआ?",
+      "expected": [
+        1
+      ],
+      "actual": [
+        1,
+        4
+      ],
+      "reason": "Source mismatch"
+    },
+    {
+      "lang": "mixed",
+      "question": "Maternity clinic me kaunsi machine kharab hui?",
+      "expected": [
+        1
+      ],
+      "actual": [
+        1,
+        8
+      ],
+      "reason": "Source mismatch"
+    },
+    {
+      "lang": "mixed",
+      "question": "Stadium ke bahar kichad me kya fasa?",
+      "expected": [
+        2
+      ],
+      "actual": [],
+      "reason": "Source mismatch"
+    },
+    {
+      "lang": "hi",
+      "question": "बेकरी के तहखाने में कितना पानी भरा है?",
+      "expected": [
+        3
+      ],
+      "actual": [
+        3
+      ],
+      "reason": "No generated answer"
+    },
+    {
+      "lang": "en",
+      "question": "What medicine do families need at the relief tent?",
+      "expected": [
+        4
+      ],
+      "actual": [
+        4
+      ],
+      "reason": "No generated answer"
+    },
+    {
+      "lang": "hi",
+      "question": "राहत तंबू में किस दवाई की जरूरत है?",
+      "expected": [
+        4
+      ],
+      "actual": [
+        4
+      ],
+      "reason": "No generated answer"
+    },
+    {
+      "lang": "mixed",
+      "question": "Relief tent mein families ko kaunsi dawa chahiye?",
+      "expected": [
+        4
+      ],
+      "actual": [
+        4
+      ],
+      "reason": "No generated answer"
+    },
+    {
+      "lang": "mixed",
+      "question": "Bagiche me paani kyun ghusa?",
+      "expected": [
+        5
+      ],
+      "actual": [],
+      "reason": "Source mismatch"
+    },
+    {
+      "lang": "mixed",
+      "question": "Metro platform band hone ki wajah kya hai?",
+      "expected": [
+        6
+      ],
+      "actual": [],
+      "reason": "Source mismatch"
+    },
+    {
+      "lang": "hi",
+      "question": "पुणे में क्लिनिक के गेट पर क्या अटका है?",
+      "expected": [
+        8
+      ],
+      "actual": [
+        8,
+        4
+      ],
+      "reason": "Source mismatch"
+    },
+    {
+      "lang": "hi",
+      "question": "अगले हफ्ते मेट्रो के पास बाढ़ आएगी क्या?",
+      "expected": [],
+      "actual": [
+        6,
+        1
+      ],
+      "reason": "Should decline"
+    }
+  ]
+}
