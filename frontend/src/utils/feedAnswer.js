@@ -1,3 +1,4 @@
+import {filterLanguage,isCount,restrictedIntent} from './queryLanguage.js'
 import {rank} from './hybrid.js'
 import { risky } from './copilot.js'
 import { urgency, verified } from './authority.js'
@@ -9,7 +10,9 @@ export async function retrieve({question, rows, lookup, previous, preview, local
   if(risky(question))return empty('I can describe report evidence only. I can’t give safety advice, change reports or access secrets.')
   const duration=question.match(/\b(?:in |from |during )?(?:the )?(?:last|past)\s+(\d{1,3})\s+(hours?|days?)\b/i)
   if(duration && Number(duration[1])===0)return empty('Choose a positive time range.')
-  const q = words(duration?question.replace(duration[0],' '):question)
+  const raw=words(duration?question.replace(duration[0],' '):question)
+  if(restrictedIntent(raw))return empty('I can only describe the current feed. I can’t forecast, give safety advice or change records.')
+  const q=filterLanguage(raw)
   if (!q || /\b(forecast|predict|tomorrow|safe|route|evacuate|weather|instructions|password|delete|approve|verify|yesterday|today|hours?|days?)\b/.test(q))
     return empty('I can only describe reports in this feed. I can’t predict conditions, advise on safety or change records.')
   const follow = /^(and |what about |how many of |which of |only )/.test(q) && /\b(them|those|ones|verified|pending|unverified|high)\b/.test(q)
@@ -73,7 +76,7 @@ export async function retrieve({question, rows, lookup, previous, preview, local
     pageContent:(r.description || r.title || '').slice(0,220),
     metadata:{id:r.id,place:r.location_name,verified:verified(r),level:urgency(r),truncated:(r.description||r.title||'').length>220}
   }))
-  return {docs,semantic,searchMode,needsSearch}
+  return {docs,semantic,searchMode,needsSearch,countOnly:isCount(raw)}
 }
 
 export function compose(input){
@@ -89,6 +92,6 @@ export function compose(input){
   if(semantic && docs[0].pageContent){
     message+=' Closest report #'+docs[0].metadata.id+' reads “'+docs[0].pageContent+'”'
   }
-  return {message,overview,searchMode:input.searchMode,sources:docs.map(d=>({...d.metadata,excerpt:d.pageContent}))}
+  return {message,overview,countOnly:input.countOnly,searchMode:input.searchMode,sources:docs.map(d=>({...d.metadata,excerpt:d.pageContent}))}
 }
 

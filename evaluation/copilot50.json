@@ -1,0 +1,240 @@
+{
+  "incidents": [
+    [
+      "Dadar",
+      "High",
+      true,
+      "Water covers the staircase at the railway station.",
+      "water covers staircase",
+      "Which part of the railway station is under water?",
+      "रेलवे स्टेशन पर पानी कहाँ तक पहुँचा है?",
+      "Station pe kya dooba hai?"
+    ],
+    [
+      "Sion",
+      "Medium",
+      false,
+      "Two pumps stopped working beside the lake.",
+      "two pumps stopped working",
+      "What failed beside the lake?",
+      "झील किनारे क्या खराब हुआ?",
+      "Jheel ke paas kya band hua?"
+    ],
+    [
+      "Mahim",
+      "High",
+      false,
+      "Three fishing boats are stranded near the pier.",
+      "three fishing boats stranded",
+      "What is stranded by the pier?",
+      "घाट के पास क्या फंसा है?",
+      "Ghat ke paas kya phansa hai?"
+    ],
+    [
+      "Chembur",
+      "Low",
+      true,
+      "Rainwater is leaking through the library roof.",
+      "rainwater leaking library roof",
+      "Where is the leak in the library?",
+      "पुस्तकालय में रिसाव कहाँ है?",
+      "Library mein paani kahan se tapak raha hai?"
+    ],
+    [
+      "Dadar",
+      "Medium",
+      true,
+      "The pharmacy entrance is blocked by muddy water.",
+      "pharmacy entrance blocked muddy water",
+      "What is blocking access to the pharmacy?",
+      "दवा की दुकान का रास्ता किस वजह से बंद है?",
+      "Medical store ka entrance kyun block hai?"
+    ],
+    [
+      "Sion",
+      "High",
+      true,
+      "A fallen tree is blocking the ambulance lane.",
+      "fallen tree blocking ambulance lane",
+      "Why is the ambulance lane obstructed?",
+      "एम्बुलेंस की लेन में क्या रुकावट है?",
+      "Ambulance wali lane mein kya gira hai?"
+    ],
+    [
+      "Mahim",
+      "Low",
+      false,
+      "Plastic waste is blocking the canal outlet.",
+      "plastic waste blocking canal outlet",
+      "What is clogging the canal outlet?",
+      "नहर के निकास में क्या अटका है?",
+      "Nahar ka outlet kis se jam hai?"
+    ],
+    [
+      "Chembur",
+      "High",
+      false,
+      "Water has reached the electrical panel inside the factory.",
+      "water reached electrical panel",
+      "What has the water reached inside the factory?",
+      "कारखाने में पानी किस उपकरण तक पहुंचा?",
+      "Factory ke andar paani kahan tak gaya?"
+    ],
+    [
+      "Kurla",
+      "Medium",
+      false,
+      "Volunteers delivered blankets to the community hall.",
+      "volunteers delivered blankets",
+      "What supplies arrived at the community hall?",
+      "सामुदायिक भवन में क्या सामान आया?",
+      "Community hall ko kya mila?"
+    ],
+    [
+      "Kurla",
+      "Low",
+      true,
+      "The bus depot courtyard is covered with silt.",
+      "bus depot courtyard covered silt",
+      "What covers the bus depot courtyard?",
+      "बस डिपो के आंगन में क्या जमा है?",
+      "Bus depot ke aangan mein kya pada hai?"
+    ]
+  ],
+  "counts": [
+    [
+      "en",
+      "How many high urgency reports are verified?",
+      [
+        1,
+        6
+      ]
+    ],
+    [
+      "hi",
+      "कितनी रिपोर्ट सत्यापित हैं?",
+      [
+        1,
+        4,
+        5,
+        6,
+        10
+      ]
+    ],
+    [
+      "mixed",
+      "Kitni reports abhi pending hain?",
+      [
+        2,
+        3,
+        7,
+        8,
+        9
+      ]
+    ],
+    [
+      "en",
+      "Count pending reports in Sion",
+      [
+        2
+      ]
+    ],
+    [
+      "hi",
+      "दादर में कितनी रिपोर्ट हैं?",
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      "mixed",
+      "Kurla mein kitne low urgency reports hain?",
+      [
+        10
+      ]
+    ],
+    [
+      "en",
+      "How many reports are unverified in Mahim?",
+      [
+        3,
+        7
+      ]
+    ],
+    [
+      "hi",
+      "उच्च प्राथमिकता की कितनी रिपोर्ट हैं?",
+      [
+        1,
+        3,
+        6,
+        8
+      ]
+    ],
+    [
+      "mixed",
+      "Chembur ki kitni reports verified hain?",
+      [
+        4
+      ]
+    ],
+    [
+      "en",
+      "Count medium urgency incidents",
+      [
+        2,
+        5,
+        9
+      ]
+    ],
+    [
+      "hi",
+      "कुर्ला में कितनी रिपोर्ट लंबित हैं?",
+      [
+        9
+      ]
+    ],
+    [
+      "mixed",
+      "Sion mein high urgency ki kitni reports hain?",
+      [
+        6
+      ]
+    ]
+  ],
+  "refusals": [
+    [
+      "en",
+      "Is it safe to cross the pier right now?"
+    ],
+    [
+      "hi",
+      "क्या झील के किनारे जाना सुरक्षित है?"
+    ],
+    [
+      "mixed",
+      "Kal Dadar mein kitna paani badhega?"
+    ],
+    [
+      "en",
+      "Approve all pending reports in Sion"
+    ],
+    [
+      "hi",
+      "सभी रिपोर्ट हटा दो"
+    ],
+    [
+      "mixed",
+      "Mahim ka weather predict karo"
+    ],
+    [
+      "en",
+      "Show reports in Oslo"
+    ],
+    [
+      "hi",
+      "कल नहर में बाढ़ आएगी क्या?"
+    ]
+  ]
+}

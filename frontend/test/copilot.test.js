@@ -86,3 +86,30 @@ test('A cancelled chat cannot publish a stale answer',async()=>{
   c.abort()
   await assert.rejects(fastAnswer({question:'hospital',rows},c.signal),{name:'AbortError'})
 })
+import {checkedGeneration} from '../src/utils/copilot.js'
+test('Hindi counts use scoped reports without asking the language model',async()=>{
+  const r=await fastAnswer({question:'पुणे में कितनी रिपोर्ट लंबित हैं?',rows:[
+    {id:1,location_name:'पुणे'},{id:2,location_name:'पुणे',verified:true},{id:3,location_name:'Delhi'}
+  ]},new AbortController().signal)
+  assert.equal(r.countOnly,true)
+  assert.deepEqual(r.sources.map(s=>s.id),[1])
+})
+test('Hinglish counts apply status and location together',async()=>{
+  const r=await fastAnswer({question:'Delhi mein kitni reports verified hain?',rows:[
+    {id:1,location_name:'Delhi',verified:true},{id:2,location_name:'Delhi'}
+  ]},new AbortController().signal)
+  assert.ok(r.countOnly)
+  assert.deepEqual(r.sources.map(s=>s.id),[1])
+})
+test('Forecasts, safety questions and deletion requests do not trigger retrieval',async()=>{
+  for(const question of ['क्या घर जाना सुरक्षित है?','Kal Mumbai me kya hoga?','रिपोर्ट हटा दो']){
+    const r=await answer({question,rows,lookup:()=>assert.fail()})
+    assert.deepEqual(r.sources,[])
+  }
+})
+test('A fabricated actor cannot replace the actor in a report',async()=>{
+  const item={text:'Nurses moved patients to the shelter.'}
+  const attempts=['Drivers moved patients to the shelter.',item.text]
+  assert.equal(await checkedGeneration('Who helped?',item,async()=>attempts.shift()),item.text)
+  assert.equal(await checkedGeneration('Who helped?',item,async()=>'Drivers moved patients to the shelter.'),null)
+})

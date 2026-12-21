@@ -21,6 +21,10 @@ export function evidence(sources){
 }
 
 export function messages(question, item){
+  if(question===null)return [
+    {role:'system',content:'Summarize the report in one sentence using only its words. Keep the original subject and object.'},
+    {role:'user',content:item.text}
+  ]
   const prompt = (q,report) => 'Question: '+q+'\nEvidence: '+report.replace(/\s+/g,' ')+'\nShort answer:'
   return [
     {role:'system',content:'Summarize the evidence in one short English sentence. Only use words from the evidence. No explanation.'},
@@ -32,11 +36,21 @@ export function messages(question, item){
   ]
 }
 
+// For short excerpts, prefer a retry that preserves missing detail. Never
+// replace a supported answer with one that fails the same evidence checks.
+export async function checkedGeneration(question,item,decode){
+  const first=await decode(question)
+  const ok=grounded(first,item)
+  const length=terms(item.text).length
+  if(ok && (length>6 || terms(first).length>=length))return first
+  const echo=terms(first).some(word=>terms(question).includes(word)&&!terms(item.text).includes(word))
+  const retry=await decode(ok || echo?'What happened?':null)
+  if(grounded(retry,item) && (!ok || terms(retry).length>terms(first).length))return retry
+  return ok?first:null
+}
+
 export async function generateOne(model,question,item){
-  const first=await complete(model,messages(question,item))
-  if(grounded(first,item))return first
-  // A shorter retry removes the question when the model echoed query terms.
-  return complete(model,messages('What happened?',item))
+  return checkedGeneration(question,item,q=>complete(model,messages(q,item)))
 }
 
 async function complete(model,prompt){

@@ -41,7 +41,7 @@ export default function ReportChat({rows,demo,open,updated,status}){
       if(signal.aborted)return
       setRefining(false)
       turn.ms=Math.round(performance.now()-start)
-      const run=enabled && result.sources.length>0 && !/\b(how many|count|total)\b/i.test(question)
+      const run=enabled && result.sources.length>0 && !result.countOnly
       setHistory(h=>[...h.slice(-4),{...turn,...result}])
       if(!run)return
       setRefining(true)

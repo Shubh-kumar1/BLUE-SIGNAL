@@ -3,7 +3,7 @@ import {readFileSync,statSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {Tokenizer} from '@huggingface/tokenizers'
-import {messages,grounded,risky,evidence} from '../src/utils/copilot.js'
+import {messages,checkedGeneration,risky,evidence} from '../src/utils/copilot.js'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const key=createPublicKey(readFileSync(join(root,'login-public.pem')))
@@ -78,13 +78,14 @@ export default async function handler(req,res){
   if(busy)return res.status(429).end()
   busy=true
   try{
-    const result=await generate(question.replace(/\s+/g,' '),item)
-    if(!grounded(result.text,item)){
-      const retry=await generate('What happened?',item)
-      result.ms+=retry.ms
-      result.tokens+=retry.tokens
-      result.text=grounded(retry.text,item)?retry.text:null
-    }
+    const result={ms:0,tokens:0,first:false}
+    result.text=await checkedGeneration(question.replace(/\s+/g,' '),item,async q=>{
+      const attempt=await generate(q,item)
+      result.ms+=attempt.ms
+      result.tokens+=attempt.tokens
+      result.first ||= attempt.first
+      return attempt.text
+    })
     res.status(200).json(result)
   }catch(error){
     console.error('Generation unavailable',error.code||error.name)

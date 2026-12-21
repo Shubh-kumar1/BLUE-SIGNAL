@@ -1,5 +1,7 @@
 # Authority Copilot
 
+See the [50-question multilingual regression](COPILOT50.md) for answer quality, raw generation errors, citation checks and local timings.
+
 ## Server generation on Vercel Hobby
 
 On the deployed authority dashboard, expand Ask BlueSignal and enable Add an AI summary. The standard server path sends the question and one eligible excerpt to the same BlueSignal origin with the current authority session. It does not send separate photo, account profile or GPS fields to the model. Free text itself can contain personal information. Use on-device generation only to keep the model prompt local. Semantic search can still send the query to BlueSignal.

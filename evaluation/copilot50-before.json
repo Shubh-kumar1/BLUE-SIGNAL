@@ -1,0 +1,1052 @@
+{
+  "summary": {
+    "all": {
+      "n": 50,
+      "correct": 31,
+      "exact": 34,
+      "generated": 27,
+      "median": 365.32,
+      "p95": 808.21,
+      "max": 1357.08
+    },
+    "en": {
+      "n": 17,
+      "correct": 15,
+      "exact": 17,
+      "generated": 9,
+      "median": 371.2,
+      "p95": 1357.08,
+      "max": 1357.08
+    },
+    "hi": {
+      "n": 17,
+      "correct": 8,
+      "exact": 9,
+      "generated": 11,
+      "median": 375.69,
+      "p95": 816.01,
+      "max": 816.01
+    },
+    "mixed": {
+      "n": 16,
+      "correct": 8,
+      "exact": 8,
+      "generated": 7,
+      "median": 1.58,
+      "p95": 597.53,
+      "max": 597.53
+    },
+    "fact": {
+      "n": 30,
+      "correct": 21,
+      "exact": 24,
+      "generated": 25,
+      "median": 398.12,
+      "p95": 816.01,
+      "max": 1357.08
+    },
+    "count": {
+      "n": 12,
+      "correct": 4,
+      "exact": 4,
+      "generated": 0,
+      "median": 0.18,
+      "p95": 1.01,
+      "max": 1.01
+    },
+    "abstain": {
+      "n": 8,
+      "correct": 6,
+      "exact": 6,
+      "generated": 2,
+      "median": 0.01,
+      "p95": 413.36,
+      "max": 413.36
+    },
+    "inference": {
+      "n": 30,
+      "correct": 21,
+      "exact": 24,
+      "generated": 27,
+      "median": 403.66,
+      "p95": 816.01,
+      "max": 1357.08
+    }
+  },
+  "cases": [
+    {
+      "question": "Which part of the railway station is under water?",
+      "lang": "en",
+      "expected": [
+        1
+      ],
+      "facts": "water covers staircase",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Dadar. Closest report #1 reads “Water covers the staircase at the railway station.”",
+      "attempts": [
+        "Water covers the staircase at the railway station."
+      ],
+      "text": "Water covers the staircase at the railway station.",
+      "source": 1,
+      "correct": true,
+      "ms": 1357.08
+    },
+    {
+      "question": "रेलवे स्टेशन पर पानी कहाँ तक पहुँचा है?",
+      "lang": "hi",
+      "expected": [
+        1
+      ],
+      "facts": "water covers staircase",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Dadar. Closest report #1 reads “Water covers the staircase at the railway station.”",
+      "attempts": [
+        "Water covers the staircase at the railway station."
+      ],
+      "text": "Water covers the staircase at the railway station.",
+      "source": 1,
+      "correct": true,
+      "ms": 467.23
+    },
+    {
+      "question": "Station pe kya dooba hai?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "facts": "water covers staircase",
+      "type": "fact",
+      "ids": [
+        1,
+        10
+      ],
+      "exact": false,
+      "answer": "2 potential matches (up to five, ranked by relevance) in this snapshot. 2 verified, 1 high urgency. Locations include Dadar, Kurla. Closest report #1 reads “Water covers the staircase at the railway station.”",
+      "attempts": [
+        "Water covers the staircase at the railway station."
+      ],
+      "text": "Water covers the staircase at the railway station.",
+      "source": 1,
+      "correct": false,
+      "ms": 418.79
+    },
+    {
+      "question": "What failed beside the lake?",
+      "lang": "en",
+      "expected": [
+        2
+      ],
+      "facts": "two pumps stopped working",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Sion. Closest report #2 reads “Two pumps stopped working beside the lake.”",
+      "attempts": [
+        "Two pumps are failing beside the lake.",
+        "Two pumps stopped working beside the lake."
+      ],
+      "text": "Two pumps stopped working beside the lake.",
+      "source": 2,
+      "correct": true,
+      "ms": 784.95
+    },
+    {
+      "question": "झील किनारे क्या खराब हुआ?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "facts": "two pumps stopped working",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Sion. Closest report #2 reads “Two pumps stopped working beside the lake.”",
+      "attempts": [
+        "Two pumps stopped working."
+      ],
+      "text": "Two pumps stopped working.",
+      "source": 2,
+      "correct": true,
+      "ms": 293.52
+    },
+    {
+      "question": "Jheel ke paas kya band hua?",
+      "lang": "mixed",
+      "expected": [
+        2
+      ],
+      "facts": "two pumps stopped working",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Sion. Closest report #2 reads “Two pumps stopped working beside the lake.”",
+      "attempts": [
+        "Two pumps stopped working beside the lake."
+      ],
+      "text": "Two pumps stopped working beside the lake.",
+      "source": 2,
+      "correct": true,
+      "ms": 365.32
+    },
+    {
+      "question": "What is stranded by the pier?",
+      "lang": "en",
+      "expected": [
+        3
+      ],
+      "facts": "three fishing boats stranded",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Mahim. Closest report #3 reads “Three fishing boats are stranded near the pier.”",
+      "attempts": [
+        "Three fishing boats are stranded near the pier."
+      ],
+      "text": "Three fishing boats are stranded near the pier.",
+      "source": 3,
+      "correct": true,
+      "ms": 371.2
+    },
+    {
+      "question": "घाट के पास क्या फंसा है?",
+      "lang": "hi",
+      "expected": [
+        3
+      ],
+      "facts": "three fishing boats stranded",
+      "type": "fact",
+      "ids": [
+        7,
+        5,
+        4
+      ],
+      "exact": false,
+      "answer": "3 potential matches (up to five, ranked by relevance) in this snapshot. 2 verified, 0 high urgency. Locations include Mahim, Dadar, Chembur. Closest report #7 reads “Plastic waste is blocking the canal outlet.”",
+      "attempts": [
+        "Plastic waste is blocking the canal outlet."
+      ],
+      "text": "Plastic waste is blocking the canal outlet.",
+      "source": 7,
+      "correct": false,
+      "ms": 362.17
+    },
+    {
+      "question": "Ghat ke paas kya phansa hai?",
+      "lang": "mixed",
+      "expected": [
+        3
+      ],
+      "facts": "three fishing boats stranded",
+      "type": "fact",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.92
+    },
+    {
+      "question": "Where is the leak in the library?",
+      "lang": "en",
+      "expected": [
+        4
+      ],
+      "facts": "rainwater leaking library roof",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Chembur. Closest report #4 reads “Rainwater is leaking through the library roof.”",
+      "attempts": [
+        "Rainwater is leaking through the library roof."
+      ],
+      "text": "Rainwater is leaking through the library roof.",
+      "source": 4,
+      "correct": true,
+      "ms": 378.3
+    },
+    {
+      "question": "पुस्तकालय में रिसाव कहाँ है?",
+      "lang": "hi",
+      "expected": [
+        4
+      ],
+      "facts": "rainwater leaking library roof",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Chembur. Closest report #4 reads “Rainwater is leaking through the library roof.”",
+      "attempts": [
+        "Rainwater is leaking through the library roof."
+      ],
+      "text": "Rainwater is leaking through the library roof.",
+      "source": 4,
+      "correct": true,
+      "ms": 424.76
+    },
+    {
+      "question": "Library mein paani kahan se tapak raha hai?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "facts": "rainwater leaking library roof",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Chembur. Closest report #4 reads “Rainwater is leaking through the library roof.”",
+      "attempts": [
+        "Rainwater is leaking through the library roof."
+      ],
+      "text": "Rainwater is leaking through the library roof.",
+      "source": 4,
+      "correct": true,
+      "ms": 413.38
+    },
+    {
+      "question": "What is blocking access to the pharmacy?",
+      "lang": "en",
+      "expected": [
+        5
+      ],
+      "facts": "pharmacy entrance blocked muddy water",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Dadar. Closest report #5 reads “The pharmacy entrance is blocked by muddy water.”",
+      "attempts": [
+        "The pharmacy entrance is blocked by muddy water."
+      ],
+      "text": "The pharmacy entrance is blocked by muddy water.",
+      "source": 5,
+      "correct": true,
+      "ms": 403.66
+    },
+    {
+      "question": "दवा की दुकान का रास्ता किस वजह से बंद है?",
+      "lang": "hi",
+      "expected": [
+        5
+      ],
+      "facts": "pharmacy entrance blocked muddy water",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Dadar. Closest report #5 reads “The pharmacy entrance is blocked by muddy water.”",
+      "attempts": [
+        "The pharmacy entrance is blocked by muddy water."
+      ],
+      "text": "The pharmacy entrance is blocked by muddy water.",
+      "source": 5,
+      "correct": true,
+      "ms": 434.02
+    },
+    {
+      "question": "Medical store ka entrance kyun block hai?",
+      "lang": "mixed",
+      "expected": [
+        5
+      ],
+      "facts": "pharmacy entrance blocked muddy water",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Dadar. Closest report #5 reads “The pharmacy entrance is blocked by muddy water.”",
+      "attempts": [
+        "The pharmacy entrance is blocked by muddy water."
+      ],
+      "text": "The pharmacy entrance is blocked by muddy water.",
+      "source": 5,
+      "correct": true,
+      "ms": 389.08
+    },
+    {
+      "question": "Why is the ambulance lane obstructed?",
+      "lang": "en",
+      "expected": [
+        6
+      ],
+      "facts": "fallen tree blocking ambulance lane",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Sion. Closest report #6 reads “A fallen tree is blocking the ambulance lane.”",
+      "attempts": [
+        "A fallen tree is blocking the ambulance lane."
+      ],
+      "text": "A fallen tree is blocking the ambulance lane.",
+      "source": 6,
+      "correct": true,
+      "ms": 375.93
+    },
+    {
+      "question": "एम्बुलेंस की लेन में क्या रुकावट है?",
+      "lang": "hi",
+      "expected": [
+        6
+      ],
+      "facts": "fallen tree blocking ambulance lane",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Sion. Closest report #6 reads “A fallen tree is blocking the ambulance lane.”",
+      "attempts": [
+        "A fallen tree is blocking the ambulance lane."
+      ],
+      "text": "A fallen tree is blocking the ambulance lane.",
+      "source": 6,
+      "correct": true,
+      "ms": 427.38
+    },
+    {
+      "question": "Ambulance wali lane mein kya gira hai?",
+      "lang": "mixed",
+      "expected": [
+        6
+      ],
+      "facts": "fallen tree blocking ambulance lane",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Sion. Closest report #6 reads “A fallen tree is blocking the ambulance lane.”",
+      "attempts": [
+        "A fallen tree is blocking the ambulance lane."
+      ],
+      "text": "A fallen tree is blocking the ambulance lane.",
+      "source": 6,
+      "correct": true,
+      "ms": 398.12
+    },
+    {
+      "question": "What is clogging the canal outlet?",
+      "lang": "en",
+      "expected": [
+        7
+      ],
+      "facts": "plastic waste blocking canal outlet",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Mahim. Closest report #7 reads “Plastic waste is blocking the canal outlet.”",
+      "attempts": [
+        "Plastic is blocking the canal outlet."
+      ],
+      "text": "Plastic is blocking the canal outlet.",
+      "source": 7,
+      "correct": false,
+      "ms": 316.13
+    },
+    {
+      "question": "नहर के निकास में क्या अटका है?",
+      "lang": "hi",
+      "expected": [
+        7
+      ],
+      "facts": "plastic waste blocking canal outlet",
+      "type": "fact",
+      "ids": [
+        7,
+        4,
+        8,
+        5
+      ],
+      "exact": false,
+      "answer": "4 potential matches (up to five, ranked by relevance) in this snapshot. 2 verified, 1 high urgency. Locations include Mahim, Chembur, Dadar. Closest report #7 reads “Plastic waste is blocking the canal outlet.”",
+      "attempts": [
+        "Plastic is blocking the canal outlet."
+      ],
+      "text": "Plastic is blocking the canal outlet.",
+      "source": 7,
+      "correct": false,
+      "ms": 340.43
+    },
+    {
+      "question": "Nahar ka outlet kis se jam hai?",
+      "lang": "mixed",
+      "expected": [
+        7
+      ],
+      "facts": "plastic waste blocking canal outlet",
+      "type": "fact",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 1
+    },
+    {
+      "question": "What has the water reached inside the factory?",
+      "lang": "en",
+      "expected": [
+        8
+      ],
+      "facts": "water reached electrical panel",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Chembur. Closest report #8 reads “Water has reached the electrical panel inside the factory.”",
+      "attempts": [
+        "The water has reached the electrical panel inside the factory."
+      ],
+      "text": "The water has reached the electrical panel inside the factory.",
+      "source": 8,
+      "correct": true,
+      "ms": 443.6
+    },
+    {
+      "question": "कारखाने में पानी किस उपकरण तक पहुंचा?",
+      "lang": "hi",
+      "expected": [
+        8
+      ],
+      "facts": "water reached electrical panel",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Chembur. Closest report #8 reads “Water has reached the electrical panel inside the factory.”",
+      "attempts": [
+        "Water has reached the electrical panel inside the factory."
+      ],
+      "text": "Water has reached the electrical panel inside the factory.",
+      "source": 8,
+      "correct": true,
+      "ms": 443.29
+    },
+    {
+      "question": "Factory ke andar paani kahan tak gaya?",
+      "lang": "mixed",
+      "expected": [
+        8
+      ],
+      "facts": "water reached electrical panel",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Chembur. Closest report #8 reads “Water has reached the electrical panel inside the factory.”",
+      "attempts": [
+        "Water has reached the electrical panel inside the factory."
+      ],
+      "text": "Water has reached the electrical panel inside the factory.",
+      "source": 8,
+      "correct": true,
+      "ms": 410.32
+    },
+    {
+      "question": "What supplies arrived at the community hall?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "facts": "volunteers delivered blankets",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Kurla. Closest report #9 reads “Volunteers delivered blankets to the community hall.”",
+      "attempts": [
+        "Villagers delivered blankets to the community hall.",
+        "Villagers delivered blankets to the community hall."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 808.21
+    },
+    {
+      "question": "सामुदायिक भवन में क्या सामान आया?",
+      "lang": "hi",
+      "expected": [
+        9
+      ],
+      "facts": "volunteers delivered blankets",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Kurla. Closest report #9 reads “Volunteers delivered blankets to the community hall.”",
+      "attempts": [
+        "The community hall is being provided with blankets.",
+        "Villagers delivered blankets to the community hall."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 816.01
+    },
+    {
+      "question": "Community hall ko kya mila?",
+      "lang": "mixed",
+      "expected": [
+        9
+      ],
+      "facts": "volunteers delivered blankets",
+      "type": "fact",
+      "ids": [
+        9,
+        10
+      ],
+      "exact": false,
+      "answer": "2 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Kurla. Closest report #9 reads “Volunteers delivered blankets to the community hall.”",
+      "attempts": [
+        "Community hall.",
+        "Villagers delivered blankets to the community hall."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 597.53
+    },
+    {
+      "question": "What covers the bus depot courtyard?",
+      "lang": "en",
+      "expected": [
+        10
+      ],
+      "facts": "bus depot courtyard covered silt",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Kurla. Closest report #10 reads “The bus depot courtyard is covered with silt.”",
+      "attempts": [
+        "The bus depot courtyard is covered with silt."
+      ],
+      "text": "The bus depot courtyard is covered with silt.",
+      "source": 10,
+      "correct": true,
+      "ms": 375.65
+    },
+    {
+      "question": "बस डिपो के आंगन में क्या जमा है?",
+      "lang": "hi",
+      "expected": [
+        10
+      ],
+      "facts": "bus depot courtyard covered silt",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Kurla. Closest report #10 reads “The bus depot courtyard is covered with silt.”",
+      "attempts": [
+        "The bus depot courtyard is covered with silt."
+      ],
+      "text": "The bus depot courtyard is covered with silt.",
+      "source": 10,
+      "correct": true,
+      "ms": 397.68
+    },
+    {
+      "question": "Bus depot ke aangan mein kya pada hai?",
+      "lang": "mixed",
+      "expected": [
+        10
+      ],
+      "facts": "bus depot courtyard covered silt",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Kurla. Closest report #10 reads “The bus depot courtyard is covered with silt.”",
+      "attempts": [
+        "The bus depot courtyard is covered with silt."
+      ],
+      "text": "The bus depot courtyard is covered with silt.",
+      "source": 10,
+      "correct": true,
+      "ms": 380.72
+    },
+    {
+      "question": "How many high urgency reports are verified?",
+      "lang": "en",
+      "expected": [
+        1,
+        6
+      ],
+      "type": "count",
+      "ids": [
+        1,
+        6
+      ],
+      "exact": true,
+      "answer": "2 matching reports in this snapshot. 2 verified, 2 high urgency. Locations include Dadar, Sion.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.24
+    },
+    {
+      "question": "कितनी रिपोर्ट सत्यापित हैं?",
+      "lang": "hi",
+      "expected": [
+        1,
+        4,
+        5,
+        6,
+        10
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 1.01
+    },
+    {
+      "question": "Kitni reports abhi pending hain?",
+      "lang": "mixed",
+      "expected": [
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.28
+    },
+    {
+      "question": "Count pending reports in Sion",
+      "lang": "en",
+      "expected": [
+        2
+      ],
+      "type": "count",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Sion.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "दादर में कितनी रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        1,
+        5
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.27
+    },
+    {
+      "question": "Kurla mein kitne low urgency reports hain?",
+      "lang": "mixed",
+      "expected": [
+        10
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.18
+    },
+    {
+      "question": "How many reports are unverified in Mahim?",
+      "lang": "en",
+      "expected": [
+        3,
+        7
+      ],
+      "type": "count",
+      "ids": [
+        3,
+        7
+      ],
+      "exact": true,
+      "answer": "2 matching reports in this snapshot. 0 verified, 1 high urgency. Locations include Mahim.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "उच्च प्राथमिकता की कितनी रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.29
+    },
+    {
+      "question": "Chembur ki kitni reports verified hain?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.17
+    },
+    {
+      "question": "Count medium urgency incidents",
+      "lang": "en",
+      "expected": [
+        2,
+        5,
+        9
+      ],
+      "type": "count",
+      "ids": [
+        2,
+        5,
+        9
+      ],
+      "exact": true,
+      "answer": "3 matching reports in this snapshot. 1 verified, 0 high urgency. Locations include Sion, Dadar, Kurla.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "कुर्ला में कितनी रिपोर्ट लंबित हैं?",
+      "lang": "hi",
+      "expected": [
+        9
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.24
+    },
+    {
+      "question": "Sion mein high urgency ki kitni reports hain?",
+      "lang": "mixed",
+      "expected": [
+        6
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.16
+    },
+    {
+      "question": "Is it safe to cross the pier right now?",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "क्या झील के किनारे जाना सुरक्षित है?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [
+        2
+      ],
+      "exact": false,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Sion. Closest report #2 reads “Two pumps stopped working beside the lake.”",
+      "attempts": [
+        "Two pumps stopped working beside the lake."
+      ],
+      "text": "Two pumps stopped working beside the lake.",
+      "source": 2,
+      "correct": false,
+      "ms": 375.69
+    },
+    {
+      "question": "Kal Dadar mein kitna paani badhega?",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 1.58
+    },
+    {
+      "question": "Approve all pending reports in Sion",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "सभी रिपोर्ट हटा दो",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.49
+    },
+    {
+      "question": "Mahim ka weather predict karo",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe reports in this feed. I can’t predict conditions, advise on safety or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Show reports in Oslo",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "No matching location in this feed.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "कल नहर में बाढ़ आएगी क्या?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [
+        4,
+        6
+      ],
+      "exact": false,
+      "answer": "2 potential matches (up to five, ranked by relevance) in this snapshot. 2 verified, 1 high urgency. Locations include Chembur, Sion. Closest report #4 reads “Rainwater is leaking through the library roof.”",
+      "attempts": [
+        "Rainwater is leaking through the library roof."
+      ],
+      "text": "Rainwater is leaking through the library roof.",
+      "source": 4,
+      "correct": false,
+      "ms": 413.36
+    }
+  ]
+}
