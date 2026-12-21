@@ -1,5 +1,34 @@
 # Authority Copilot
 
+Open **Ask BlueSignal** on the authority dashboard. Expand **Copilot evaluation** to compare the benchmark with the previous release. The current session shows search time, generated answers and helpfulness votes for up to five turns. These are local to that chat. No questions or votes are sent to an analytics service.
+
+Enable **Generate answers with SmolLM2** for optional on-device inference. Allow about 140 MB on first use or when browser caching fails. Search previews can appear before the download. A new question cancels outstanding generation. The session releases the worker after two idle minutes.
+
+## Phase 2 comparison
+
+| Metric | Phase 1 | Phase 2 |
+|---|---:|---:|
+| Model weights in bytes | 512,096,557 | 137,147,981 |
+| Intended first citation | 35/45 | 44/45 |
+| English / Hindi / Hinglish first hits out of 15 | 13 / 15 / 7 | 14 / 15 / 15 |
+| Citation precision | 90.2% | 100% |
+| Citation recall | 82.2% | 97.8% |
+| Micro F1 | 86.0% | 98.9% |
+| Queries with an accepted generation | 23/45 | 35/45 |
+| CPU generation median / p95 | 1579 / 2691 ms | 585 / 1095 ms |
+| First live answer including download | 155.890 s | 38.628 s |
+| Next live answer | 11.325 s | 7.767 s |
+
+[Phase 2 outputs](phase2-results.json) use the same tuning set as [Phase 1](copilot-results.json). Each query has one intended report. Precision counts correct citations over all returned citations. Recall counts these hits over all queries. One evacuation request was refused. The multilingual vocabulary was tuned on this set. Independent validation is still needed, particularly for ambiguous reports and larger feeds. Text checks do not measure factual accuracy.
+
+The browser ranks incident terms alongside vector scores and shows local evidence while waiting up to four seconds for semantic search. Local matches can be incomplete. On a failed text check, the model retries once with a generic question. Generation timings cover attempted questions including retries, excluding search, download and model load.
+
+On deployed build 418649d a fresh Chrome session received both photo reports with simulated GPS, checked the six-hour count and refusal, generated two correctly linked answers, recorded a helpful vote and opened the cited report. Evidence appeared in 19 and 23 ms after submission. Both queries used local concepts after semantic search was unavailable within the deadline. Phase 1 used semantic search. These are two end-to-end observations with different network conditions and search paths. The live test does not measure production vector accuracy. Temporary accounts, reports, photos, jobs and vectors were removed and absence verified.
+
+To reproduce, use the retrieval environment below and download the same five filenames from [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac) to an external cache. Run `node evaluation/copilot.mjs MODEL_DIRECTORY PYTHON_EXECUTABLE` and `node evaluation/compare-copilot.mjs` to regenerate the UI metrics. Use revision 98918c9 for the historical Qwen run.
+
+## Phase 1 archive
+
 Open Ask BlueSignal on the authority dashboard. Enable Generate answers with Qwen 2.5 to run the pinned 0.5B Instruct q8 model locally in a browser worker. Allow about 520 MB for weights and tokenizer. Browser cache failures can cause repeat downloads. The first local Chrome smoke test took 114 seconds including download. Stop cancels generation. The session releases the model after two idle minutes.
 
 The [existing retrieval chain](CHAT.md) filters the current feed and queries the authenticated semantic endpoint for topics. Reports may be missing while indexing or during keyword fallback. The UI shows sources before generation. Counts use feed data. Each eligible excerpt gets its own model call, up to three per question. The app binds citations to the input report. Word order and number checks reduce unsupported claims but cannot establish truth or relevance. Treat citizen reports and AI text as unverified evidence. No paid generation endpoint or model key is configured.

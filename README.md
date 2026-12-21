@@ -2,7 +2,7 @@
 
 AI-driven flood response platform that aggregates and validates citizen reports to provide authorities with real-time, location-based flood intelligence.
 
-See [Authority Copilot](evaluation/COPILOT.md) for source-linked report search, optional on-device Qwen generation and benchmark results.
+See [Authority Copilot](evaluation/COPILOT.md) for source-linked report search, optional on-device SmolLM2 generation and benchmark results.
 
 ## Hosted application
 
