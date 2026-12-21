@@ -11,7 +11,7 @@ self.onmessage=async ({data:{question,items}})=>{
       revision:REVISION,dtype:'q8',device:'wasm',
       progress_callback:p=>{
         if(p.status==='progress' && p.file?.endsWith('.onnx') && p.loaded){
-          self.postMessage({progress:'Loading Qwen · '+Math.min(100,Math.floor(100*p.loaded/512096557))+'%'})
+          self.postMessage({progress:'Loading SmolLM2 · '+Math.min(100,Math.floor(100*p.loaded/137147981))+'%'})
         }
       }
     })

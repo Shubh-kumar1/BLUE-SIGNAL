@@ -1,0 +1,36 @@
+[
+  {
+    "n": 45,
+    "first": 35,
+    "hits": 37,
+    "total": 41,
+    "precision": 90.2,
+    "recall": 82.2,
+    "f1": 86,
+    "accepted": 23,
+    "median": 1579,
+    "p95": 2691,
+    "topByLanguage": [
+      13,
+      15,
+      7
+    ]
+  },
+  {
+    "n": 45,
+    "first": 44,
+    "hits": 44,
+    "total": 44,
+    "precision": 100,
+    "recall": 97.8,
+    "f1": 98.9,
+    "accepted": 35,
+    "median": 585,
+    "p95": 1095,
+    "topByLanguage": [
+      14,
+      15,
+      15
+    ]
+  }
+]

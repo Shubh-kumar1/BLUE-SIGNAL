@@ -13,7 +13,7 @@ export function createSession(){
     return new Promise((resolve,reject)=>{
       if(signal.aborted)return reject(signal.reason)
       clearTimeout(idle)
-      progress(worker?'Reading reports…':'Loading Qwen on this device…')
+      progress(worker?'Reading reports…':'Loading SmolLM2 on this device…')
       worker ??= new Worker(new URL('../copilot.worker.js',import.meta.url),{type:'module'})
       const stop=()=>{
         clearTimeout(timer)

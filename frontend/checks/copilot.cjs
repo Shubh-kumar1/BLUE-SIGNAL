@@ -10,7 +10,7 @@ async function run(){
       const page=await browser.newPage({permissions:['geolocation'],serviceWorkers:'block'})
       page.setDefaultTimeout(90000)
       await page.goto(origin+'/auth?portal='+role,{waitUntil:'domcontentloaded'})
-      await page.fill('[name=username]','bsrag07'+role[0])
+      await page.fill('[name=username]','bsrag08'+role[0])
       await page.fill('[name=password]',process.env.QAKEY+role[0].toUpperCase()+'!')
       await page.click('button.primary')
       await page.waitForURL('**/'+(role==='authority'?'dashboard':'report'))
@@ -41,11 +41,19 @@ async function run(){
     const chat=a.locator('.report-chat')
     await chat.locator('summary').first().click()
     await chat.locator('input[type=checkbox]').check()
-    async function ask(q){
+    const panel=chat.locator('.cp-eval')
+    await panel.locator('summary').click()
+    await panel.getByText('Precision',{exact:true}).waitFor()
+    async function ask(q,measure=false){
       const input=chat.getByLabel('Ask BlueSignal',{exact:true})
       const n=await chat.locator('article').count()
       await input.fill(q)
+      const start=Date.now()
       await input.press('Enter')
+      if(measure){
+        await chat.locator('.cp-preview').or(chat.locator('article').nth(n).locator('.citations')).first().waitFor()
+        console.log('Evidence ms',Date.now()-start)
+      }
       const turn=chat.locator('article').nth(n)
       await turn.waitFor()
       await chat.locator('[role=status]').waitFor({state:'hidden',timeout:340000})
@@ -59,7 +67,7 @@ async function run(){
     let generated=0,chosen
     for(const [q,place] of [['Hospital rooms are flooded','COPILOT QA 1'],['Clogged drains at the bazaar','COPILOT QA 2']]){
       const t=Date.now()
-      const turn=await ask(q)
+      const turn=await ask(q,true)
       assert.ok(await turn.locator('.citations button').filter({hasText:place}).count())
       const answer=turn.locator('.copilot-answer button').filter({hasText:place})
       const ok=await answer.count()
@@ -67,6 +75,8 @@ async function run(){
       if(ok){generated++;chosen={answer,place}}
     }
     assert.ok(generated>0,'No local answer')
+    await chat.locator('article').last().getByRole('button',{name:'Yes',exact:true}).click()
+    await panel.locator('.cp-stats').getByText('1 / 1',{exact:true}).waitFor()
     await chosen.answer.first().click()
     await a.locator('.ops-details').filter({hasText:chosen.place}).waitFor()
     console.log('PASS source navigation, relative counts, refusal and generation')

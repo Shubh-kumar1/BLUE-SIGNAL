@@ -31,3 +31,18 @@
 .ops .report-chat .copilot-answer p{margin:6px 0}
 .ops .report-chat .copilot-answer button:first-of-type{display:inline-block;background:#e2f4f2;color:#07584e;border:1px solid #afdad3;padding:4px 8px;font-size:13px;min-height:0;white-space:normal;height:auto}
 .ops .report-chat .citations button:first-of-type{background:#fff;color:#183755}
+
+.ops .cp-eval{margin:14px 0;border:1px solid #d2e2eb;border-radius:12px;padding:14px;color:#143552}
+.ops .cp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0 8px}
+.ops .cp-stats span,.ops .cp-preview{background:#edf8f7;border-radius:10px;padding:12px;font-size:14px}
+.ops .cp-stats b{display:block;font-size:22px;color:#075e58;margin-top:6px}
+.ops .cp-eval table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
+.ops .cp-eval caption{text-align:left;font-weight:700;padding-bottom:10px}
+.ops .cp-eval :is(th,td){padding:8px 4px;text-align:right;border-bottom:1px solid #dfebf0}
+.ops .cp-eval th:first-child{text-align:left;font-weight:500}
+.ops .cp-eval td:last-child{color:#076760;font-weight:700}
+.ops .cp-lang{display:grid;align-items:center;grid-template-columns:72px 1fr 58px;gap:10px;font-size:14px;margin:8px 0}
+.ops .cp-lang progress{width:100%;accent-color:#088578}
+.ops .cp-rate{display:flex;align-items:center;gap:6px;font-size:14px}
+.ops .report-chat .cp-rate button[aria-pressed]{height:auto;min-height:0;padding:4px 10px;border-radius:16px;color:#254762;background:white;border:1px solid #c2d8e4}
+.ops .report-chat .cp-rate button[aria-pressed=true]{background:#075e58;color:white}

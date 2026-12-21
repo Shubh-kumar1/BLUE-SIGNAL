@@ -39,5 +39,5 @@ const summary={loadMs,total:cases.length,retrievedTarget:cases.filter(c=>c.sourc
   displayedFromTarget:cases.filter(c=>c.lines.some(l=>l.accepted&&l.id===c.target)).length,
   medianMs:timed[Math.ceil(timed.length*.5)-1],p95Ms:timed[Math.ceil(timed.length*.95)-1]}
 console.log(summary)
-writeFileSync(new URL('copilot-results.json',import.meta.url),JSON.stringify({summary,cases},null,2)+'\n')
+writeFileSync(new URL('phase2-results.json',import.meta.url),JSON.stringify({summary,cases},null,2)+'\n')
 await model.dispose()

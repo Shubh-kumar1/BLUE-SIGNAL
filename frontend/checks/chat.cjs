@@ -11,8 +11,8 @@ async function run(){
     const chat=page.locator('.report-chat')
     await chat.locator('summary').first().click()
     async function ask(q,n){
-      await chat.locator('input').fill(q)
-      await chat.locator('input').press('Enter')
+      await chat.locator('input:not([type=checkbox])').fill(q)
+      await chat.locator('input:not([type=checkbox])').press('Enter')
       const turn=chat.locator('article').nth(n)
       await turn.locator('.citations button').first().waitFor({timeout:230000})
       return turn

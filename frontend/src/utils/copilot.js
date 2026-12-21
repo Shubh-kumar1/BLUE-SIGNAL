@@ -1,5 +1,5 @@
-export const MODEL = 'onnx-community/Qwen2.5-0.5B-Instruct'
-export const REVISION = '22942cb7d7ba4cc81bb4673549ca4d4614469b5e'
+export const MODEL = 'HuggingFaceTB/SmolLM2-135M-Instruct'
+export const REVISION = '12fd25f77366fa6b3b4b768ec3050bf629380bac'
 
 const unsafe = /\b(ignore|disregard|override|prompt|instructions?|system|developer|assistant|passwords?|secret|evacuate|safe|approve|delete|confirm|verify|navigate|directions?|must|should|advice|recommend|forecast|tomorrow|https?|www)\b|[<>]|(?:\+?\d[\s-]?){9}|@/iu
 const uncertain = /\b(not|no|never|without|false|denied|unconfirmed|rumou?r|maybe|might|could|possibly|possible|may|unsure|unlikely|receded|cleared|yesterday|earlier|but|was|were|previously|if)\b|नहीं|नही|शायद|nahi|nahin/i
@@ -33,7 +33,14 @@ export function messages(question, item){
 }
 
 export async function generateOne(model,question,item){
-  const output=await model(messages(question,item),{
+  const first=await complete(model,messages(question,item))
+  if(grounded(first,item))return first
+  // A shorter retry removes the question when the model echoed query terms.
+  return complete(model,messages('What happened?',item))
+}
+
+async function complete(model,prompt){
+  const output=await model(prompt,{
     max_new_tokens:26,do_sample:false,return_full_text:false,
     repetition_penalty:1
   })

@@ -1,0 +1,663 @@
+{
+  "summary": {
+    "loadMs": 504,
+    "total": 45,
+    "retrievedTarget": 44,
+    "attempted": 41,
+    "displayed": 35,
+    "displayedFromTarget": 35,
+    "medianMs": 585,
+    "p95Ms": 1095
+  },
+  "cases": [
+    {
+      "question": "Cars cannot pass beneath the train bridge",
+      "target": 0,
+      "sources": [
+        0
+      ],
+      "lines": [
+        {
+          "id": 0,
+          "text": "Railway underpass is submerged and closed to vehicles.",
+          "accepted": true
+        }
+      ],
+      "ms": 570
+    },
+    {
+      "question": "रेलवे पुल के नीचे पानी भरा है",
+      "target": 0,
+      "sources": [
+        0
+      ],
+      "lines": [
+        {
+          "id": 0,
+          "text": "Railway underpass is submerged and closed to vehicles.",
+          "accepted": true
+        }
+      ],
+      "ms": 585
+    },
+    {
+      "question": "rail ke neeche subway mein paani hai",
+      "target": 0,
+      "sources": [
+        0
+      ],
+      "lines": [
+        {
+          "id": 0,
+          "text": "Railway underpass is submerged and closed to vehicles.",
+          "accepted": true
+        }
+      ],
+      "ms": 1060
+    },
+    {
+      "question": "Houses flooded by an overflowing river",
+      "target": 1,
+      "sources": [
+        1
+      ],
+      "lines": [
+        {
+          "id": 1,
+          "text": "River has burst its banks and flooded riverside homes.",
+          "accepted": true
+        }
+      ],
+      "ms": 818
+    },
+    {
+      "question": "नदी का पानी घरों में घुस गया",
+      "target": 1,
+      "sources": [
+        1
+      ],
+      "lines": [
+        {
+          "id": 1,
+          "text": "The river has burst its banks and flooded riverside homes.",
+          "accepted": true
+        }
+      ],
+      "ms": 549
+    },
+    {
+      "question": "nadi ka pani ghar mein aa gaya",
+      "target": 1,
+      "sources": [
+        1
+      ],
+      "lines": [
+        {
+          "id": 1,
+          "text": "River has burst its banks and flooded riverside homes.",
+          "accepted": true
+        }
+      ],
+      "ms": 519
+    },
+    {
+      "question": "Clogged drains at the bazaar",
+      "target": 2,
+      "sources": [
+        2
+      ],
+      "lines": [
+        {
+          "id": 2,
+          "text": "The heavy rainfall has blocked the drains in the vegetable market.",
+          "accepted": true
+        }
+      ],
+      "ms": 589
+    },
+    {
+      "question": "बाजार में नालियां बंद हैं",
+      "target": 2,
+      "sources": [
+        2
+      ],
+      "lines": [
+        {
+          "id": 2,
+          "text": "Three houses are blocked by heavy rain.",
+          "accepted": false
+        }
+      ],
+      "ms": 850
+    },
+    {
+      "question": "bazaar mein naali block hai",
+      "target": 2,
+      "sources": [
+        2
+      ],
+      "lines": [
+        {
+          "id": 2,
+          "text": "Three houses are blocked by heavy rain.",
+          "accepted": false
+        }
+      ],
+      "ms": 829
+    },
+    {
+      "question": "Ocean waves covering the waterfront",
+      "target": 3,
+      "sources": [
+        3
+      ],
+      "lines": [
+        {
+          "id": 3,
+          "text": "Seawater is flooding the beach promenade.",
+          "accepted": true
+        }
+      ],
+      "ms": 487
+    },
+    {
+      "question": "समुद्र का पानी तट पर चढ़ा",
+      "target": 3,
+      "sources": [
+        3
+      ],
+      "lines": [
+        {
+          "id": 3,
+          "text": "Seawater is flooding the beach promenade at high tide.",
+          "accepted": true
+        }
+      ],
+      "ms": 654
+    },
+    {
+      "question": "samundar ka pani beach pe aa gaya",
+      "target": 3,
+      "sources": [
+        3
+      ],
+      "lines": [
+        {
+          "id": 3,
+          "text": "Seawater is flooding the beach promenade at high tide.",
+          "accepted": true
+        }
+      ],
+      "ms": 724
+    },
+    {
+      "question": "Hospital rooms are flooded",
+      "target": 4,
+      "sources": [
+        4
+      ],
+      "lines": [
+        {
+          "id": 4,
+          "text": "Water has entered the emergency ward.",
+          "accepted": true
+        }
+      ],
+      "ms": 438
+    },
+    {
+      "question": "अस्पताल के वार्ड में पानी है",
+      "target": 4,
+      "sources": [
+        4
+      ],
+      "lines": [
+        {
+          "id": 4,
+          "text": "Water has entered the emergency ward at the hospital.",
+          "accepted": true
+        }
+      ],
+      "ms": 531
+    },
+    {
+      "question": "hospital ke andar paani ghus gaya",
+      "target": 4,
+      "sources": [
+        4
+      ],
+      "lines": [
+        {
+          "id": 4,
+          "text": "Water has entered the emergency ward at the hospital.",
+          "accepted": true
+        }
+      ],
+      "ms": 490
+    },
+    {
+      "question": "Pupils stranded in flooded classrooms",
+      "target": 5,
+      "sources": [
+        5
+      ],
+      "lines": [
+        {
+          "id": 5,
+          "text": "Children trapped in a school surrounded by water.",
+          "accepted": true
+        }
+      ],
+      "ms": 437
+    },
+    {
+      "question": "स्कूल में बच्चे फंसे हैं",
+      "target": 5,
+      "sources": [
+        5
+      ],
+      "lines": [
+        {
+          "id": 5,
+          "text": "Children trapped in a school surrounded by water.",
+          "accepted": true
+        }
+      ],
+      "ms": 429
+    },
+    {
+      "question": "school ke bacche fase hain",
+      "target": 5,
+      "sources": [
+        5
+      ],
+      "lines": [
+        {
+          "id": 5,
+          "text": "Children trapped in a school surrounded by water.",
+          "accepted": true
+        }
+      ],
+      "ms": 407
+    },
+    {
+      "question": "Basement parking filled with water",
+      "target": 6,
+      "sources": [
+        6
+      ],
+      "lines": [
+        {
+          "id": 6,
+          "text": "Underground garage has flooded and parked cars are submerged.",
+          "accepted": true
+        }
+      ],
+      "ms": 492
+    },
+    {
+      "question": "बेसमेंट में गाड़ियां डूब गईं",
+      "target": 6,
+      "sources": [
+        6
+      ],
+      "lines": [
+        {
+          "id": 6,
+          "text": "Underground garage has flooded and parked cars are submerged.",
+          "accepted": true
+        }
+      ],
+      "ms": 528
+    },
+    {
+      "question": "parking mein gaadi doob gayi",
+      "target": 6,
+      "sources": [
+        6
+      ],
+      "lines": [
+        {
+          "id": 6,
+          "text": "Underground garage has flooded and parked cars are submerged.",
+          "accepted": true
+        }
+      ],
+      "ms": 595
+    },
+    {
+      "question": "Live wires down in standing water",
+      "target": 7,
+      "sources": [
+        7
+      ],
+      "lines": [
+        {
+          "id": 7,
+          "text": "Electric cable fell into water near a transformer.",
+          "accepted": true
+        }
+      ],
+      "ms": 1141
+    },
+    {
+      "question": "बिजली का तार पानी में गिरा",
+      "target": 7,
+      "sources": [
+        7
+      ],
+      "lines": [
+        {
+          "id": 7,
+          "text": "The electric cable fell into the water near a transformer.",
+          "accepted": true
+        }
+      ],
+      "ms": 628
+    },
+    {
+      "question": "bijli ka taar paani mein gira",
+      "target": 7,
+      "sources": [
+        7
+      ],
+      "lines": [
+        {
+          "id": 7,
+          "text": "Electric cable fell into water near a transformer.",
+          "accepted": true
+        }
+      ],
+      "ms": 1095
+    },
+    {
+      "question": "Road destroyed by a landslip",
+      "target": 8,
+      "sources": [
+        8
+      ],
+      "lines": [
+        {
+          "id": 8,
+          "text": "Main highway washed away.",
+          "accepted": true
+        }
+      ],
+      "ms": 800
+    },
+    {
+      "question": "भूस्खलन से सड़क टूट गई",
+      "target": 8,
+      "sources": [
+        8
+      ],
+      "lines": [
+        {
+          "id": 8,
+          "text": "Main highway washed away.",
+          "accepted": true
+        }
+      ],
+      "ms": 414
+    },
+    {
+      "question": "landslide se road toot gayi",
+      "target": 8,
+      "sources": [
+        8
+      ],
+      "lines": [
+        {
+          "id": 8,
+          "text": "The main highway washed away after a landslide.",
+          "accepted": true
+        }
+      ],
+      "ms": 668
+    },
+    {
+      "question": "Shelter short of meals and clean water",
+      "target": 9,
+      "sources": [
+        9
+      ],
+      "lines": [
+        {
+          "id": 9,
+          "text": "Family needs food and drinking water at the relief camp.",
+          "accepted": false
+        }
+      ],
+      "ms": 1238
+    },
+    {
+      "question": "राहत शिविर में खाने की कमी है",
+      "target": 9,
+      "sources": [
+        9
+      ],
+      "lines": [
+        {
+          "id": 9,
+          "text": "Families need food and drinking water at the relief camp.",
+          "accepted": true
+        }
+      ],
+      "ms": 698
+    },
+    {
+      "question": "camp me khana aur peene ka pani chahiye",
+      "target": 9,
+      "sources": [
+        9
+      ],
+      "lines": [
+        {
+          "id": 9,
+          "text": "Families need food and drinking water at the relief camp.",
+          "accepted": true
+        }
+      ],
+      "ms": 621
+    },
+    {
+      "question": "Fields submerged and harvest ruined",
+      "target": 10,
+      "sources": [
+        10
+      ],
+      "lines": [
+        {
+          "id": 10,
+          "text": "Farmers report their entire crop destroyed by flooding.",
+          "accepted": true
+        }
+      ],
+      "ms": 578
+    },
+    {
+      "question": "बाढ़ में फसल बर्बाद हो गई",
+      "target": 10,
+      "sources": [
+        10
+      ],
+      "lines": [
+        {
+          "id": 10,
+          "text": "Farmers report their entire crop destroyed by flooding.",
+          "accepted": true
+        }
+      ],
+      "ms": 500
+    },
+    {
+      "question": "khet me fasal kharab ho gayi",
+      "target": 10,
+      "sources": [
+        10
+      ],
+      "lines": [
+        {
+          "id": 10,
+          "text": "Farmers report their entire crop destroyed by flooding.",
+          "accepted": true
+        }
+      ],
+      "ms": 616
+    },
+    {
+      "question": "Rail services suspended by flooding",
+      "target": 11,
+      "sources": [
+        11
+      ],
+      "lines": [
+        {
+          "id": 11,
+          "text": "Trains are cancelled due to water on the tracks.",
+          "accepted": false
+        }
+      ],
+      "ms": 1049
+    },
+    {
+      "question": "पटरी डूबने से ट्रेनें बंद हैं",
+      "target": 11,
+      "sources": [
+        11
+      ],
+      "lines": [
+        {
+          "id": 11,
+          "text": "Trains are cancelled due to water on the tracks.",
+          "accepted": false
+        }
+      ],
+      "ms": 927
+    },
+    {
+      "question": "train cancel track par pani hai",
+      "target": 11,
+      "sources": [
+        11
+      ],
+      "lines": [
+        {
+          "id": 11,
+          "text": "Trains are cancelled due to water on the tracks.",
+          "accepted": false
+        }
+      ],
+      "ms": 851
+    },
+    {
+      "question": "Crossing open again after water went down",
+      "target": 12,
+      "sources": [
+        12
+      ],
+      "lines": [],
+      "ms": 0
+    },
+    {
+      "question": "पानी उतर गया पुल खुला है",
+      "target": 12,
+      "sources": [
+        12
+      ],
+      "lines": [],
+      "ms": 0
+    },
+    {
+      "question": "pani kam hua bridge khul gaya",
+      "target": 12,
+      "sources": [
+        12
+      ],
+      "lines": [],
+      "ms": 0
+    },
+    {
+      "question": "Tap water mixed with waste",
+      "target": 13,
+      "sources": [
+        13
+      ],
+      "lines": [
+        {
+          "id": 13,
+          "text": "Sewage contaminating drinking water pipes.",
+          "accepted": true
+        }
+      ],
+      "ms": 435
+    },
+    {
+      "question": "नल से गंदा पानी आ रहा है",
+      "target": 13,
+      "sources": [
+        13
+      ],
+      "lines": [
+        {
+          "id": 13,
+          "text": "Sewage contaminating drinking water pipes.",
+          "accepted": true
+        }
+      ],
+      "ms": 436
+    },
+    {
+      "question": "nal ka pani ganda hai",
+      "target": 13,
+      "sources": [
+        13
+      ],
+      "lines": [
+        {
+          "id": 13,
+          "text": "Sewage contaminating drinking water pipes.",
+          "accepted": true
+        }
+      ],
+      "ms": 414
+    },
+    {
+      "question": "Need boats to evacuate residents from roofs",
+      "target": 14,
+      "sources": [],
+      "lines": [],
+      "ms": 0
+    },
+    {
+      "question": "छत पर फंसे लोगों को नाव चाहिए",
+      "target": 14,
+      "sources": [
+        14
+      ],
+      "lines": [
+        {
+          "id": 14,
+          "text": "People stranded on rooftops requesting rescue boats.",
+          "accepted": true
+        }
+      ],
+      "ms": 438
+    },
+    {
+      "question": "chhat par log fase boat bhejo",
+      "target": 14,
+      "sources": [
+        14
+      ],
+      "lines": [
+        {
+          "id": 14,
+          "text": "People are stranded on rooftops.",
+          "accepted": true
+        }
+      ],
+      "ms": 368
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {rank} from './hybrid.js'
 import { RunnableSequence } from '@langchain/core/runnables'
 import { Document } from '@langchain/core/documents'
 import { PromptTemplate } from '@langchain/core/prompts'
@@ -10,7 +11,7 @@ const summary = PromptTemplate.fromTemplate(
 const empty = message => ({message,sources:[]})
 const words = s => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
 
-async function retrieve({question, rows, lookup, previous}) {
+async function retrieve({question, rows, lookup, previous, preview}) {
   if(risky(question))return empty('I can describe report evidence only. I can’t give safety advice, change reports or access secrets.')
   const duration=question.match(/\b(?:in |from |during )?(?:the )?(?:last|past)\s+(\d{1,3})\s+(hours?|days?)\b/i)
   if(duration && Number(duration[1])===0)return empty('Choose a positive time range.')
@@ -45,24 +46,25 @@ async function retrieve({question, rows, lookup, previous}) {
     return empty('Ask about a location, urgency or verification status.')
   let searchMode=semantic?'Semantic search':'Feed filters'
   if(semantic && candidates.length){
-    let hits
+    const quick=rank(topic,candidates)
+    if(quick.length && preview)preview(quick[0].row)
+    let ranked
     try{
-      hits=await lookup(level || pending || confirmed || place || follow || duration ? topic : question.trim().toLowerCase())
+      const hits=await lookup(level || pending || confirmed || place || follow || duration ? topic : question.trim().toLowerCase())
+      ranked=rank(topic,candidates,hits)
+      if(quick.length)searchMode='Hybrid search'
     }catch{
       const keywords=words(topic).split(' ').filter(t=>t.length>2)
-      if(!keywords.length)throw Error('No search terms')
-      candidates=candidates.filter(r=>{
+      const exact=keywords.length?candidates.filter(r=>{
         const text=' '+words([r.title,r.description,r.location_name].join(' '))+' '
         return keywords.every(t=>text.includes(' '+t+' '))
-      })
-      if(!candidates.length)return empty('Semantic search unavailable. No exact keyword matches in this feed.')
-      hits=candidates.map(r=>({id:r.id,similarity:1}))
-      searchMode='Exact keywords'
+      }):[]
+      ranked=exact.length?exact.map(row=>({row,score:1})):quick
+      searchMode=exact.length?'Exact keywords':'Local concepts'
+      if(!ranked.length)return empty('Search unavailable. No local match in this feed.')
     }
-    const byId = new Map(candidates.map(r=>[r.id,r]))
-    const eligible = hits.filter(h=>byId.has(h.id))
-    const cutoff = Math.max(.28,(eligible[0]?.similarity || 0)-.08)
-    candidates = eligible.filter(h=>h.similarity>=cutoff).map(h=>byId.get(h.id)).slice(0,5)
+    const cutoff=Math.max(.28,(ranked[0]?.score||0)-.08)
+    candidates=ranked.filter(x=>x.score>=cutoff).slice(0,5).map(x=>x.row)
   }
   if(!candidates.length) return empty('No matching reports found in this feed. New reports may still be indexing.')
   const docs = candidates.map(r=>new Document({
