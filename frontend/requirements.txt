@@ -1,0 +1,4 @@
+numpy==2.4.2
+onnxruntime==1.26.0
+tokenizers==0.22.2
+PyJWT[crypto]==2.15.1

@@ -1,7 +1,15 @@
 {
+  "buildCommand": "node fetch-copilot.mjs && npm run build",
+  "functions": {
+    "api/copilot.py": {
+      "includeFiles": "api/{weights/**,login-public.pem}",
+      "excludeFiles": "{node_modules/**,dist/**,checks/**,public/**,src/**,test/**}",
+      "maxDuration": 15
+    }
+  },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

@@ -89,3 +89,5 @@ Desktop.ini
 
 /backend/model_bundle/build/
 /backend/model_bundle/*.egg-info/
+
+/frontend/api/weights/
