@@ -2,6 +2,8 @@
 
 AI-driven flood response platform that aggregates and validates citizen reports to provide authorities with real-time, location-based flood intelligence.
 
+See [Authority Copilot](evaluation/COPILOT.md) for source-linked report search, optional on-device Qwen generation and benchmark results.
+
 ## Hosted application
 
 [BlueSignal](https://blue-signal.vercel.app) runs on Vercel Hobby with a [FastAPI service](https://bluesignal-postgres-api.onrender.com/api/health) on Render Free and an independent Neon Free PostgreSQL database. This deployment starts empty. Create new accounts and use the private invitation value from the Render environment for authority registration. The citizen and authority demos share browser-local data only.
