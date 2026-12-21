@@ -13,6 +13,7 @@ export async function serverSummary(question,sources,token,signal,request=fetch)
     signal:AbortSignal.any([signal,AbortSignal.timeout(10000)])
   })
   if(!response.ok)throw Error('Server generation unavailable')
-  const {text}=await response.json()
-  return typeof text==='string' && grounded(text,item)?[{index:item.index,text}]:[]
+  const {text,first,tokens}=await response.json()
+  const metrics=Number.isInteger(tokens)?{first:first===true,tokens}:{}
+  return typeof text==='string' && grounded(text,item)?[{index:item.index,text,...metrics}]:[]
 }

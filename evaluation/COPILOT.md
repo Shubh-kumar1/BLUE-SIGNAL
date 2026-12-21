@@ -1,6 +1,29 @@
 # Authority Copilot
 
-## First response
+## Server generation on Vercel Hobby
+
+On the deployed authority dashboard, expand Ask BlueSignal and enable Add an AI summary. The standard server path sends the question and one eligible excerpt to the same BlueSignal origin with the current authority session. It does not send separate photo, account profile or GPS fields to the model. Free text itself can contain personal information. Use on-device generation only to keep the model prompt local. Semantic search can still send the query to BlueSignal.
+
+SmolLM2 135M Instruct runs fresh greedy decoding in ONNX Runtime with a KV cache for the current request only. The model and tokenizer are pinned and checksum-verified during deployment. The server checks the Ed25519 session, rejects busy requests and checks generated words against the selected source. The client repeats those checks and binds the citation. A failed check can trigger a single generation retry. Short conservative answers often repeat the source verbatim. The model does not independently verify flood conditions. Counts remain deterministic. Quota exhaustion or errors leave the cited report answer available. No metered LLM API, billing upgrade or paid fallback is configured.
+
+### Measurements on release 6e5f9d1
+
+The production website returned six cited model answers using the existing private authority practice session and synthetic location reports. The app measured submission through the checked model response, rounded to 0.1 s. The first request followed package and authorization checks that did not load the model but could warm the HTTP runtime.
+
+| Location | Source | Generated answer time |
+|---|---|---:|
+| Sion | #33 | 2.4 s |
+| Kurla West | #34 | 1.5 s |
+| Chembur | #27 | 1.4 s |
+| Dadar | #35 | 1.1 s |
+| Mahim | #29 | 1.1 s |
+| Bandra East | #26 | 1.0 s |
+
+This is a smoke test on a loaded dashboard, not a latency guarantee. The prior 27.642 s result included a browser download and used another fixture. Ambiguous searches may add up to 1.6 s before inference. Slow networks, cold infrastructure and retries can take longer.
+
+[Five independent Node processes](server-llm-results.json) measured 1089–1326 ms for first generation, median 1145 ms, including loading weights from local disk. Run `node evaluation/server-llm.mjs MODEL_DIRECTORY` from the repo root with model.onnx and tokenizer.json matching the hashes in frontend/fetch-copilot.mjs. The benchmark excludes network and server scheduling. Production uses the existing Vercel build to stage those files outside the public assets.
+
+## Earlier browser-only response
 
 Open **Ask BlueSignal** and submit a question. The current feed supplies a cited report answer with counts, locations and source text. Clear local matches skip model downloads and network calls. Ambiguous topics use the LangChain vector lookup with a 1.6 s budget and fall back to available matches. Source text reflects citizen claims. Review verification status before acting.
 

@@ -93,6 +93,9 @@ export default function ReportChat({rows,demo,open,updated,status}){
         </div>
         {turn.lines && <div className="copilot-answer">
           <strong>AI answer · SmolLM2 · {turn.local?'Device':'Server'} · {(turn.elapsed/1000).toFixed(1)} s</strong>
+          {!turn.local && turn.lines[0]?.tokens>0 && <small>
+            {turn.lines[0].first?'First generation on this server':'Model already loaded'} · {turn.lines[0].tokens} tokens generated including retries
+          </small>}
           {turn.lines.map(({index,text})=>{
             const s=turn.sources[index]
             return <p key={index}>{text}{' '}
