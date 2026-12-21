@@ -6,6 +6,21 @@ On the deployed authority dashboard, expand Ask BlueSignal and enable Add an AI 
 
 SmolLM2 135M Instruct runs fresh greedy decoding in ONNX Runtime with a KV cache for the current request only. The model and tokenizer are pinned and checksum-verified during deployment. The server checks the Ed25519 session, rejects busy requests and checks generated words against the selected source. The client repeats those checks and binds the citation. A failed check can trigger a single generation retry. Short conservative answers often repeat the source verbatim. The model does not independently verify flood conditions. Counts remain deterministic. Quota exhaustion or errors leave the cited report answer available. No metered LLM API, billing upgrade or paid fallback is configured.
 
+### 30-minute idle check on release bd413a1
+
+On 21 December 2026 the test left Copilot alone from 19:13:38 UTC until 19:43:38.028 UTC. Two disposable regular accounts used the production citizen and authority portals in isolated Chrome contexts. The citizen submitted two labeled test reports with an example photo and simulated GPS. Both appeared live and both PostgreSQL analysis jobs finished. The browser made no preliminary requests to the inference endpoint. The first model response confirmed a fresh model instance. This does not establish the absence of unrelated traffic across the entire deployment.
+
+| Question | Source | Model state | Tokens | Server generation | Submit to rendered AI answer |
+|---|---|---|---:|---:|---:|
+| Hospital rooms are flooded | #34 | First generation | 10 | 1795 ms | 2724 ms |
+| Clogged drains at the bazaar | #35 | Loaded | 12 | 1246 ms | 1330 ms |
+
+The browser timer started immediately before pressing Enter and stopped when the generated answer became visible. It excludes login, feed loading, citizen submission and the subsequent click on the source. The test checked the returned model text against the displayed answer, then opened the citation and compared the report ID, description and coordinates to the submitted data. Both passed. The two temporary accounts and related records were removed and a follow-up query found no remaining test data. The source IDs above are historical.
+
+This was one cold run and one follow-up. Both met the three-second target. It is not a fleet-wide performance estimate. No runtime changes were needed.
+
+For an explicitly authorized repeat, use [the browser check](../frontend/checks/idle-copilot.cjs) with playwright-core and Chrome. Supply QA_ORIGIN, QA_IDLE_START (UTC), QA_PHOTOS, QA_PREFIX and QAKEY privately. Provision separate citizen and authority test users and arrange cleanup beforehand. QA_SUBMIT=two enables writes. Without that setting the check expects existing fixtures. The script waits until the specified start plus 30 minutes and does not remove database records.
+
 ### Measurements on release 6e5f9d1
 
 The production website returned six cited model answers using the existing private authority practice session and synthetic location reports. The app measured submission through the checked model response, rounded to 0.1 s. The first request followed package and authorization checks that did not load the model but could warm the HTTP runtime.
