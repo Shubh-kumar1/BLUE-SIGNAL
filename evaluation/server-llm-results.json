@@ -1,0 +1,72 @@
+[
+  {
+    "cold": {
+      "text": "Water has entered the emergency ward at the hospital.",
+      "tokens": 10,
+      "first": true,
+      "ms": 1326
+    },
+    "warm": {
+      "text": "The heavy rainfall has blocked the drains in the vegetable market.",
+      "tokens": 22,
+      "first": false,
+      "ms": 1210
+    }
+  },
+  {
+    "cold": {
+      "text": "Water has entered the emergency ward at the hospital.",
+      "tokens": 10,
+      "first": true,
+      "ms": 1172
+    },
+    "warm": {
+      "text": "The heavy rainfall has blocked the drains in the vegetable market.",
+      "tokens": 22,
+      "first": false,
+      "ms": 1092
+    }
+  },
+  {
+    "cold": {
+      "text": "Water has entered the emergency ward at the hospital.",
+      "tokens": 10,
+      "first": true,
+      "ms": 1145
+    },
+    "warm": {
+      "text": "The heavy rainfall has blocked the drains in the vegetable market.",
+      "tokens": 22,
+      "first": false,
+      "ms": 1133
+    }
+  },
+  {
+    "cold": {
+      "text": "Water has entered the emergency ward at the hospital.",
+      "tokens": 10,
+      "first": true,
+      "ms": 1102
+    },
+    "warm": {
+      "text": "The heavy rainfall has blocked the drains in the vegetable market.",
+      "tokens": 22,
+      "first": false,
+      "ms": 1113
+    }
+  },
+  {
+    "cold": {
+      "text": "Water has entered the emergency ward at the hospital.",
+      "tokens": 10,
+      "first": true,
+      "ms": 1089
+    },
+    "warm": {
+      "text": "The heavy rainfall has blocked the drains in the vegetable market.",
+      "tokens": 22,
+      "first": false,
+      "ms": 1084
+    }
+  }
+]

@@ -1,10 +1,11 @@
 import {createPublicKey,verify} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {readFileSync,statSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {Tokenizer} from '@huggingface/tokenizers'
 import {messages,grounded,risky,evidence} from '../src/utils/copilot.js'
 
-const root=join(process.cwd(),'api')
+const root=fileURLToPath(new URL('.',import.meta.url))
 const key=createPublicKey(readFileSync(join(root,'login-public.pem')))
 export function authority(token,publicKey=key){
   const parts=token.split('.')
@@ -56,6 +57,13 @@ export async function generate(question,item,dir=join(root,'weights')){
 
 export default async function handler(req,res){
   res.setHeader('Cache-Control','private, no-store')
+  if(req.method==='HEAD'){
+    try{
+      const ok=statSync(join(root,'weights','model.onnx')).size===137147981 &&
+        statSync(join(root,'weights','tokenizer.json')).size===2104556
+      return res.status(ok?204:503).end()
+    }catch{return res.status(503).end()}
+  }
   if(req.method!=='POST')return res.status(405).end()
   let allowed=false
   try{
