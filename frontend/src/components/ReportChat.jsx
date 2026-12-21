@@ -1,3 +1,4 @@
+import {serverSummary} from '../utils/serverSummary'
 import {fastAnswer} from '../utils/fastAnswer'
 import React,{useState,useRef,useEffect} from 'react'
 import {practiceSearch,api} from './Intelligence'
@@ -10,6 +11,7 @@ export default function ReportChat({rows,demo,open,updated,status}){
   const [progress,setProgress]=useState('')
   const [refining,setRefining]=useState(false)
   const [enabled,setEnabled]=useState(false)
+  const [local,setLocal]=useState(!import.meta.env.PROD || location.origin!=='https://blue-signal.vercel.app')
   const [session]=useState(createSession)
   const request=useRef()
   const busy=!!progress && !refining
@@ -45,10 +47,12 @@ export default function ReportChat({rows,demo,open,updated,status}){
       setRefining(true)
       const patch=changes=>setHistory(h=>h.map((entry,i)=>i===h.length-1?{...entry,...changes}:entry))
       try{
-        const lines=await session.generate(question,result.sources,signal,setProgress)
-        if(!signal.aborted)patch(lines.length?{lines,elapsed:Math.round(performance.now()-start)}:{notice:'No generated answer passed the source checks. Review the original reports below.'})
+        setProgress('Generating with SmolLM2…')
+        const lines=local?await session.generate(question,result.sources,signal,setProgress)
+          :await serverSummary(question,result.sources,demo?sessionStorage.getItem('practice-authority'):localStorage.getItem('token'),signal)
+        if(!signal.aborted)patch(lines.length?{lines,local,elapsed:Math.round(performance.now()-start)}:{notice:'No generated answer passed the source checks. Review the original reports below.'})
       }catch{
-        if(!signal.aborted)patch({notice:'Local AI unavailable. Showing the report evidence instead.'})
+        if(!signal.aborted)patch({notice:local?'Local AI unavailable.':'Server AI unavailable. You can select on-device mode and retry.'})
       }
     }catch{
       if(!signal.aborted)setHistory(h=>[...h.slice(-4),{...turn,message:'Search unavailable. Try a status count or a location in the feed.',sources:[]}])
@@ -68,9 +72,16 @@ export default function ReportChat({rows,demo,open,updated,status}){
         }
       }}/>
       <span>Add an AI summary in the background
-        <small>Cited answers are ready without a model. Optional SmolLM2 downloads about 140 MB on first use and can take longer. Verify AI summaries against the sources.</small>
+        <small>{local?'On-device SmolLM2 downloads about 140 MB on first use.':'BlueSignal processes your question and one report excerpt on its server. No model download.'} Check the summary against its source.</small>
       </span>
     </label>
+    {enabled && <label className="copilot-mode">
+      <input type="checkbox" checked={local} disabled={!!progress} onChange={e=>{
+        session.release()
+        setLocal(e.target.checked)
+      }}/>
+      <span>Use on-device generation only <small>Keeps generation in this browser. First use can take longer.</small></span>
+    </label>}
     <CopilotEvaluation history={history}/>
     <div aria-live="polite" className="turns">
       {history.map((turn,i)=><article key={i}>
@@ -81,7 +92,7 @@ export default function ReportChat({rows,demo,open,updated,status}){
           <p>{turn.message}</p>
         </div>
         {turn.lines && <div className="copilot-answer">
-          <strong>AI answer · SmolLM2 · {(turn.elapsed/1000).toFixed(1)} s</strong>
+          <strong>AI answer · SmolLM2 · {turn.local?'Device':'Server'} · {(turn.elapsed/1000).toFixed(1)} s</strong>
           {turn.lines.map(({index,text})=>{
             const s=turn.sources[index]
             return <p key={index}>{text}{' '}

@@ -40,7 +40,7 @@ async function run(){
     await reports.nth(1).waitFor()
     const chat=a.locator('.report-chat')
     await chat.locator('summary').first().click()
-    await chat.locator('input[type=checkbox]').check()
+    await chat.locator('input[type=checkbox]').first().check()
     const panel=chat.locator('.cp-eval')
     await panel.locator('summary').click()
     await panel.getByText('Precision',{exact:true}).waitFor()

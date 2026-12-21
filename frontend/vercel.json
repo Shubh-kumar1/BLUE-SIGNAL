@@ -1,9 +1,10 @@
 {
   "buildCommand": "node fetch-copilot.mjs && npm run build",
+  "regions": ["bom1"],
   "functions": {
-    "api/copilot.py": {
-      "includeFiles": "api/{weights/**,login-public.pem}",
-      "excludeFiles": "{node_modules/**,dist/**,checks/**,public/**,src/**,test/**}",
+    "api/copilot.mjs": {
+      "includeFiles": "{api/weights/**,api/login-public.pem,node_modules/onnxruntime-node/bin/napi-v3/linux/x64/*.node,node_modules/onnxruntime-node/bin/napi-v3/linux/x64/libonnxruntime.so.1}",
+      "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v3/{win32/**,darwin/**,linux/arm64/**,linux/x64/*cuda*,linux/x64/*tensorrt*,linux/x64/libonnxruntime.so.1.21.0}",
       "maxDuration": 15
     }
   },

@@ -11,12 +11,14 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
     "@huggingface/transformers": "^3.8.1",
     "@langchain/core": "^1.5.6",
     "axios": "^1.6.2",
     "framer-motion": "^12.23.24",
     "leaflet": "^1.9.4",
     "maplibre-gl": "^5.10.0",
+    "onnxruntime-node": "1.21.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-leaflet": "^4.2.1",
