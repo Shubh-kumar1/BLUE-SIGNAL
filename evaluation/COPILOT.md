@@ -1,10 +1,26 @@
 # Authority Copilot
 
+## First response
+
+Open **Ask BlueSignal** and submit a question. The current feed supplies a cited report answer with counts, locations and source text. Clear local matches skip model downloads and network calls. Ambiguous topics use the LangChain vector lookup with a 1.6 s budget and fall back to available matches. Source text reflects citizen claims. Review verification status before acting.
+
+**Add an AI summary in the background** runs SmolLM2 separately. New questions cancel pending work. The initial answer uses extraction and counts, while only the optional summary uses the generative model.
+
+### Speed checks
+
+* [Chrome measurements](fast-browser.json) cover two synthetic photo-report descriptions in six fresh contexts with the dashboard component already loaded. Submission to first cited answer took 35–52 ms for the hospital question and 14–33 ms for the drain question. With AI enabled in the sixth run, the complete cited answer took 47 ms and the additional first generation took 27.642 s from submission. The second generation took 3.383 s. All twelve answers linked to the intended evidence. The test exercised the isolated production-built React component, excluding login, initial feed loading and deployment network latency.
+* [Multilingual results](fast-answer-results.json) cover the same 45 tuning queries. The correct first source appeared in 44 cases both with locally precomputed vector results and with lookup deliberately stalled. One safety request was refused. Only two questions needed vector lookup. Worst stalled query time was 1.612 s rounded up, including the timeout. This measures the answer function on a small feed, without browser rendering. It is not an independent estimate of production accuracy.
+* The previous 38.628 s measurement below was a live first **generation**. Previous previews appeared in milliseconds. The new first answer includes the report summary and citations, with AI generation outside the blocking path. These different measurements do not establish a sub-three-second cold LLM.
+
+Run `node evaluation/fast-answer.mjs PYTHON_EXECUTABLE` with the retrieval environment below. From frontend, run `node checks/fast-chat.cjs` with Chrome, playwright-core on NODE_PATH and TEMP/TMP pointing to a dedicated local scratch directory. The final run downloads the public model and writes fast-browser.json in TEMP.
+
+## Phase 2 archive
+
 Open **Ask BlueSignal** on the authority dashboard. Expand **Copilot evaluation** to compare the benchmark with the previous release. The current session shows search time, generated answers and helpfulness votes for up to five turns. These are local to that chat. No questions or votes are sent to an analytics service.
 
 Enable **Generate answers with SmolLM2** for optional on-device inference. Allow about 140 MB on first use or when browser caching fails. Search previews can appear before the download. A new question cancels outstanding generation. The session releases the worker after two idle minutes.
 
-## Phase 2 comparison
+### Phase 2 comparison
 
 | Metric | Phase 1 | Phase 2 |
 |---|---:|---:|

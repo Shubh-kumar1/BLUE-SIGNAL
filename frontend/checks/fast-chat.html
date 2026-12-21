@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><title>Copilot isolated browser benchmark</title>
+<body><main class="ops"></main>
+<script type="module">
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import ReportChat from '../src/components/ReportChat.jsx'
+const rows=['Water has entered the emergency ward at the hospital.','Heavy rainfall has blocked the drains in the vegetable market.'].map((text,i)=>({
+ id:i+1,description:'COPILOT QA — '+text,location_name:'COPILOT QA '+(i+1),created_at:new Date().toISOString()
+}))
+createRoot(document.querySelector('main')).render(React.createElement(ReportChat,{
+  rows,updated:new Date(),status:'Synthetic',open:r=>document.title='Opened '+r.id
+}))
+</script></body></html>

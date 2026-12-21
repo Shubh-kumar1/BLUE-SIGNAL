@@ -1,3 +1,4 @@
+import {fastAnswer} from '../utils/fastAnswer'
 import React,{useState,useRef,useEffect} from 'react'
 import {practiceSearch,api} from './Intelligence'
 import CopilotEvaluation from './CopilotEvaluation'
@@ -7,11 +8,11 @@ export default function ReportChat({rows,demo,open,updated,status}){
   const [draft,setDraft]=useState('')
   const [history,setHistory]=useState([])
   const [progress,setProgress]=useState('')
-  const [preview,setPreview]=useState(null)
+  const [refining,setRefining]=useState(false)
   const [enabled,setEnabled]=useState(false)
   const [session]=useState(createSession)
   const request=useRef()
-  const busy=!!progress
+  const busy=!!progress && !refining
   useEffect(()=>()=>{request.current?.abort();session.release()},[session])
   function visit(s){
     const row=rows?.find(r=>r.id===s.id)
@@ -23,7 +24,7 @@ export default function ReportChat({rows,demo,open,updated,status}){
     const question=value.trim()
     if(!question || !rows)return
     request.current?.abort()
-    setPreview(null)
+    setRefining(false)
     const start=performance.now()
     const controller=request.current=new AbortController()
     const {signal}=controller
@@ -32,21 +33,16 @@ export default function ReportChat({rows,demo,open,updated,status}){
     const last=history.at(-1)
     const turn={question,stamp:updated?.toLocaleTimeString(),status}
     try{
-      const {answer}=await import('../utils/reportChat')
-      const result=await answer({question,rows,previous:last?.sources.map(s=>s.id),
-        preview:row=>{if(!signal.aborted)setPreview(row)},
-        lookup:async q=>{
-          const timeout=AbortSignal.any([signal,AbortSignal.timeout(4000)])
-          if(!demo)return (await api('/semantic',timeout,q)).matches
-          return Promise.race([practiceSearch(q,rows),new Promise((_,reject)=>
-            timeout.addEventListener('abort',()=>reject(timeout.reason),{once:true}))])
-        }})
+      const result=await fastAnswer({question,rows,previous:last?.sources.map(s=>s.id),
+        lookup:async (q,timeout)=>demo?practiceSearch(q,rows,timeout):(await api('/semantic',timeout,q)).matches
+      },signal)
       if(signal.aborted)return
-      setPreview(null)
+      setRefining(false)
       turn.ms=Math.round(performance.now()-start)
       const run=enabled && result.sources.length>0 && !/\b(how many|count|total)\b/i.test(question)
       setHistory(h=>[...h.slice(-4),{...turn,...result}])
       if(!run)return
+      setRefining(true)
       const patch=changes=>setHistory(h=>h.map((entry,i)=>i===h.length-1?{...entry,...changes}:entry))
       try{
         const lines=await session.generate(question,result.sources,signal,setProgress)
@@ -57,7 +53,7 @@ export default function ReportChat({rows,demo,open,updated,status}){
     }catch{
       if(!signal.aborted)setHistory(h=>[...h.slice(-4),{...turn,message:'Search unavailable. Try a status count or a location in the feed.',sources:[]}])
     }finally{
-      if(request.current===controller){request.current=null;setPreview(null);setProgress('')}
+      if(request.current===controller){request.current=null;setRefining(false);setProgress('')}
     }
   }
   return <details className="intel report-chat">
@@ -66,10 +62,13 @@ export default function ReportChat({rows,demo,open,updated,status}){
     <label className="copilot-mode">
       <input type="checkbox" checked={enabled} disabled={busy} onChange={e=>{
         setEnabled(e.target.checked)
-        if(!e.target.checked)session.release()
+        if(!e.target.checked){
+          request.current?.abort()
+          session.release()
+        }
       }}/>
-      <span>Generate answers with SmolLM2
-        <small>On this device · About 140 MB on first use. May download again if uncached. Counts come directly from the feed. AI summaries may be wrong.</small>
+      <span>Add an AI summary in the background
+        <small>Cited answers are ready without a model. Optional SmolLM2 downloads about 140 MB on first use and can take longer. Verify AI summaries against the sources.</small>
       </span>
     </label>
     <CopilotEvaluation history={history}/>
@@ -77,7 +76,10 @@ export default function ReportChat({rows,demo,open,updated,status}){
       {history.map((turn,i)=><article key={i}>
         <b>{turn.question}</b>
         <small>{turn.status} · Feed updated {turn.stamp}{turn.searchMode && ' · '+turn.searchMode}</small>
-        <p>{turn.lines?turn.overview:turn.message}</p>
+        <div className="cp-direct">
+          {turn.sources.length>0 && <strong>Report answer · {turn.ms} ms</strong>}
+          <p>{turn.message}</p>
+        </div>
         {turn.lines && <div className="copilot-answer">
           <strong>AI answer · SmolLM2 · {(turn.elapsed/1000).toFixed(1)} s</strong>
           {turn.lines.map(({index,text})=>{
@@ -105,21 +107,17 @@ export default function ReportChat({rows,demo,open,updated,status}){
           })}</div>
         </details>}
       </article>)}
-      {preview && <div className="cp-preview"><strong>Local match · Checking relevance</strong>
-        <p>{(preview.description||preview.title||'').slice(0,220)}</p>
-        <button type="button" onClick={()=>visit(preview)}>Open #{preview.id} · {preview.location_name || 'Unnamed location'}</button>
-      </div>}
-      {busy && <p role="status">{progress} <button type="button" onClick={()=>{
+      {progress && <p role="status">{refining?'Optional AI summary · ':''}{progress} <button type="button" onClick={()=>{
         request.current?.abort()
         request.current=null
-        setPreview(null)
+        setRefining(false)
         setProgress('')
       }}>Stop</button></p>}
     </div>
     <div className="prompts">
       {['How many reports are verified?','Show high urgency reports','Where is water entering homes?','Reports in the last 6 hours'].map(q=>
         <button key={q} disabled={busy || !rows} onClick={()=>ask(q)}>{q}</button>)}
-      {!!history.length && <button disabled={busy} onClick={()=>setHistory([])}>Clear chat</button>}
+      {!!history.length && <button disabled={busy} onClick={()=>{request.current?.abort();setHistory([])}}>Clear chat</button>}
     </div>
     <form onSubmit={e=>{e.preventDefault();ask(draft)}}>
       <input aria-label="Ask BlueSignal" placeholder="Ask about a place, incident or report status" maxLength={240}

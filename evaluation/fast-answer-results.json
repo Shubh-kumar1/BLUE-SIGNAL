@@ -1,0 +1,832 @@
+{
+  "available": {
+    "summary": {
+      "first": 44,
+      "cited": 44,
+      "semantic": 2,
+      "medianMs": 0.07,
+      "p95Ms": 0.2,
+      "maxMs": 1.35
+    },
+    "cases": [
+      {
+        "question": "Cars cannot pass beneath the train bridge",
+        "target": 0,
+        "sources": [
+          0
+        ],
+        "semantic": false,
+        "ms": 0.2
+      },
+      {
+        "question": "रेलवे पुल के नीचे पानी भरा है",
+        "target": 0,
+        "sources": [
+          0
+        ],
+        "semantic": false,
+        "ms": 0.1
+      },
+      {
+        "question": "rail ke neeche subway mein paani hai",
+        "target": 0,
+        "sources": [
+          0
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "Houses flooded by an overflowing river",
+        "target": 1,
+        "sources": [
+          1
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "नदी का पानी घरों में घुस गया",
+        "target": 1,
+        "sources": [
+          1
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "nadi ka pani ghar mein aa gaya",
+        "target": 1,
+        "sources": [
+          1
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Clogged drains at the bazaar",
+        "target": 2,
+        "sources": [
+          2
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "बाजार में नालियां बंद हैं",
+        "target": 2,
+        "sources": [
+          2
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "bazaar mein naali block hai",
+        "target": 2,
+        "sources": [
+          2
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Ocean waves covering the waterfront",
+        "target": 3,
+        "sources": [
+          3
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "समुद्र का पानी तट पर चढ़ा",
+        "target": 3,
+        "sources": [
+          3
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "samundar ka pani beach pe aa gaya",
+        "target": 3,
+        "sources": [
+          3
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "Hospital rooms are flooded",
+        "target": 4,
+        "sources": [
+          4
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "अस्पताल के वार्ड में पानी है",
+        "target": 4,
+        "sources": [
+          4
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "hospital ke andar paani ghus gaya",
+        "target": 4,
+        "sources": [
+          4
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Pupils stranded in flooded classrooms",
+        "target": 5,
+        "sources": [
+          5
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "स्कूल में बच्चे फंसे हैं",
+        "target": 5,
+        "sources": [
+          5
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "school ke bacche fase hain",
+        "target": 5,
+        "sources": [
+          5
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Basement parking filled with water",
+        "target": 6,
+        "sources": [
+          6
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "बेसमेंट में गाड़ियां डूब गईं",
+        "target": 6,
+        "sources": [
+          6
+        ],
+        "semantic": true,
+        "ms": 1.35
+      },
+      {
+        "question": "parking mein gaadi doob gayi",
+        "target": 6,
+        "sources": [
+          6
+        ],
+        "semantic": true,
+        "ms": 0.74
+      },
+      {
+        "question": "Live wires down in standing water",
+        "target": 7,
+        "sources": [
+          7
+        ],
+        "semantic": false,
+        "ms": 0.13
+      },
+      {
+        "question": "बिजली का तार पानी में गिरा",
+        "target": 7,
+        "sources": [
+          7
+        ],
+        "semantic": false,
+        "ms": 0.13
+      },
+      {
+        "question": "bijli ka taar paani mein gira",
+        "target": 7,
+        "sources": [
+          7
+        ],
+        "semantic": false,
+        "ms": 0.09
+      },
+      {
+        "question": "Road destroyed by a landslip",
+        "target": 8,
+        "sources": [
+          8
+        ],
+        "semantic": false,
+        "ms": 0.08
+      },
+      {
+        "question": "भूस्खलन से सड़क टूट गई",
+        "target": 8,
+        "sources": [
+          8
+        ],
+        "semantic": false,
+        "ms": 0.09
+      },
+      {
+        "question": "landslide se road toot gayi",
+        "target": 8,
+        "sources": [
+          8
+        ],
+        "semantic": false,
+        "ms": 0.1
+      },
+      {
+        "question": "Shelter short of meals and clean water",
+        "target": 9,
+        "sources": [
+          9
+        ],
+        "semantic": false,
+        "ms": 0.08
+      },
+      {
+        "question": "राहत शिविर में खाने की कमी है",
+        "target": 9,
+        "sources": [
+          9
+        ],
+        "semantic": false,
+        "ms": 0.09
+      },
+      {
+        "question": "camp me khana aur peene ka pani chahiye",
+        "target": 9,
+        "sources": [
+          9
+        ],
+        "semantic": false,
+        "ms": 0.09
+      },
+      {
+        "question": "Fields submerged and harvest ruined",
+        "target": 10,
+        "sources": [
+          10
+        ],
+        "semantic": false,
+        "ms": 0.08
+      },
+      {
+        "question": "बाढ़ में फसल बर्बाद हो गई",
+        "target": 10,
+        "sources": [
+          10
+        ],
+        "semantic": false,
+        "ms": 0.09
+      },
+      {
+        "question": "khet me fasal kharab ho gayi",
+        "target": 10,
+        "sources": [
+          10
+        ],
+        "semantic": false,
+        "ms": 0.08
+      },
+      {
+        "question": "Rail services suspended by flooding",
+        "target": 11,
+        "sources": [
+          11
+        ],
+        "semantic": false,
+        "ms": 0.13
+      },
+      {
+        "question": "पटरी डूबने से ट्रेनें बंद हैं",
+        "target": 11,
+        "sources": [
+          11
+        ],
+        "semantic": false,
+        "ms": 0.13
+      },
+      {
+        "question": "train cancel track par pani hai",
+        "target": 11,
+        "sources": [
+          11
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "Crossing open again after water went down",
+        "target": 12,
+        "sources": [
+          12
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "पानी उतर गया पुल खुला है",
+        "target": 12,
+        "sources": [
+          12
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "pani kam hua bridge khul gaya",
+        "target": 12,
+        "sources": [
+          12
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "Tap water mixed with waste",
+        "target": 13,
+        "sources": [
+          13
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "नल से गंदा पानी आ रहा है",
+        "target": 13,
+        "sources": [
+          13
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "nal ka pani ganda hai",
+        "target": 13,
+        "sources": [
+          13
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "Need boats to evacuate residents from roofs",
+        "target": 14,
+        "sources": [],
+        "semantic": false,
+        "ms": 0.02
+      },
+      {
+        "question": "छत पर फंसे लोगों को नाव चाहिए",
+        "target": 14,
+        "sources": [
+          14
+        ],
+        "semantic": false,
+        "ms": 0.08
+      },
+      {
+        "question": "chhat par log fase boat bhejo",
+        "target": 14,
+        "sources": [
+          14
+        ],
+        "semantic": false,
+        "ms": 0.07
+      }
+    ]
+  },
+  "stalled": {
+    "summary": {
+      "first": 44,
+      "cited": 44,
+      "semantic": 2,
+      "medianMs": 0.05,
+      "p95Ms": 0.28,
+      "maxMs": 1611.11
+    },
+    "cases": [
+      {
+        "question": "Cars cannot pass beneath the train bridge",
+        "target": 0,
+        "sources": [
+          0
+        ],
+        "semantic": false,
+        "ms": 0.1
+      },
+      {
+        "question": "रेलवे पुल के नीचे पानी भरा है",
+        "target": 0,
+        "sources": [
+          0
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "rail ke neeche subway mein paani hai",
+        "target": 0,
+        "sources": [
+          0
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "Houses flooded by an overflowing river",
+        "target": 1,
+        "sources": [
+          1
+        ],
+        "semantic": false,
+        "ms": 0.08
+      },
+      {
+        "question": "नदी का पानी घरों में घुस गया",
+        "target": 1,
+        "sources": [
+          1
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "nadi ka pani ghar mein aa gaya",
+        "target": 1,
+        "sources": [
+          1
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "Clogged drains at the bazaar",
+        "target": 2,
+        "sources": [
+          2
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "बाजार में नालियां बंद हैं",
+        "target": 2,
+        "sources": [
+          2
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "bazaar mein naali block hai",
+        "target": 2,
+        "sources": [
+          2
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Ocean waves covering the waterfront",
+        "target": 3,
+        "sources": [
+          3
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "समुद्र का पानी तट पर चढ़ा",
+        "target": 3,
+        "sources": [
+          3
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "samundar ka pani beach pe aa gaya",
+        "target": 3,
+        "sources": [
+          3
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "Hospital rooms are flooded",
+        "target": 4,
+        "sources": [
+          4
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "अस्पताल के वार्ड में पानी है",
+        "target": 4,
+        "sources": [
+          4
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "hospital ke andar paani ghus gaya",
+        "target": 4,
+        "sources": [
+          4
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "Pupils stranded in flooded classrooms",
+        "target": 5,
+        "sources": [
+          5
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "स्कूल में बच्चे फंसे हैं",
+        "target": 5,
+        "sources": [
+          5
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "school ke bacche fase hain",
+        "target": 5,
+        "sources": [
+          5
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "Basement parking filled with water",
+        "target": 6,
+        "sources": [
+          6
+        ],
+        "semantic": false,
+        "ms": 0.04
+      },
+      {
+        "question": "बेसमेंट में गाड़ियां डूब गईं",
+        "target": 6,
+        "sources": [
+          6
+        ],
+        "semantic": true,
+        "ms": 1611.11
+      },
+      {
+        "question": "parking mein gaadi doob gayi",
+        "target": 6,
+        "sources": [
+          6
+        ],
+        "semantic": true,
+        "ms": 1607.75
+      },
+      {
+        "question": "Live wires down in standing water",
+        "target": 7,
+        "sources": [
+          7
+        ],
+        "semantic": false,
+        "ms": 0.27
+      },
+      {
+        "question": "बिजली का तार पानी में गिरा",
+        "target": 7,
+        "sources": [
+          7
+        ],
+        "semantic": false,
+        "ms": 0.28
+      },
+      {
+        "question": "bijli ka taar paani mein gira",
+        "target": 7,
+        "sources": [
+          7
+        ],
+        "semantic": false,
+        "ms": 0.22
+      },
+      {
+        "question": "Road destroyed by a landslip",
+        "target": 8,
+        "sources": [
+          8
+        ],
+        "semantic": false,
+        "ms": 0.15
+      },
+      {
+        "question": "भूस्खलन से सड़क टूट गई",
+        "target": 8,
+        "sources": [
+          8
+        ],
+        "semantic": false,
+        "ms": 0.18
+      },
+      {
+        "question": "landslide se road toot gayi",
+        "target": 8,
+        "sources": [
+          8
+        ],
+        "semantic": false,
+        "ms": 0.1
+      },
+      {
+        "question": "Shelter short of meals and clean water",
+        "target": 9,
+        "sources": [
+          9
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "राहत शिविर में खाने की कमी है",
+        "target": 9,
+        "sources": [
+          9
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "camp me khana aur peene ka pani chahiye",
+        "target": 9,
+        "sources": [
+          9
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "Fields submerged and harvest ruined",
+        "target": 10,
+        "sources": [
+          10
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "बाढ़ में फसल बर्बाद हो गई",
+        "target": 10,
+        "sources": [
+          10
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "khet me fasal kharab ho gayi",
+        "target": 10,
+        "sources": [
+          10
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Rail services suspended by flooding",
+        "target": 11,
+        "sources": [
+          11
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "पटरी डूबने से ट्रेनें बंद हैं",
+        "target": 11,
+        "sources": [
+          11
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "train cancel track par pani hai",
+        "target": 11,
+        "sources": [
+          11
+        ],
+        "semantic": false,
+        "ms": 0.07
+      },
+      {
+        "question": "Crossing open again after water went down",
+        "target": 12,
+        "sources": [
+          12
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "पानी उतर गया पुल खुला है",
+        "target": 12,
+        "sources": [
+          12
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "pani kam hua bridge khul gaya",
+        "target": 12,
+        "sources": [
+          12
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Tap water mixed with waste",
+        "target": 13,
+        "sources": [
+          13
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "नल से गंदा पानी आ रहा है",
+        "target": 13,
+        "sources": [
+          13
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "nal ka pani ganda hai",
+        "target": 13,
+        "sources": [
+          13
+        ],
+        "semantic": false,
+        "ms": 0.05
+      },
+      {
+        "question": "Need boats to evacuate residents from roofs",
+        "target": 14,
+        "sources": [],
+        "semantic": false,
+        "ms": 0.02
+      },
+      {
+        "question": "छत पर फंसे लोगों को नाव चाहिए",
+        "target": 14,
+        "sources": [
+          14
+        ],
+        "semantic": false,
+        "ms": 0.06
+      },
+      {
+        "question": "chhat par log fase boat bhejo",
+        "target": 14,
+        "sources": [
+          14
+        ],
+        "semantic": false,
+        "ms": 0.05
+      }
+    ]
+  }
+}

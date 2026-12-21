@@ -63,3 +63,26 @@ test('Local concept fallback handles new Hindi queries without vectors',async()=
   assert.equal(result.searchMode,'Local concepts')
   assert.deepEqual(result.sources.map(s=>s.id),[8])
 })
+import {fastAnswer} from '../src/utils/fastAnswer.js'
+test('A unique local answer includes the original source without calling the network',async()=>{
+  let calls=0
+  const r=await fastAnswer({question:'Hospital rooms flooded',rows,lookup:()=>calls++},new AbortController().signal)
+  assert.equal(calls,0)
+  assert.equal(r.sources[0].id,8)
+  assert.ok(r.message.includes(rows[0].description))
+})
+test('Timed out semantic request leaves the source-filtered report answer intact',async()=>{
+  const input={question:'Hospital flooded',rows:[...rows,{id:10,description:'Hospital submerged'}],
+    lookup:async()=>new Promise(()=>{})}
+  const r=await fastAnswer(input,new AbortController().signal,20)
+  assert.deepEqual(r.sources.map(s=>s.id),[8,10])
+})
+test('Fast path still uses semantic matches for unfamiliar terms',async()=>{
+  const r=await fastAnswer({question:'medical centre',rows,lookup:async()=>[{id:9,similarity:.1},{id:8,similarity:.8}]},new AbortController().signal)
+  assert.deepEqual(r.sources.map(s=>s.id),[8])
+})
+test('A cancelled chat cannot publish a stale answer',async()=>{
+  const c=new AbortController()
+  c.abort()
+  await assert.rejects(fastAnswer({question:'hospital',rows},c.signal),{name:'AbortError'})
+})

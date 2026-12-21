@@ -10,7 +10,8 @@ const body = r => [r.location_name,r.title!==r.description && r.title,r.descript
   s=>s && !['Pinned location','Flood report'].includes(s)).join('. ') || 'Flood report'
 
 let worker, release
-export function practiceSearch(query,rows) {
+export function practiceSearch(query,rows,signal) {
+  signal?.throwIfAborted()
   if (!rows.length) return Promise.resolve([])
   worker ??= new Worker(new URL('../search.worker.js',import.meta.url),{type:'module'})
   const current = worker
@@ -20,6 +21,7 @@ export function practiceSearch(query,rows) {
     const id=crypto.randomUUID()
     const finish = () => {
       clearTimeout(timer)
+      signal?.removeEventListener('abort',fail)
       current.removeEventListener('message',receive)
       current.removeEventListener('error',fail)
     }
@@ -31,6 +33,7 @@ export function practiceSearch(query,rows) {
       else resolve(data.matches)
     }
     const timer = setTimeout(fail,220000)
+    signal?.addEventListener('abort',fail,{once:true})
     current.addEventListener('message',receive)
     current.addEventListener('error',fail)
     current.postMessage({id,query,documents:rows.map(r=>[r.id,body(r)])})

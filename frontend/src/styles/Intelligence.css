@@ -46,3 +46,6 @@
 .ops .cp-rate{display:flex;align-items:center;gap:6px;font-size:14px}
 .ops .report-chat .cp-rate button[aria-pressed]{height:auto;min-height:0;padding:4px 10px;border-radius:16px;color:#254762;background:white;border:1px solid #c2d8e4}
 .ops .report-chat .cp-rate button[aria-pressed=true]{background:#075e58;color:white}
+
+.ops .cp-direct strong{color:#086774;font-size:14px}
+.ops .cp-direct p{line-height:1.55;overflow-wrap:anywhere}

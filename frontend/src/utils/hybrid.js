@@ -34,7 +34,9 @@ const groups = [
   'traffic jam जाम', 'pump pumps पंप', 'bus buses बस'
 ]
 const dictionary=new Map(groups.flatMap((group,i)=>group.split(' ').map(word=>[word,i])))
-const concepts=text=>new Set((text.toLowerCase().normalize().replace(/\brail(?:way)? services?\b/g,'railservice').match(/[\p{L}\p{M}]+/gu)||[])
+const concepts=text=>new Set((text.toLowerCase().normalize().replace(/\s+/g,' ')
+  .replace(/(?:under|beneath|below) (?:the )?(?:railway|rail|train) bridge|रेलवे पुल के नीचे|rail(?:way)? (?:pul )?ke neeche/g,'railway underpass')
+  .replace(/\brail(?:way)? services?\b/g,'railservice').match(/[\p{L}\p{M}]+/gu)||[])
   .map(word=>dictionary.get(word)).filter(id=>id!==undefined))
 
 export function rank(topic,rows,hits=[]){
