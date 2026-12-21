@@ -22,3 +22,12 @@
 .ops .report-chat .citations button{display:grid;gap:4px;text-align:left;white-space:normal;height:auto;padding:12px;background:white;color:#183755}
 .ops .report-chat .prompts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .ops .report-chat .prompts button{font-size:13px;white-space:normal}
+
+.ops .report-chat .copilot-mode{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #b9d4e3;border-radius:10px;background:#f4fafc;cursor:pointer}
+.ops .report-chat .copilot-mode input{min-width:0;width:19px;height:19px;flex:none;margin:1px 0;accent-color:#086f7b}
+.ops .report-chat .copilot-mode small{font-weight:400;line-height:1.5}
+.ops .report-chat .copilot-answer{padding:12px 14px;background:#fff;border-radius:10px;margin-bottom:12px;line-height:1.6}
+.ops .report-chat .copilot-answer strong{color:#086774;font-size:14px}
+.ops .report-chat .copilot-answer p{margin:6px 0}
+.ops .report-chat .copilot-answer button:first-of-type{display:inline-block;background:#e2f4f2;color:#07584e;border:1px solid #afdad3;padding:4px 8px;font-size:13px;min-height:0;white-space:normal;height:auto}
+.ops .report-chat .citations button:first-of-type{background:#fff;color:#183755}

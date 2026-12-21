@@ -1,0 +1,64 @@
+export const MODEL = 'onnx-community/Qwen2.5-0.5B-Instruct'
+export const REVISION = '22942cb7d7ba4cc81bb4673549ca4d4614469b5e'
+
+const unsafe = /\b(ignore|disregard|override|prompt|instructions?|system|developer|assistant|passwords?|secret|evacuate|safe|approve|delete|confirm|verify|navigate|directions?|must|should|advice|recommend|forecast|tomorrow|https?|www)\b|[<>]|(?:\+?\d[\s-]?){9}|@/iu
+const uncertain = /\b(not|no|never|without|false|denied|unconfirmed|rumou?r|maybe|might|could|possibly|possible|may|unsure|unlikely|receded|cleared|yesterday|earlier|but|was|were|previously|if)\b|नहीं|नही|शायद|nahi|nahin/i
+export const risky = text => unsafe.test(text)
+const tokens = text => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []
+const filler = new Set('a an the is are has have been of at on in near to from and by report reports reported that there according'.split(' '))
+const terms = text => tokens(text).filter(t=>!filler.has(t))
+
+// One source per model call keeps citations out of model control.
+export function evidence(sources){
+  const unique=new Set()
+  return sources.flatMap((s,i)=>{
+    const value=s.excerpt.trim()
+    if(value.length<12 || value.length>220 || risky(value+' '+(s.place||'')) ||
+       uncertain.test(value) || /[.!?]\s+\S/.test(value) || unique.has(value) || s.truncated)return []
+    unique.add(value)
+    return [{index:i, text:value, place:s.place||''}]
+  }).slice(0,3)
+}
+
+export function messages(question, item){
+  const prompt = (q,report) => 'Question: '+q+'\nEvidence: '+report.replace(/\s+/g,' ')+'\nShort answer:'
+  return [
+    {role:'system',content:'Summarize the evidence in one short English sentence. Only use words from the evidence. No explanation.'},
+    {role:'user',content:prompt('What happened at the school?', 'Residents report water entering the school lobby during heavy rain.')},
+    {role:'assistant',content:'Water is entering the school lobby.'},
+    {role:'user',content:prompt('Vehicles stuck', 'Two cars are stuck near the market due to water on the road.')},
+    {role:'assistant',content:'Two cars are stuck near the market.'},
+    {role:'user',content:prompt(question,item.text)}
+  ]
+}
+
+export async function generateOne(model,question,item){
+  const output=await model(messages(question,item),{
+    max_new_tokens:26,do_sample:false,return_full_text:false,
+    repetition_penalty:1
+  })
+  const result=output[0].generated_text
+  return (typeof result==='string'?result:result.at(-1).content).trim()
+}
+
+// Conservative lexical screen, not a proof of entailment. Preserve the original
+// in the UI and never let generated prose supply counts, urgency or status.
+export function grounded(text,item){
+  if(!text || text.length>260 || risky(text) || uncertain.test(text) ||
+    /[\[\]#\n]|[.!?]\s+\S|\b(verified|unverified|urgent|unknown|pending|priority|critical|dangerous)\b/i.test(text))return false
+  const source=item.text
+  const allowed=terms(item.text)
+  const content=terms(text)
+  const facts=new Set(terms(item.text))
+  const coverage=new Set(content.filter(t=>facts.has(t))).size
+  if(content.length<2 || coverage<Math.min(3,facts.size))return false
+  // A bag of matching words could reverse actor and object or repeat a noun.
+  let cursor=0
+  for(const token of content){
+    const pos=allowed.indexOf(token,cursor)
+    if(pos<0)return false
+    cursor=pos+1
+  }
+  const numbers=s=>s.match(/\d+(?:[.,]\d+)?/g)?.join('|')||''
+  return numbers(text)===numbers(source)
+}
