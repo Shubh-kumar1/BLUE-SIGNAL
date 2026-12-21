@@ -60,8 +60,10 @@ export default function useAuthorityFeed(demo) {
     const url = API_BASE_URL + '/api/auth/authority/hotspots'
     const controller = new AbortController()
     let stream, revision = 0, pending = false, live = false
+    let scoring = false
+    const hasJobs = data => data.some(row => ['queued','processing'].includes(row.analysis_status))
     async function refresh() {
-      if (pending || live) return
+      if (pending || (live && !scoring)) return
       pending = true
       const version = revision
       try {
@@ -71,8 +73,9 @@ export default function useAuthorityFeed(demo) {
         })
         if (!Array.isArray(data.hotspots)) throw new Error('Missing reports')
         if (version === revision && !controller.signal.aborted) {
+          scoring = hasJobs(data.hotspots)
           setRows(data.hotspots)
-          setStatus('Polling')
+          setStatus(live ? 'Live' : 'Polling')
           stamp()
         }
       } catch (err) {
@@ -88,8 +91,14 @@ export default function useAuthorityFeed(demo) {
       stream.onmessage = event => {
         try {
           const {type, data} = JSON.parse(event.data)
-          if (type === 'snapshot' && Array.isArray(data)) setRows(data)
-          else if (type === 'hotspot' && data?.id != null) setRows(old => updateReports(old || [], data))
+          if (type === 'snapshot' && Array.isArray(data)) {
+            scoring = hasJobs(data)
+            setRows(data)
+          }
+          else if (type === 'hotspot' && data?.id != null) {
+            scoring ||= hasJobs([data])
+            setRows(old => updateReports(old || [], data))
+          }
           else return
           revision++
           live = true

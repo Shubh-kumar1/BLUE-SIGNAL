@@ -6,10 +6,11 @@ async function run(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const origin=process.env.QA_ORIGIN
+    const fast=process.env.QA_FAST==='1'
     const sleep=process.env.QA_SLEEP==='1'
     const model=process.env.QA_MODEL==='1'
-    const cold=sleep || model || process.env.QA_COLD==='1'
-    const marker=sleep?'SLEEP QA':model?'MODEL QA':cold?'COLD QA':'LANGGRAPH QA'
+    const cold=fast || sleep || model || process.env.QA_COLD==='1'
+    const marker=fast?'FAST QA':sleep?'SLEEP QA':model?'MODEL QA':cold?'COLD QA':'LANGGRAPH QA'
     const render='https://bluesignal-postgres-api.onrender.com/**'
     const pages={}
     for(const role of ['authority','citizen']){
@@ -21,7 +22,7 @@ async function run(){
       })
       page.setDefaultTimeout(90000)
       await page.goto(origin+'/auth?portal='+role,{waitUntil:'domcontentloaded'})
-      await page.fill('[name=username]',(sleep?'bssleep05':model?'bsmodel04':cold?'bscold03':'bslgqa01')+role[0])
+      await page.fill('[name=username]',(fast?'bsfast06':sleep?'bssleep05':model?'bsmodel04':cold?'bscold03':'bslgqa01')+role[0])
       await page.fill('[name=password]',process.env.QAKEY+role[0].toUpperCase()+'!')
       const started=Date.now()
       const login=page.waitForResponse(r=>r.url().endsWith('/api/auth/login') && r.request().method()==='POST')
@@ -60,7 +61,7 @@ async function run(){
         }
         await c.click('.rf-send')
         await entries.nth(i).waitFor()
-        if(cold && !i)assert.match(await entries.first().innerText(),/early text match/i)
+        if(cold && !fast && !i)assert.match(await entries.first().innerText(),/early text match/i)
         console.log('live row',i+1,Date.now()-t,await a.locator('.ops-status').innerText())
       }
     }
@@ -68,7 +69,7 @@ async function run(){
     if(cold){
       await entries.filter({hasText:marker+' 2'}).filter({hasText:'Review · First'}).waitFor()
       console.log('First priority with Render blocked')
-      for(const page of Object.values(pages))await page.unroute(render)
+      if(!fast)for(const page of Object.values(pages))await page.unroute(render)
     }
     await entries.first().filter({hasText:marker+' 2'}).filter({hasText:'Review · First'}).filter({hasText:'Possible duplicate'}).waitFor({timeout:360000})
     for(const i of [2,1]){

@@ -60,3 +60,31 @@ test('Wake delivery retries an upstream error and HTML until receipt',async()=>{
   assert.equal(await deliver('test',async()=>responses.shift(),async n=>pauses.push(n)),true)
   assert.deepEqual(pauses,[2000,4000])
 })
+
+import {dispatch} from './inference.mjs'
+test('Worker receives a separate signed audience and no photo or password',async()=>{
+  let wakes=0
+  const targets=new Set()
+  await dispatch(31,privateKey,'bluesignal-login-v1',{},()=>wakes++,async(url,options)=>{
+    const {payload}=await jwtVerify(options.headers.Authorization.slice(7),createPublicKey(privateKey),
+      {issuer:'bluesignal-login-v1',audience:url.includes('-bsindex.')?'bluesignal-index':'bluesignal-inference',algorithms:['EdDSA']})
+    targets.add(payload.aud)
+    assert.equal(payload.report_id,31)
+    assert.equal(options.body,undefined)
+    return Response.json({completed:true})
+  })
+  assert.equal(wakes,0)
+  assert.equal(targets.size,2)
+})
+test('A failed response only requeues an unclaimed initial lease',async()=>{
+  for(const released of [true,false]){
+    let wakes=0
+    const db={query:async(sql,args)=>{
+      assert.match(sql,/attempts=0/)
+      assert.deepEqual(args,[32])
+      return released?[{id:1}]:[]
+    }}
+    await dispatch(32,privateKey,'bluesignal-login-v1',db,()=>wakes++,async()=>new Response('',{status:503}))
+    assert.equal(wakes,released?1:0)
+  }
+})

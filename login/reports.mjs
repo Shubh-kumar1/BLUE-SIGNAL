@@ -1,3 +1,4 @@
+import {dispatch,duplicates} from './inference.mjs'
 import {earlyFlood} from './early.mjs'
 import {waitUntil} from '@neon/functions'
 import {SignJWT,jwtVerify} from 'jose'
@@ -57,7 +58,7 @@ const insert=`WITH prior AS (
 ), photo AS (
   INSERT INTO report_photos(post_id,content,content_type)
   SELECT id,decode($7,'base64'),'image/jpeg' FROM p WHERE $7 IS NOT NULL
-), job AS (INSERT INTO ai_jobs(report_id) SELECT id FROM r)
+), job AS (INSERT INTO ai_jobs(report_id,status,locked_at,attempts) SELECT id,'processing',now(),0 FROM r)
 SELECT post_id,id report_id,true fresh FROM r UNION ALL SELECT post_id,report_id,false FROM prior`
 
 export async function reports(req,path,{sql,key,issuer,reply,headers}){
@@ -70,8 +71,10 @@ export async function reports(req,path,{sql,key,issuer,reply,headers}){
   }catch{return reply({},401)}
   const db=sql()
   const [account]=await db.query('SELECT id FROM users WHERE id=$1 AND username=$2 AND role=$3',[user.sub,user.username,user.role])
-  if(!account || (path===mine && user.role!=='citizen') || (path===map && user.role!=='authority'))return reply({},403)
+  if(!account || (path===mine && user.role!=='citizen') || (path.startsWith(map) && user.role!=='authority'))return reply({},403)
   if(req.method==='GET'){
+    const match=path.match(/^\/api\/auth\/authority\/hotspots\/(\d+)\/duplicates$/)
+    if(match)return reply(await duplicates(db,match[1]))
     if(path===map)return reply({hotspots:await db.query(hotspots,[])})
     if(path===mine)return reply({posts:await db.query(snapshot+' FROM posts p JOIN users u ON u.id=p.user_id WHERE p.user_id=$1 ORDER BY p.created_at DESC',[account.id])})
     if(path==='/api/posts')return reply({posts:await db.query(snapshot+",u.authenticity_score,count(*) filter(where v.vote_type='up')::int upvotes,count(*) filter(where v.vote_type='down')::int downvotes FROM posts p JOIN users u ON u.id=p.user_id LEFT JOIN votes v ON v.post_id=p.id GROUP BY p.id,u.id ORDER BY p.created_at DESC",[])})
@@ -99,6 +102,10 @@ export async function reports(req,path,{sql,key,issuer,reply,headers}){
     db.query(insert,[account.id,title,desc,lat,lon,place,bytes?.toString('base64')??null,JSON.stringify(analysis),id])
   ])
   const result=rows[0]
-  if(result.fresh)waitUntil(signal(result.report_id,key(),issuer))
+  if(result.fresh){
+    // Notification and SSE delivery can wake Render independently of AI.
+    waitUntil(Promise.allSettled([signal(result.report_id,key(),issuer),
+      dispatch(result.report_id,key(),issuer,db,signal)]))
+  }
   return reply(result,202)
 }

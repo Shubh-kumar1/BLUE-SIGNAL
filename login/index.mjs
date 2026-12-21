@@ -72,7 +72,7 @@ export async function handle(req,find=lookup){
       return reply({role:payload.practice,expires:payload.exp})
     }catch{return invalid()}
   }
-  if(['/api/auth/citizen/posts','/api/auth/authority/hotspots','/api/posts'].includes(path)||path.startsWith('/api/posts/')){
+  if(['/api/auth/citizen/posts','/api/auth/authority/hotspots','/api/posts'].includes(path)||path.startsWith('/api/auth/authority/hotspots/')||path.startsWith('/api/posts/')){
     try{return await reports(req,path,{sql,key,issuer,reply,headers})}
     catch(error){console.error('Report request failed',error.code||error.name);return reply({},503)}
   }

@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react'
+import {reportRead} from '../api/reports'
 import {API_BASE_URL} from '../api/api'
 import '../styles/Intelligence.css'
 
@@ -106,7 +107,7 @@ export function Duplicates({row,rows,demo,open}){
     const {signal}=controller
     set(old=>old?.source===row.id?old:null)
     async function check(){
-      if(!demo)return api('/hotspots/'+row.id+'/duplicates',signal)
+      if(!demo)return (await reportRead(base+'/hotspots/'+row.id+'/duplicates',{headers:headers(),signal})).data
       const candidates=rows.filter(r=>r.id!==row.id && !!r.local===!!row.local &&
         nearby(row,r)<=300 && Math.abs(row.createdAt-r.createdAt)<=7200000)
       const scores=await practiceSearch(body(row),candidates)
