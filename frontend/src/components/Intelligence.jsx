@@ -122,7 +122,7 @@ export function Duplicates({row,rows,demo,open}){
     check().then(s=>{if(!signal.aborted)set({...s,source:row.id})}).catch(()=>{if(!signal.aborted)set({state:'unavailable'})})
     return ()=>controller.abort()
   },[row.id,revision,demo,tick])
-  return <section className="duplicates">
+  return <section className="duplicates" id="duplicate-evidence" tabIndex={-1}>
     <b>Possible duplicates</b>
     <small>{!state?'Checking nearby reports…':state.state==='not indexed'?'Waiting for indexing':
       state.state!=='ready'?'Comparison unavailable':state.matches.length?'Review before acting. Reports remain separate.':'No similar reports within 300 m and 2 hours.'}</small>

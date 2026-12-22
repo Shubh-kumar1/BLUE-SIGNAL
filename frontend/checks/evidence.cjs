@@ -29,6 +29,8 @@ async function check(){
    const agent=page.getByLabel('Incident investigation')
    await agent.getByText('Compare the scene with the description').waitFor({timeout:5000})
    await agent.getByRole('button',{name:/Show .* more checks/}).click({timeout:3000})
+   await agent.getByRole('button',{name:'Similarity check #0'}).click({timeout:3000})
+   assert.equal(await page.locator('#duplicate-evidence:focus').count(),1)
    await agent.getByRole('button',{name:'Report #1',exact:true}).click({timeout:3000})
    await agent.getByText('Resolve the photo and text mismatch').waitFor({timeout:3000})
    assert.equal(requests,1)

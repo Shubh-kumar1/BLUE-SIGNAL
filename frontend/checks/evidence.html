@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><title>Evidence panel integration</title>
-<body><main class="ops"></main>
+<body><main class="ops"></main><section id="duplicate-evidence" tabindex="-1">Possible duplicates</section>
 <script type="module">
 import React from 'react'
 import Investigation,{useInvestigations} from '../src/components/Investigation.jsx'
@@ -9,7 +9,7 @@ import {createRoot} from 'react-dom/client'
 import ReportAnalysis,{useReportAnalysis,ScoreLine} from '../src/components/ReportAnalysis.jsx'
 import {labels} from '../src/utils/evaluation.js'
 const rows=[0,2,0].map((i,id)=>({id,created_at:new Date().toISOString(),latitude:19.112,longitude:72.895,
- media_url:'/api/posts/'+id+'/photo',browser_analysis:{text:{label:labels.text[id===2?2:0],score:.87},photo:{label:labels.photo[i],score:.81}}}))
+ media_url:'/api/posts/'+id+'/photo',browser_analysis:{triage:{duplicates:id===0?[1]:[],check:'ready'},text:{label:labels.text[id===2?2:0],score:.87},photo:{label:labels.photo[i],score:.81}}}))
 function Test(){
  const analysis=useReportAnalysis(rows,false)
  const [active,open]=React.useState(rows[0])

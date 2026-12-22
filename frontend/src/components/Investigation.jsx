@@ -50,7 +50,11 @@ export default function Investigation({result,row,rows,open}){
     if(id!==row.id){
       const other=rows.find(r=>r.id===id)
       if(other)open(other)
-    }else document.getElementById(source==='AI review'||source==='Open-Meteo'?'ai-review':'incident-source')?.focus()
+    }else{
+      const target=source==='Similarity check'?'duplicate-evidence':
+        source==='AI review'||source==='Open-Meteo'?'ai-review':'incident-source'
+      document.getElementById(target)?.focus()
+    }
   }
   return <section className="investigation" aria-label="Incident investigation">
     <header><strong>Incident investigation</strong><small>LangGraph</small></header>
