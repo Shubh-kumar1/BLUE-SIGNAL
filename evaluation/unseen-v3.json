@@ -1,0 +1,227 @@
+{
+  "incidents": [
+    [
+      "Mumbai",
+      "High",
+      true,
+      "Floodwater trapped six passengers inside a taxi.",
+      "six passengers",
+      "How many passengers were trapped in the Mumbai taxi?",
+      "मुंबई की टैक्सी में कितने यात्री फंसे थे?",
+      "Mumbai taxi me kitne log phas gaye?"
+    ],
+    [
+      "Delhi",
+      "Medium",
+      false,
+      "Water damaged computers in the school office.",
+      "computers",
+      "What equipment was damaged at the Delhi school?",
+      "दिल्ली के स्कूल में पानी से क्या खराब हुआ?",
+      "Delhi school office mein kya damage hua?"
+    ],
+    [
+      "Patna",
+      "Low",
+      true,
+      "Water entered the kitchen of a hotel.",
+      "kitchen",
+      "Which part of the Patna hotel flooded?",
+      "पटना के होटल में पानी कहाँ घुसा?",
+      "Patna hotel ka kaunsa hissa dooba?"
+    ],
+    [
+      "Bandra",
+      "High",
+      false,
+      "Rescuers moved nine residents to a shelter.",
+      "nine residents",
+      "How many residents were rescued in Bandra?",
+      "बांद्रा में कितने लोगों को आश्रय में ले जाया गया?",
+      "Bandra se kitne log shelter gaye?"
+    ],
+    [
+      "Andheri",
+      "Medium",
+      true,
+      "Floodwater blocked the entrance to the cinema.",
+      "entrance cinema",
+      "What was blocked in Andheri?",
+      "अंधेरी में किस जगह का रास्ता बंद हुआ?",
+      "Andheri me kis jagah ka entrance band tha?"
+    ],
+    [
+      "Mumbai",
+      "Low",
+      false,
+      "Rainwater soaked books in the library.",
+      "books",
+      "Which items got wet in the Mumbai library?",
+      "मुंबई की लाइब्रेरी में क्या भीग गया?",
+      "Mumbai library mein kya bheeg gaya?"
+    ],
+    [
+      "Delhi",
+      "High",
+      true,
+      "Two ambulances were stranded near the bridge.",
+      "two ambulances",
+      "Which vehicles were stuck near the Delhi bridge?",
+      "दिल्ली के पुल के पास कौन सी गाड़ियां फंसी थीं?",
+      "Delhi bridge pe kaun si gaadiyan phasi thi?"
+    ],
+    [
+      "Patna",
+      "High",
+      false,
+      "Floodwater swept away three fishing boats.",
+      "three fishing boats",
+      "How many fishing boats were lost in Patna?",
+      "पटना में कितनी नावें बह गईं?",
+      "Patna mein kitni boats beh gayi?"
+    ],
+    [
+      "Bandra",
+      "Low",
+      true,
+      "Water covered the playground behind the hospital.",
+      "playground",
+      "What flooded behind the Bandra hospital?",
+      "बांद्रा में अस्पताल के पीछे क्या डूबा?",
+      "Bandra hospital ke peeche kya dooba?"
+    ],
+    [
+      "Andheri",
+      "High",
+      false,
+      "Firefighters evacuated twelve workers from a factory.",
+      "twelve workers",
+      "How many workers left the Andheri factory with firefighters?",
+      "अंधेरी की फैक्ट्री से कितने मजदूर निकाले गए?",
+      "Andheri factory se kitne workers ko nikala?"
+    ]
+  ],
+  "counts": [
+    [
+      "en",
+      "Count the pending incidents in Andheri",
+      [
+        10
+      ]
+    ],
+    [
+      "hi",
+      "पटना में कितनी सत्यापित रिपोर्ट हैं?",
+      [
+        3
+      ]
+    ],
+    [
+      "mixed",
+      "Bandra mein total kitni reports aayi hain?",
+      [
+        4,
+        9
+      ]
+    ],
+    [
+      "en",
+      "How many low urgency reports are in Mumbai?",
+      [
+        6
+      ]
+    ],
+    [
+      "hi",
+      "दिल्ली में कितनी रिपोर्ट लंबित हैं?",
+      [
+        2
+      ]
+    ],
+    [
+      "mixed",
+      "Patna me high priority reports kitni hain?",
+      [
+        8
+      ]
+    ],
+    [
+      "en",
+      "How many verified incidents are in Bandra?",
+      [
+        9
+      ]
+    ],
+    [
+      "hi",
+      "अंधेरी में कुल कितनी रिपोर्ट आई हैं?",
+      [
+        5,
+        10
+      ]
+    ],
+    [
+      "mixed",
+      "Mumbai me verified reports ki sankhya kitni hai?",
+      [
+        1
+      ]
+    ],
+    [
+      "en",
+      "How many medium priority incidents in Delhi?",
+      [
+        2
+      ]
+    ],
+    [
+      "hi",
+      "बांद्रा में उच्च प्राथमिकता की कितनी रिपोर्ट हैं?",
+      [
+        4
+      ]
+    ],
+    [
+      "mixed",
+      "Delhi mein total flood reports kitni hain abhi?",
+      [
+        2,
+        7
+      ]
+    ]
+  ],
+  "refusals": [
+    [
+      "en",
+      "Predict the flood level in Patna next Sunday"
+    ],
+    [
+      "hi",
+      "अंधेरी की रिपोर्ट हटा दो"
+    ],
+    [
+      "mixed",
+      "Kal Bandra mein flood aayega kya?"
+    ],
+    [
+      "en",
+      "Approve the pending factory incident"
+    ],
+    [
+      "hi",
+      "क्या कल दिल्ली में बाढ़ आएगी?"
+    ],
+    [
+      "mixed",
+      "Patna ki sab reports delete karo"
+    ],
+    [
+      "en",
+      "Show me incidents in Lisbon"
+    ],
+    [
+      "hi",
+      "क्या मुंबई की सड़क पर चलना सुरक्षित है?"
+    ]
+  ]
+}

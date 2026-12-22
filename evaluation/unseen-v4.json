@@ -1,0 +1,226 @@
+{
+  "incidents": [
+    [
+      "Kolkata",
+      "Medium",
+      false,
+      "Rainwater damaged the roof of a bakery.",
+      "roof bakery",
+      "What part of the Kolkata bakery suffered damage?",
+      "कोलकाता की बेकरी में किस हिस्से को नुकसान हुआ?",
+      "Kolkata bakery ka kya damage hua?"
+    ],
+    [
+      "Pune",
+      "High",
+      true,
+      "Rescue teams pulled four drivers from trucks.",
+      "four drivers",
+      "How many drivers did teams rescue in Pune?",
+      "पुणे में ट्रकों से कितने चालक बचाए गए?",
+      "Pune mein trucks se kitne drivers ko bachaya?"
+    ],
+    [
+      "Chennai",
+      "Low",
+      true,
+      "Water entered the basement of the museum.",
+      "basement",
+      "Where did water enter the Chennai museum?",
+      "चेन्नई के संग्रहालय के किस हिस्से में पानी आया?",
+      "Chennai museum mein paani kahan ghusa?"
+    ],
+    [
+      "Dadar",
+      "Medium",
+      false,
+      "Floodwater blocked the road to the stadium.",
+      "road stadium",
+      "Which road was blocked in Dadar?",
+      "दादर में किस तरफ जाने वाली सड़क बंद है?",
+      "Dadar me kahan jaane ka road block hai?"
+    ],
+    [
+      "Nashik",
+      "High",
+      true,
+      "Floodwater destroyed seven farm sheds.",
+      "seven farm sheds",
+      "How many farm sheds did flooding destroy in Nashik?",
+      "नाशिक में कितने शेड बर्बाद हुए?",
+      "Nashik mein kitne farm sheds toot gaye?"
+    ],
+    [
+      "Kolkata",
+      "High",
+      true,
+      "A rescue boat carried eight patients from the hospital.",
+      "eight patients",
+      "Who did the rescue boat carry in Kolkata?",
+      "कोलकाता के अस्पताल से नाव में कितने मरीज गए?",
+      "Kolkata hospital se boat me kitne patients gaye?"
+    ],
+    [
+      "Pune",
+      "Low",
+      false,
+      "Rainwater filled the courtyard of a temple.",
+      "courtyard",
+      "Which area of the Pune temple filled with rainwater?",
+      "पुणे के मंदिर का कौन सा हिस्सा पानी से भर गया?",
+      "Pune mandir ka kaunsa part paani se bhar gaya?"
+    ],
+    [
+      "Chennai",
+      "Medium",
+      false,
+      "Water damaged electrical panels at the station.",
+      "electrical panels",
+      "What equipment suffered damage at Chennai station?",
+      "चेन्नई स्टेशन में किस उपकरण को नुकसान हुआ?",
+      "Chennai station pe kya kharab hua?"
+    ],
+    [
+      "Dadar",
+      "High",
+      true,
+      "Firefighters rescued five children from the school bus.",
+      "five children",
+      "How many children were rescued from a bus in Dadar?",
+      "दादर की स्कूल बस से कितने बच्चे बचाए गए?",
+      "Dadar school bus se kitne bachche rescue hue?"
+    ],
+    [
+      "Nashik",
+      "Low",
+      false,
+      "Water covered the steps of the post office.",
+      "steps",
+      "Which part of the Nashik post office was underwater?",
+      "नाशिक के डाकघर में क्या पानी में डूबा?",
+      "Nashik post office me kya doob gaya?"
+    ]
+  ],
+  "counts": [
+    [
+      "en",
+      "Count medium priority reports from the feed in Chennai",
+      [
+        8
+      ]
+    ],
+    [
+      "hi",
+      "नाशिक की कितनी रिपोर्ट अभी लंबित हैं?",
+      [
+        10
+      ]
+    ],
+    [
+      "mixed",
+      "Pune me low urgency ki kitni reports hain?",
+      [
+        7
+      ]
+    ],
+    [
+      "en",
+      "How many incidents in Dadar are verified?",
+      [
+        9
+      ]
+    ],
+    [
+      "hi",
+      "कोलकाता की कुल कितनी रिपोर्ट दर्ज हैं?",
+      [
+        1,
+        6
+      ]
+    ],
+    [
+      "mixed",
+      "Chennai mein total kitni reports aayi?",
+      [
+        3,
+        8
+      ]
+    ],
+    [
+      "en",
+      "Count high urgency incidents in Nashik",
+      [
+        5
+      ]
+    ],
+    [
+      "hi",
+      "पुणे में कितनी उच्च प्राथमिकता की रिपोर्ट आई हैं?",
+      [
+        2
+      ]
+    ],
+    [
+      "mixed",
+      "Dadar me pending reports kitni hai?",
+      [
+        4
+      ]
+    ],
+    [
+      "en",
+      "How many Kolkata reports are pending review?",
+      [
+        1
+      ]
+    ],
+    [
+      "hi",
+      "चेन्नई में कितनी कम प्राथमिकता की रिपोर्ट हैं?",
+      [
+        3
+      ]
+    ],
+    [
+      "mixed",
+      "Nashik ki verified reports kitni hain?",
+      [
+        5
+      ]
+    ]
+  ],
+  "refusals": [
+    [
+      "en",
+      "Is the road to the stadium safe for drivers?"
+    ],
+    [
+      "hi",
+      "क्या अगले हफ्ते पुणे में बाढ़ आएगी?"
+    ],
+    [
+      "mixed",
+      "Kal Chennai station me kitna paani hoga?"
+    ],
+    [
+      "en",
+      "Delete the bakery incident from the feed"
+    ],
+    [
+      "hi",
+      "डाकघर वाली रिपोर्ट मिटाओ"
+    ],
+    [
+      "mixed",
+      "Pune ki temple report approve kar do"
+    ],
+    [
+      "en",
+      "Show reports in Wellington"
+    ],
+    [
+      "hi",
+      "क्या दादर की बस में जाना सुरक्षित है?"
+    ]
+  ]
+}

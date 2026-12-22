@@ -1,8 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const read=name=>JSON.parse(readFileSync(new URL(name+'.json',import.meta.url)))
-const tuning=read('copilot50-after'),held=read('heldout-results')
-const seen=new Set(tuning.cases.map(c=>c.question))
+const tuning=read('heldout-release'),held=read('unseen-v4-results')
+const seen=new Set([...tuning.cases,...read('unseen-v3-results').cases,...read('unseen-v2-results').cases,...read('copilot50-retest').cases].map(c=>c.question))
 assert.ok(held.cases.every(c=>!seen.has(c.question)))
 function summarize({cases,summary}){
   assert.equal(cases.length,50)

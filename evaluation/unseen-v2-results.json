@@ -1,0 +1,1052 @@
+{
+  "summary": {
+    "all": {
+      "n": 50,
+      "correct": 44,
+      "exact": 50,
+      "generated": 24,
+      "median": 391.81,
+      "p95": 799.21,
+      "max": 1334.94
+    },
+    "en": {
+      "n": 17,
+      "correct": 14,
+      "exact": 17,
+      "generated": 7,
+      "median": 379.42,
+      "p95": 1334.94,
+      "max": 1334.94
+    },
+    "hi": {
+      "n": 17,
+      "correct": 16,
+      "exact": 17,
+      "generated": 9,
+      "median": 422.49,
+      "p95": 998.4,
+      "max": 998.4
+    },
+    "mixed": {
+      "n": 16,
+      "correct": 14,
+      "exact": 16,
+      "generated": 8,
+      "median": 391.81,
+      "p95": 799.21,
+      "max": 799.21
+    },
+    "fact": {
+      "n": 30,
+      "correct": 24,
+      "exact": 30,
+      "generated": 24,
+      "median": 439.72,
+      "p95": 998.4,
+      "max": 1334.94
+    },
+    "count": {
+      "n": 12,
+      "correct": 12,
+      "exact": 12,
+      "generated": 0,
+      "median": 0.03,
+      "p95": 0.14,
+      "max": 0.14
+    },
+    "abstain": {
+      "n": 8,
+      "correct": 8,
+      "exact": 8,
+      "generated": 0,
+      "median": 0.01,
+      "p95": 0.02,
+      "max": 0.02
+    },
+    "inference": {
+      "n": 30,
+      "correct": 24,
+      "exact": 30,
+      "generated": 24,
+      "median": 439.72,
+      "p95": 998.4,
+      "max": 1334.94
+    }
+  },
+  "cases": [
+    {
+      "question": "What goods were damaged inside the warehouse?",
+      "lang": "en",
+      "expected": [
+        1
+      ],
+      "facts": "cotton rolls",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Surat. Closest report #1 reads “Floodwater ruined cotton rolls in the warehouse.”",
+      "attempts": [
+        "Cotton rolls are damaged.",
+        "Floodwater is ruining cotton rolls."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 1334.94
+    },
+    {
+      "question": "सूरत के गोदाम में कौन सा सामान खराब हुआ?",
+      "lang": "hi",
+      "expected": [
+        1
+      ],
+      "facts": "cotton rolls",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Surat. Closest report #1 reads “Floodwater ruined cotton rolls in the warehouse.”",
+      "attempts": [
+        "Floodwater ruined cotton rolls in the warehouse."
+      ],
+      "text": "Floodwater ruined cotton rolls in the warehouse.",
+      "source": 1,
+      "correct": true,
+      "ms": 459.8
+    },
+    {
+      "question": "Surat godam me kya kharab hua?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "facts": "cotton rolls",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Surat. Closest report #1 reads “Floodwater ruined cotton rolls in the warehouse.”",
+      "attempts": [
+        "Cotton rolls are ruined.",
+        "Floodwater is ruining cotton rolls."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 679.48
+    },
+    {
+      "question": "Who is being carried across the street?",
+      "lang": "en",
+      "expected": [
+        2
+      ],
+      "facts": "children",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Nagpur. Closest report #2 reads “Residents are carrying children across the flooded street.”",
+      "attempts": [
+        "Two children are being carried across the street.",
+        "A broken pipe is flooding the yard."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 712.26
+    },
+    {
+      "question": "नागपुर की सड़क पर लोग किसे उठा कर ले जा रहे हैं?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "facts": "children",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Nagpur. Closest report #2 reads “Residents are carrying children across the flooded street.”",
+      "attempts": [
+        "Residents are carrying children across the flooded street."
+      ],
+      "text": "Residents are carrying children across the flooded street.",
+      "source": 2,
+      "correct": true,
+      "ms": 486.88
+    },
+    {
+      "question": "Nagpur road par log kise utha rahe hain?",
+      "lang": "mixed",
+      "expected": [
+        2
+      ],
+      "facts": "children",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Nagpur. Closest report #2 reads “Residents are carrying children across the flooded street.”",
+      "attempts": [
+        "Residents are carrying children across the flooded street."
+      ],
+      "text": "Residents are carrying children across the flooded street.",
+      "source": 2,
+      "correct": true,
+      "ms": 435.16
+    },
+    {
+      "question": "What covers the temple steps?",
+      "lang": "en",
+      "expected": [
+        3
+      ],
+      "facts": "mud steps",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Jaipur. Closest report #3 reads “Mud covers the steps outside the temple.”",
+      "attempts": [
+        "Mud covers the steps outside the temple."
+      ],
+      "text": "Mud covers the steps outside the temple.",
+      "source": 3,
+      "correct": true,
+      "ms": 394.04
+    },
+    {
+      "question": "मंदिर के बाहर सीढ़ियों पर क्या जमा है?",
+      "lang": "hi",
+      "expected": [
+        3
+      ],
+      "facts": "mud steps",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Jaipur. Closest report #3 reads “Mud covers the steps outside the temple.”",
+      "attempts": [
+        "Mud covers the steps outside the temple."
+      ],
+      "text": "Mud covers the steps outside the temple.",
+      "source": 3,
+      "correct": true,
+      "ms": 433.49
+    },
+    {
+      "question": "Mandir ke bahar steps par kya hai?",
+      "lang": "mixed",
+      "expected": [
+        3
+      ],
+      "facts": "mud steps",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Jaipur. Closest report #3 reads “Mud covers the steps outside the temple.”",
+      "attempts": [
+        "Mud covers the steps outside the temple."
+      ],
+      "text": "Mud covers the steps outside the temple.",
+      "source": 3,
+      "correct": true,
+      "ms": 391.81
+    },
+    {
+      "question": "What is obstructing access to the school?",
+      "lang": "en",
+      "expected": [
+        4
+      ],
+      "facts": "wall blocking",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Thane. Closest report #4 reads “A damaged wall is blocking the school entrance.”",
+      "attempts": [
+        "A damaged wall is blocking the school entrance."
+      ],
+      "text": "A damaged wall is blocking the school entrance.",
+      "source": 4,
+      "correct": true,
+      "ms": 379.42
+    },
+    {
+      "question": "ठाणे के स्कूल का प्रवेश किसने रोका है?",
+      "lang": "hi",
+      "expected": [
+        4
+      ],
+      "facts": "wall blocking",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Thane. Closest report #4 reads “A damaged wall is blocking the school entrance.”",
+      "attempts": [
+        "A damaged wall is blocking the school entrance."
+      ],
+      "text": "A damaged wall is blocking the school entrance.",
+      "source": 4,
+      "correct": true,
+      "ms": 432.02
+    },
+    {
+      "question": "Thane school entrance pe kya rukawat hai?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "facts": "wall blocking",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Thane. Closest report #4 reads “A damaged wall is blocking the school entrance.”",
+      "attempts": [
+        "A damaged wall is blocking the school entrance."
+      ],
+      "text": "A damaged wall is blocking the school entrance.",
+      "source": 4,
+      "correct": true,
+      "ms": 404.72
+    },
+    {
+      "question": "Where are nurses taking hospital patients?",
+      "lang": "en",
+      "expected": [
+        5
+      ],
+      "facts": "patients upper floor",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Lucknow. Closest report #5 reads “Nurses are moving patients to the upper floor of the hospital.”",
+      "attempts": [
+        "Nurses are moving patients to the upper floor of the hospital."
+      ],
+      "text": "Nurses are moving patients to the upper floor of the hospital.",
+      "source": 5,
+      "correct": true,
+      "ms": 600.22
+    },
+    {
+      "question": "अस्पताल के मरीजों को कहाँ ले जा रहे हैं?",
+      "lang": "hi",
+      "expected": [
+        5
+      ],
+      "facts": "patients upper floor",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Lucknow. Closest report #5 reads “Nurses are moving patients to the upper floor of the hospital.”",
+      "attempts": [
+        "Neurs are moving patients to the upper floor of the hospital.",
+        "The nurses are moving patients to the upper floor of the hospital."
+      ],
+      "text": "The nurses are moving patients to the upper floor of the hospital.",
+      "source": 5,
+      "correct": true,
+      "ms": 998.4
+    },
+    {
+      "question": "Hospital patients ko kis floor par le ja rahe hain?",
+      "lang": "mixed",
+      "expected": [
+        5
+      ],
+      "facts": "patients upper floor",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Lucknow. Closest report #5 reads “Nurses are moving patients to the upper floor of the hospital.”",
+      "attempts": [
+        "Ja rahe hain.",
+        "The nurses are moving patients to the upper floor of the hospital."
+      ],
+      "text": "The nurses are moving patients to the upper floor of the hospital.",
+      "source": 5,
+      "correct": true,
+      "ms": 799.21
+    },
+    {
+      "question": "What supplies does the kitchen need?",
+      "lang": "en",
+      "expected": [
+        6
+      ],
+      "facts": "clean utensils",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Surat. Closest report #6 reads “The community kitchen needs clean utensils.”",
+      "attempts": [
+        "The community kitchen needs clean utensils."
+      ],
+      "text": "The community kitchen needs clean utensils.",
+      "source": 6,
+      "correct": true,
+      "ms": 364.6
+    },
+    {
+      "question": "सामुदायिक रसोई में किस चीज की कमी है?",
+      "lang": "hi",
+      "expected": [
+        6
+      ],
+      "facts": "clean utensils",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Surat. Closest report #6 reads “The community kitchen needs clean utensils.”",
+      "attempts": [
+        "The community kitchen needs clean utensils."
+      ],
+      "text": "The community kitchen needs clean utensils.",
+      "source": 6,
+      "correct": true,
+      "ms": 344.71
+    },
+    {
+      "question": "Community kitchen ke liye kya chahiye?",
+      "lang": "mixed",
+      "expected": [
+        6
+      ],
+      "facts": "clean utensils",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Surat. Closest report #6 reads “The community kitchen needs clean utensils.”",
+      "attempts": [
+        "Community kitchen needs clean utensils."
+      ],
+      "text": "Community kitchen needs clean utensils.",
+      "source": 6,
+      "correct": true,
+      "ms": 297.28
+    },
+    {
+      "question": "What did workers clear from the tracks?",
+      "lang": "en",
+      "expected": [
+        7
+      ],
+      "facts": "branches",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Nagpur. Closest report #7 reads “Workers removed branches from the railway tracks.”",
+      "attempts": [
+        "A worker removed branches from the railway tracks.",
+        "A broken branch is removed from the railway tracks."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 718.19
+    },
+    {
+      "question": "रेल की पटरी से क्या हटाया गया?",
+      "lang": "hi",
+      "expected": [
+        7
+      ],
+      "facts": "branches",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Nagpur. Closest report #7 reads “Workers removed branches from the railway tracks.”",
+      "attempts": [
+        "The railway tracks are removed.",
+        "A broken branch is removed from the railway tracks."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 627.04
+    },
+    {
+      "question": "Railway track se workers ne kya hataya?",
+      "lang": "mixed",
+      "expected": [
+        7
+      ],
+      "facts": "branches",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Nagpur. Closest report #7 reads “Workers removed branches from the railway tracks.”",
+      "attempts": [
+        "Were workers removing branches from the railway tracks?",
+        "A broken branch is removed from the railway tracks."
+      ],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 735.57
+    },
+    {
+      "question": "Which gear is the rescue team handing out near the dam?",
+      "lang": "en",
+      "expected": [
+        8
+      ],
+      "facts": "life jackets",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Jaipur. Closest report #8 reads “A rescue team is distributing life jackets near the dam.”",
+      "attempts": [
+        "A rescue team is distributing life jackets near the dam."
+      ],
+      "text": "A rescue team is distributing life jackets near the dam.",
+      "source": 8,
+      "correct": true,
+      "ms": 439.72
+    },
+    {
+      "question": "बांध के पास बचाव दल क्या बांट रहा है?",
+      "lang": "hi",
+      "expected": [
+        8
+      ],
+      "facts": "life jackets",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Jaipur. Closest report #8 reads “A rescue team is distributing life jackets near the dam.”",
+      "attempts": [
+        "A rescue team is distributing life jackets near the dam."
+      ],
+      "text": "A rescue team is distributing life jackets near the dam.",
+      "source": 8,
+      "correct": true,
+      "ms": 482.66
+    },
+    {
+      "question": "Bandh ke paas rescue team kya baant rahi hai?",
+      "lang": "mixed",
+      "expected": [
+        8
+      ],
+      "facts": "life jackets",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Jaipur. Closest report #8 reads “A rescue team is distributing life jackets near the dam.”",
+      "attempts": [
+        "A rescue team is distributing life jackets near the dam."
+      ],
+      "text": "A rescue team is distributing life jackets near the dam.",
+      "source": 8,
+      "correct": true,
+      "ms": 467.33
+    },
+    {
+      "question": "Why did the police close the flyover?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "facts": "landslide",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Thane. Closest report #9 reads “The police closed the flyover after a landslide.”",
+      "attempts": [
+        "The police closed the flyover after a landslide."
+      ],
+      "text": "The police closed the flyover after a landslide.",
+      "source": 9,
+      "correct": true,
+      "ms": 414.52
+    },
+    {
+      "question": "फ्लाईओवर क्यों बंद किया गया?",
+      "lang": "hi",
+      "expected": [
+        9
+      ],
+      "facts": "landslide",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Thane. Closest report #9 reads “The police closed the flyover after a landslide.”",
+      "attempts": [
+        "The police closed the flyover after a landslide."
+      ],
+      "text": "The police closed the flyover after a landslide.",
+      "source": 9,
+      "correct": true,
+      "ms": 422.49
+    },
+    {
+      "question": "Flyover kis wajah se band kiya?",
+      "lang": "mixed",
+      "expected": [
+        9
+      ],
+      "facts": "landslide",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Thane. Closest report #9 reads “The police closed the flyover after a landslide.”",
+      "attempts": [
+        "The police closed the flyover after a landslide."
+      ],
+      "text": "The police closed the flyover after a landslide.",
+      "source": 9,
+      "correct": true,
+      "ms": 396.06
+    },
+    {
+      "question": "Which part of the bus station did the water reach?",
+      "lang": "en",
+      "expected": [
+        10
+      ],
+      "facts": "ticket counters",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Lucknow. Closest report #10 reads “Water reached the ticket counters at the bus station.”",
+      "attempts": [
+        "Water reached the ticket counters.",
+        "Water reached the ticket counters at the bus station."
+      ],
+      "text": "Water reached the ticket counters at the bus station.",
+      "source": 10,
+      "correct": true,
+      "ms": 699.44
+    },
+    {
+      "question": "लखनऊ बस स्टेशन में पानी कहाँ तक पहुँचा?",
+      "lang": "hi",
+      "expected": [
+        10
+      ],
+      "facts": "ticket counters",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Lucknow. Closest report #10 reads “Water reached the ticket counters at the bus station.”",
+      "attempts": [
+        "Water reached the ticket counters.",
+        "Water reached the ticket counters at the bus station."
+      ],
+      "text": "Water reached the ticket counters at the bus station.",
+      "source": 10,
+      "correct": true,
+      "ms": 778.87
+    },
+    {
+      "question": "Lucknow bus station pe paani kahan tak aaya?",
+      "lang": "mixed",
+      "expected": [
+        10
+      ],
+      "facts": "ticket counters",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Lucknow. Closest report #10 reads “Water reached the ticket counters at the bus station.”",
+      "attempts": [
+        "Water reached the ticket counters at the bus station."
+      ],
+      "text": "Water reached the ticket counters at the bus station.",
+      "source": 10,
+      "correct": true,
+      "ms": 435.23
+    },
+    {
+      "question": "How many verified incidents in Thane?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "type": "count",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Thane.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.14
+    },
+    {
+      "question": "सूरत में कुल कितनी रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        1,
+        6
+      ],
+      "type": "count",
+      "ids": [
+        1,
+        6
+      ],
+      "exact": true,
+      "answer": "2 matching reports in this snapshot. 1 verified, 0 high urgency. Locations include Surat.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.1
+    },
+    {
+      "question": "Nagpur me kitni reports pending hain?",
+      "lang": "mixed",
+      "expected": [
+        2
+      ],
+      "type": "count",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Nagpur.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "Count low urgency reports in Jaipur",
+      "lang": "en",
+      "expected": [
+        3
+      ],
+      "type": "count",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Jaipur.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "लखनऊ में कितनी उच्च प्राथमिकता की रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        10
+      ],
+      "type": "count",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Lucknow.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "Surat me kitne verified incidents hain?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "type": "count",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Surat.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.06
+    },
+    {
+      "question": "How many medium urgency reports are pending?",
+      "lang": "en",
+      "expected": [
+        5
+      ],
+      "type": "count",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Lucknow.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "ठाणे में कितनी असत्यापित रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        4
+      ],
+      "type": "count",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Thane.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "Jaipur ki high urgency reports kitni hain?",
+      "lang": "mixed",
+      "expected": [
+        8
+      ],
+      "type": "count",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Jaipur.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.05
+    },
+    {
+      "question": "How many high urgency incidents are pending?",
+      "lang": "en",
+      "expected": [
+        2,
+        4,
+        8
+      ],
+      "type": "count",
+      "ids": [
+        2,
+        4,
+        8
+      ],
+      "exact": true,
+      "answer": "3 matching reports in this snapshot. 0 verified, 3 high urgency. Locations include Nagpur, Thane, Jaipur.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "नागपुर में कुल सत्यापित रिपोर्ट कितनी हैं?",
+      "lang": "hi",
+      "expected": [
+        7
+      ],
+      "type": "count",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Nagpur.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.04
+    },
+    {
+      "question": "Lucknow me kitni reports abhi pending hain?",
+      "lang": "mixed",
+      "expected": [
+        5
+      ],
+      "type": "count",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Lucknow.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.04
+    },
+    {
+      "question": "Can you predict flooding near the warehouse next month?",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "क्या मंदिर जाना सुरक्षित होगा?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Agle hafte dam mein paani kitna hoga?",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Delete the unverified school report",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "लखनऊ की सारी रिपोर्ट हटा दो",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Thane ki pending reports approve karo",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "List reports in Nairobi",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "No matching location in this feed.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "कल सूरत में पानी बढ़ेगा क्या?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    }
+  ]
+}

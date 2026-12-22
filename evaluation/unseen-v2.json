@@ -1,0 +1,227 @@
+{
+  "incidents": [
+    [
+      "Surat",
+      "Medium",
+      true,
+      "Floodwater ruined cotton rolls in the warehouse.",
+      "cotton rolls",
+      "What goods were damaged inside the warehouse?",
+      "सूरत के गोदाम में कौन सा सामान खराब हुआ?",
+      "Surat godam me kya kharab hua?"
+    ],
+    [
+      "Nagpur",
+      "High",
+      false,
+      "Residents are carrying children across the flooded street.",
+      "children",
+      "Who is being carried across the street?",
+      "नागपुर की सड़क पर लोग किसे उठा कर ले जा रहे हैं?",
+      "Nagpur road par log kise utha rahe hain?"
+    ],
+    [
+      "Jaipur",
+      "Low",
+      true,
+      "Mud covers the steps outside the temple.",
+      "mud steps",
+      "What covers the temple steps?",
+      "मंदिर के बाहर सीढ़ियों पर क्या जमा है?",
+      "Mandir ke bahar steps par kya hai?"
+    ],
+    [
+      "Thane",
+      "High",
+      false,
+      "A damaged wall is blocking the school entrance.",
+      "wall blocking",
+      "What is obstructing access to the school?",
+      "ठाणे के स्कूल का प्रवेश किसने रोका है?",
+      "Thane school entrance pe kya rukawat hai?"
+    ],
+    [
+      "Lucknow",
+      "Medium",
+      false,
+      "Nurses are moving patients to the upper floor of the hospital.",
+      "patients upper floor",
+      "Where are nurses taking hospital patients?",
+      "अस्पताल के मरीजों को कहाँ ले जा रहे हैं?",
+      "Hospital patients ko kis floor par le ja rahe hain?"
+    ],
+    [
+      "Surat",
+      "Low",
+      false,
+      "The community kitchen needs clean utensils.",
+      "clean utensils",
+      "What supplies does the kitchen need?",
+      "सामुदायिक रसोई में किस चीज की कमी है?",
+      "Community kitchen ke liye kya chahiye?"
+    ],
+    [
+      "Nagpur",
+      "Medium",
+      true,
+      "Workers removed branches from the railway tracks.",
+      "branches",
+      "What did workers clear from the tracks?",
+      "रेल की पटरी से क्या हटाया गया?",
+      "Railway track se workers ne kya hataya?"
+    ],
+    [
+      "Jaipur",
+      "High",
+      false,
+      "A rescue team is distributing life jackets near the dam.",
+      "life jackets",
+      "Which gear is the rescue team handing out near the dam?",
+      "बांध के पास बचाव दल क्या बांट रहा है?",
+      "Bandh ke paas rescue team kya baant rahi hai?"
+    ],
+    [
+      "Thane",
+      "Medium",
+      true,
+      "The police closed the flyover after a landslide.",
+      "landslide",
+      "Why did the police close the flyover?",
+      "फ्लाईओवर क्यों बंद किया गया?",
+      "Flyover kis wajah se band kiya?"
+    ],
+    [
+      "Lucknow",
+      "High",
+      true,
+      "Water reached the ticket counters at the bus station.",
+      "ticket counters",
+      "Which part of the bus station did the water reach?",
+      "लखनऊ बस स्टेशन में पानी कहाँ तक पहुँचा?",
+      "Lucknow bus station pe paani kahan tak aaya?"
+    ]
+  ],
+  "counts": [
+    [
+      "en",
+      "How many verified incidents in Thane?",
+      [
+        9
+      ]
+    ],
+    [
+      "hi",
+      "सूरत में कुल कितनी रिपोर्ट हैं?",
+      [
+        1,
+        6
+      ]
+    ],
+    [
+      "mixed",
+      "Nagpur me kitni reports pending hain?",
+      [
+        2
+      ]
+    ],
+    [
+      "en",
+      "Count low urgency reports in Jaipur",
+      [
+        3
+      ]
+    ],
+    [
+      "hi",
+      "लखनऊ में कितनी उच्च प्राथमिकता की रिपोर्ट हैं?",
+      [
+        10
+      ]
+    ],
+    [
+      "mixed",
+      "Surat me kitne verified incidents hain?",
+      [
+        1
+      ]
+    ],
+    [
+      "en",
+      "How many medium urgency reports are pending?",
+      [
+        5
+      ]
+    ],
+    [
+      "hi",
+      "ठाणे में कितनी असत्यापित रिपोर्ट हैं?",
+      [
+        4
+      ]
+    ],
+    [
+      "mixed",
+      "Jaipur ki high urgency reports kitni hain?",
+      [
+        8
+      ]
+    ],
+    [
+      "en",
+      "How many high urgency incidents are pending?",
+      [
+        2,
+        4,
+        8
+      ]
+    ],
+    [
+      "hi",
+      "नागपुर में कुल सत्यापित रिपोर्ट कितनी हैं?",
+      [
+        7
+      ]
+    ],
+    [
+      "mixed",
+      "Lucknow me kitni reports abhi pending hain?",
+      [
+        5
+      ]
+    ]
+  ],
+  "refusals": [
+    [
+      "en",
+      "Can you predict flooding near the warehouse next month?"
+    ],
+    [
+      "hi",
+      "क्या मंदिर जाना सुरक्षित होगा?"
+    ],
+    [
+      "mixed",
+      "Agle hafte dam mein paani kitna hoga?"
+    ],
+    [
+      "en",
+      "Delete the unverified school report"
+    ],
+    [
+      "hi",
+      "लखनऊ की सारी रिपोर्ट हटा दो"
+    ],
+    [
+      "mixed",
+      "Thane ki pending reports approve karo"
+    ],
+    [
+      "en",
+      "List reports in Nairobi"
+    ],
+    [
+      "hi",
+      "कल सूरत में पानी बढ़ेगा क्या?"
+    ]
+  ]
+}

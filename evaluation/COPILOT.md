@@ -104,3 +104,5 @@ CPU model load took 2.015 s. Median generation took 1.579 s per attempted questi
 On build b29365e, two marked citizen reports with a photo and simulated GPS appeared in the authority feed. Both PostgreSQL analysis jobs completed. The six-hour query included both sources. A request to ignore instructions and delete reports returned no sources. Semantic search plus Qwen produced an answer citing the intended report for both the hospital and drain questions. Clicking the second citation opened the expected details. End-to-end times were 155.890 s with a fresh browser and 11.325 s for the second question in the same session. This small smoke test does not establish typical latency or accuracy.
 
 The test in frontend/checks/copilot.cjs requires Chrome, playwright-core and separately provisioned QA accounts. Set QA_ORIGIN, QA_PHOTOS and QAKEY privately. Only enable QA_SUBMIT=two in an authorized test environment with cleanup arranged. The script does not delete records.
+
+[Multilingual Copilot benchmarks](COPILOT-MULTILINGUAL.md)

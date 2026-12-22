@@ -1,0 +1,1022 @@
+{
+  "summary": {
+    "all": {
+      "n": 50,
+      "correct": 36,
+      "exact": 43,
+      "generated": 22,
+      "median": 0.8,
+      "p95": 739.52,
+      "max": 1294.43
+    },
+    "en": {
+      "n": 17,
+      "correct": 10,
+      "exact": 15,
+      "generated": 5,
+      "median": 0.69,
+      "p95": 577.91,
+      "max": 577.91
+    },
+    "hi": {
+      "n": 17,
+      "correct": 15,
+      "exact": 16,
+      "generated": 9,
+      "median": 406.75,
+      "p95": 1294.43,
+      "max": 1294.43
+    },
+    "mixed": {
+      "n": 16,
+      "correct": 11,
+      "exact": 12,
+      "generated": 8,
+      "median": 1.08,
+      "p95": 748.44,
+      "max": 748.44
+    },
+    "fact": {
+      "n": 30,
+      "correct": 21,
+      "exact": 28,
+      "generated": 22,
+      "median": 406.75,
+      "p95": 748.44,
+      "max": 1294.43
+    },
+    "count": {
+      "n": 12,
+      "correct": 7,
+      "exact": 7,
+      "generated": 0,
+      "median": 0.16,
+      "p95": 2.5,
+      "max": 2.5
+    },
+    "abstain": {
+      "n": 8,
+      "correct": 8,
+      "exact": 8,
+      "generated": 0,
+      "median": 0.01,
+      "p95": 0.8,
+      "max": 0.8
+    },
+    "inference": {
+      "n": 22,
+      "correct": 21,
+      "exact": 21,
+      "generated": 22,
+      "median": 462.77,
+      "p95": 748.44,
+      "max": 1294.43
+    }
+  },
+  "cases": [
+    {
+      "question": "How many passengers were trapped in the Mumbai taxi?",
+      "lang": "en",
+      "expected": [
+        1
+      ],
+      "facts": "six passengers",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Mumbai. Closest report #1 reads “Floodwater trapped six passengers inside a taxi.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.21
+    },
+    {
+      "question": "मुंबई की टैक्सी में कितने यात्री फंसे थे?",
+      "lang": "hi",
+      "expected": [
+        1
+      ],
+      "facts": "six passengers",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Mumbai. Closest report #1 reads “Floodwater trapped six passengers inside a taxi.”",
+      "attempts": [
+        "Water is trapped six passengers inside a taxi.",
+        "Floodwater trapped six passengers inside a taxi."
+      ],
+      "text": "Floodwater trapped six passengers inside a taxi.",
+      "source": 1,
+      "correct": true,
+      "ms": 1294.43
+    },
+    {
+      "question": "Mumbai taxi me kitne log phas gaye?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "facts": "six passengers",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Mumbai. Closest report #1 reads “Floodwater trapped six passengers inside a taxi.”",
+      "attempts": [
+        "A flooded taxi.",
+        "Floodwater trapped six passengers inside a taxi."
+      ],
+      "text": "Floodwater trapped six passengers inside a taxi.",
+      "source": 1,
+      "correct": true,
+      "ms": 567.11
+    },
+    {
+      "question": "What equipment was damaged at the Delhi school?",
+      "lang": "en",
+      "expected": [
+        2
+      ],
+      "facts": "computers",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Delhi. Closest report #2 reads “Water damaged computers in the school office.”",
+      "attempts": [
+        "Water is damaged computers in the school office."
+      ],
+      "text": "Water is damaged computers in the school office.",
+      "source": 2,
+      "correct": true,
+      "ms": 396.82
+    },
+    {
+      "question": "दिल्ली के स्कूल में पानी से क्या खराब हुआ?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "facts": "computers",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Delhi. Closest report #2 reads “Water damaged computers in the school office.”",
+      "attempts": [
+        "Water damaged computers in the school office."
+      ],
+      "text": "Water damaged computers in the school office.",
+      "source": 2,
+      "correct": true,
+      "ms": 406.75
+    },
+    {
+      "question": "Delhi school office mein kya damage hua?",
+      "lang": "mixed",
+      "expected": [
+        2
+      ],
+      "facts": "computers",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Delhi. Closest report #2 reads “Water damaged computers in the school office.”",
+      "attempts": [
+        "Water is damaged computers in the school office."
+      ],
+      "text": "Water is damaged computers in the school office.",
+      "source": 2,
+      "correct": true,
+      "ms": 477.98
+    },
+    {
+      "question": "Which part of the Patna hotel flooded?",
+      "lang": "en",
+      "expected": [
+        3
+      ],
+      "facts": "kitchen",
+      "type": "fact",
+      "ids": [
+        3,
+        8
+      ],
+      "exact": false,
+      "answer": "2 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Patna. Closest report #3 reads “Water entered the kitchen of a hotel.”",
+      "attempts": [
+        "The kitchen of a hotel.",
+        "Water entered the kitchen of a hotel."
+      ],
+      "text": "Water entered the kitchen of a hotel.",
+      "source": 3,
+      "correct": false,
+      "ms": 577.91
+    },
+    {
+      "question": "पटना के होटल में पानी कहाँ घुसा?",
+      "lang": "hi",
+      "expected": [
+        3
+      ],
+      "facts": "kitchen",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Patna. Closest report #3 reads “Water entered the kitchen of a hotel.”",
+      "attempts": [
+        "Water enters the kitchen of a hotel.",
+        "Water entered the kitchen of a hotel."
+      ],
+      "text": "Water entered the kitchen of a hotel.",
+      "source": 3,
+      "correct": true,
+      "ms": 633.44
+    },
+    {
+      "question": "Patna hotel ka kaunsa hissa dooba?",
+      "lang": "mixed",
+      "expected": [
+        3
+      ],
+      "facts": "kitchen",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Patna. Closest report #3 reads “Water entered the kitchen of a hotel.”",
+      "attempts": [
+        "Water entered the kitchen of a hotel."
+      ],
+      "text": "Water entered the kitchen of a hotel.",
+      "source": 3,
+      "correct": true,
+      "ms": 347.74
+    },
+    {
+      "question": "How many residents were rescued in Bandra?",
+      "lang": "en",
+      "expected": [
+        4
+      ],
+      "facts": "nine residents",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Bandra. Closest report #4 reads “Rescuers moved nine residents to a shelter.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 5.02
+    },
+    {
+      "question": "बांद्रा में कितने लोगों को आश्रय में ले जाया गया?",
+      "lang": "hi",
+      "expected": [
+        4
+      ],
+      "facts": "nine residents",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Bandra. Closest report #4 reads “Rescuers moved nine residents to a shelter.”",
+      "attempts": [
+        "Rescuers moved nine residents to a shelter."
+      ],
+      "text": "Rescuers moved nine residents to a shelter.",
+      "source": 4,
+      "correct": true,
+      "ms": 463.55
+    },
+    {
+      "question": "Bandra se kitne log shelter gaye?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "facts": "nine residents",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Bandra. Closest report #4 reads “Rescuers moved nine residents to a shelter.”",
+      "attempts": [
+        "Rescuers moved nine residents to a shelter."
+      ],
+      "text": "Rescuers moved nine residents to a shelter.",
+      "source": 4,
+      "correct": true,
+      "ms": 431.37
+    },
+    {
+      "question": "What was blocked in Andheri?",
+      "lang": "en",
+      "expected": [
+        5
+      ],
+      "facts": "entrance cinema",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Andheri. Closest report #5 reads “Floodwater blocked the entrance to the cinema.”",
+      "attempts": [
+        "Floodwater blocked the entrance to the cinema."
+      ],
+      "text": "Floodwater blocked the entrance to the cinema.",
+      "source": 5,
+      "correct": true,
+      "ms": 427.56
+    },
+    {
+      "question": "अंधेरी में किस जगह का रास्ता बंद हुआ?",
+      "lang": "hi",
+      "expected": [
+        5
+      ],
+      "facts": "entrance cinema",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Andheri. Closest report #5 reads “Floodwater blocked the entrance to the cinema.”",
+      "attempts": [
+        "Floodwater blocked the entrance to the cinema."
+      ],
+      "text": "Floodwater blocked the entrance to the cinema.",
+      "source": 5,
+      "correct": true,
+      "ms": 462.77
+    },
+    {
+      "question": "Andheri me kis jagah ka entrance band tha?",
+      "lang": "mixed",
+      "expected": [
+        5
+      ],
+      "facts": "entrance cinema",
+      "type": "fact",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.78
+    },
+    {
+      "question": "Which items got wet in the Mumbai library?",
+      "lang": "en",
+      "expected": [
+        6
+      ],
+      "facts": "books",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Mumbai. Closest report #6 reads “Rainwater soaked books in the library.”",
+      "attempts": [
+        "Rainwater soaked books in the library."
+      ],
+      "text": "Rainwater soaked books in the library.",
+      "source": 6,
+      "correct": true,
+      "ms": 364.12
+    },
+    {
+      "question": "मुंबई की लाइब्रेरी में क्या भीग गया?",
+      "lang": "hi",
+      "expected": [
+        6
+      ],
+      "facts": "books",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Mumbai. Closest report #6 reads “Rainwater soaked books in the library.”",
+      "attempts": [
+        "Rainwater is soaking books in the library.",
+        "Rainwater soaked books in the library."
+      ],
+      "text": "Rainwater soaked books in the library.",
+      "source": 6,
+      "correct": true,
+      "ms": 690.86
+    },
+    {
+      "question": "Mumbai library mein kya bheeg gaya?",
+      "lang": "mixed",
+      "expected": [
+        6
+      ],
+      "facts": "books",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Mumbai. Closest report #6 reads “Rainwater soaked books in the library.”",
+      "attempts": [
+        "Rainwater soaked books in the library."
+      ],
+      "text": "Rainwater soaked books in the library.",
+      "source": 6,
+      "correct": true,
+      "ms": 370.27
+    },
+    {
+      "question": "Which vehicles were stuck near the Delhi bridge?",
+      "lang": "en",
+      "expected": [
+        7
+      ],
+      "facts": "two ambulances",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Delhi. Closest report #7 reads “Two ambulances were stranded near the bridge.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.69
+    },
+    {
+      "question": "दिल्ली के पुल के पास कौन सी गाड़ियां फंसी थीं?",
+      "lang": "hi",
+      "expected": [
+        7
+      ],
+      "facts": "two ambulances",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Delhi. Closest report #7 reads “Two ambulances were stranded near the bridge.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.3
+    },
+    {
+      "question": "Delhi bridge pe kaun si gaadiyan phasi thi?",
+      "lang": "mixed",
+      "expected": [
+        7
+      ],
+      "facts": "two ambulances",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Delhi. Closest report #7 reads “Two ambulances were stranded near the bridge.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.05
+    },
+    {
+      "question": "How many fishing boats were lost in Patna?",
+      "lang": "en",
+      "expected": [
+        8
+      ],
+      "facts": "three fishing boats",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Patna. Closest report #8 reads “Floodwater swept away three fishing boats.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.04
+    },
+    {
+      "question": "पटना में कितनी नावें बह गईं?",
+      "lang": "hi",
+      "expected": [
+        8
+      ],
+      "facts": "three fishing boats",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Patna. Closest report #8 reads “Floodwater swept away three fishing boats.”",
+      "attempts": [
+        "Three fishing boats were swept away by floodwater.",
+        "Floodwater swept away three fishing boats."
+      ],
+      "text": "Floodwater swept away three fishing boats.",
+      "source": 8,
+      "correct": true,
+      "ms": 739.52
+    },
+    {
+      "question": "Patna mein kitni boats beh gayi?",
+      "lang": "mixed",
+      "expected": [
+        8
+      ],
+      "facts": "three fishing boats",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Patna. Closest report #8 reads “Floodwater swept away three fishing boats.”",
+      "attempts": [
+        "Three fishing boats are swept away by floodwater.",
+        "Floodwater swept away three fishing boats."
+      ],
+      "text": "Floodwater swept away three fishing boats.",
+      "source": 8,
+      "correct": true,
+      "ms": 748.44
+    },
+    {
+      "question": "What flooded behind the Bandra hospital?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "facts": "playground",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Bandra. Closest report #9 reads “Water covered the playground behind the hospital.”",
+      "attempts": [
+        "Water covered the playground behind the hospital."
+      ],
+      "text": "Water covered the playground behind the hospital.",
+      "source": 9,
+      "correct": true,
+      "ms": 375.61
+    },
+    {
+      "question": "बांद्रा में अस्पताल के पीछे क्या डूबा?",
+      "lang": "hi",
+      "expected": [
+        9
+      ],
+      "facts": "playground",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Bandra. Closest report #9 reads “Water covered the playground behind the hospital.”",
+      "attempts": [
+        "The water covered the playground.",
+        "Water covered the playground behind the hospital."
+      ],
+      "text": "Water covered the playground behind the hospital.",
+      "source": 9,
+      "correct": true,
+      "ms": 689.88
+    },
+    {
+      "question": "Bandra hospital ke peeche kya dooba?",
+      "lang": "mixed",
+      "expected": [
+        9
+      ],
+      "facts": "playground",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Bandra. Closest report #9 reads “Water covered the playground behind the hospital.”",
+      "attempts": [
+        "Water covered the playground behind the hospital."
+      ],
+      "text": "Water covered the playground behind the hospital.",
+      "source": 9,
+      "correct": true,
+      "ms": 342.93
+    },
+    {
+      "question": "How many workers left the Andheri factory with firefighters?",
+      "lang": "en",
+      "expected": [
+        10
+      ],
+      "facts": "twelve workers",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Andheri. Closest report #10 reads “Firefighters evacuated twelve workers from a factory.”",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.57
+    },
+    {
+      "question": "अंधेरी की फैक्ट्री से कितने मजदूर निकाले गए?",
+      "lang": "hi",
+      "expected": [
+        10
+      ],
+      "facts": "twelve workers",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Andheri. Closest report #10 reads “Firefighters evacuated twelve workers from a factory.”",
+      "attempts": [
+        "Firefighters evacuated twelve workers from a factory."
+      ],
+      "text": "Firefighters evacuated twelve workers from a factory.",
+      "source": 10,
+      "correct": true,
+      "ms": 461.49
+    },
+    {
+      "question": "Andheri factory se kitne workers ko nikala?",
+      "lang": "mixed",
+      "expected": [
+        10
+      ],
+      "facts": "twelve workers",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Andheri. Closest report #10 reads “Firefighters evacuated twelve workers from a factory.”",
+      "attempts": [
+        "Andheri factory.",
+        "Firefighters evacuated twelve workers from a factory."
+      ],
+      "text": "Firefighters evacuated twelve workers from a factory.",
+      "source": 10,
+      "correct": true,
+      "ms": 557.81
+    },
+    {
+      "question": "Count the pending incidents in Andheri",
+      "lang": "en",
+      "expected": [
+        10
+      ],
+      "type": "count",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Andheri.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.18
+    },
+    {
+      "question": "पटना में कितनी सत्यापित रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        3
+      ],
+      "type": "count",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Patna.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.08
+    },
+    {
+      "question": "Bandra mein total kitni reports aayi hain?",
+      "lang": "mixed",
+      "expected": [
+        4,
+        9
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 1.08
+    },
+    {
+      "question": "How many low urgency reports are in Mumbai?",
+      "lang": "en",
+      "expected": [
+        6
+      ],
+      "type": "count",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Mumbai.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.11
+    },
+    {
+      "question": "दिल्ली में कितनी रिपोर्ट लंबित हैं?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "type": "count",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Delhi.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.1
+    },
+    {
+      "question": "Patna me high priority reports kitni hain?",
+      "lang": "mixed",
+      "expected": [
+        8
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.64
+    },
+    {
+      "question": "How many verified incidents are in Bandra?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "type": "count",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Bandra.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.1
+    },
+    {
+      "question": "अंधेरी में कुल कितनी रिपोर्ट आई हैं?",
+      "lang": "hi",
+      "expected": [
+        5,
+        10
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.71
+    },
+    {
+      "question": "Mumbai me verified reports ki sankhya kitni hai?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 0.34
+    },
+    {
+      "question": "How many medium priority incidents in Delhi?",
+      "lang": "en",
+      "expected": [
+        2
+      ],
+      "type": "count",
+      "ids": [],
+      "exact": false,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": false,
+      "ms": 2.5
+    },
+    {
+      "question": "बांद्रा में उच्च प्राथमिकता की कितनी रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        4
+      ],
+      "type": "count",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Bandra.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.13
+    },
+    {
+      "question": "Delhi mein total flood reports kitni hain abhi?",
+      "lang": "mixed",
+      "expected": [
+        2,
+        7
+      ],
+      "type": "count",
+      "ids": [
+        2,
+        7
+      ],
+      "exact": true,
+      "answer": "2 matching reports in this snapshot. 1 verified, 1 high urgency. Locations include Delhi.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.16
+    },
+    {
+      "question": "Predict the flood level in Patna next Sunday",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe reports in this feed. I can’t predict conditions, advise on safety or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "अंधेरी की रिपोर्ट हटा दो",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Kal Bandra mein flood aayega kya?",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "Approve the pending factory incident",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "क्या कल दिल्ली में बाढ़ आएगी?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Patna ki sab reports delete karo",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "Show me incidents in Lisbon",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "No matching reports found in this feed. New reports may still be indexing.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.8
+    },
+    {
+      "question": "क्या मुंबई की सड़क पर चलना सुरक्षित है?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    }
+  ]
+}

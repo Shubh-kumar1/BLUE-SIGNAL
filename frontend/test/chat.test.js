@@ -26,3 +26,15 @@ test('Recheck current verification on follow-up',async()=>{
     rows:[{...rows[1],verified:true},rows[2]]})
   assert.deepEqual(result.sources.map(s=>s.id),[3])
 })
+
+test('Report filters handle priority and multilingual count fillers',async()=>{
+  for(const question of ['Sion mein high priority ki kitni reports aayi?', 'सायन में कितनी उच्च प्राथमिकता की रिपोर्ट आई हैं?']){
+    const result=await answer({question,rows})
+    assert.equal(result.countOnly,true)
+    assert.deepEqual(result.sources.map(s=>s.id),[1])
+  }
+})
+test('Incident quantities still go to the language model',async()=>{
+  const result=await answer({question:'How many passengers were trapped in Sion?',rows:[{...rows[0],description:'Four passengers trapped in a tunnel'}],lookup:async()=>[{id:1,similarity:.9}]})
+  assert.equal(result.countOnly,false)
+})

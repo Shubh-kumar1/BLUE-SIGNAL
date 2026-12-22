@@ -1,4 +1,5 @@
 // From frontend with playwright-core on NODE_PATH and a dedicated test output path.
+const qualityData=require('../src/utils/quality.json')
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
 const path=require('node:path')
@@ -22,11 +23,13 @@ async function main(){
         const panel=page.locator('.cp-eval')
         await panel.locator('summary').first().click()
         const quality=panel.locator('.cp-quality')
-        await quality.getByText('Review 12 failed checks').click()
-        assert.equal(await quality.locator('li').count(),12)
+        if(qualityData.failures.length){
+        await quality.getByText('Review '+qualityData.failures.length+' failed checks').click()
+        assert.equal(await quality.locator('li').count(),qualityData.failures.length)
         await quality.getByLabel('Question language').selectOption('mixed')
-        assert.equal(await quality.locator('li').count(),5)
-        assert.ok((await quality.innerText()).includes('38 / 50'))
+        assert.equal(await quality.locator('li').count(),qualityData.failures.filter(f=>f.lang==='mixed').length)
+        }else assert.ok((await quality.innerText()).includes('All checks passed'))
+        assert.ok((await quality.innerText()).includes(qualityData.held.all.join(' / ')))
         console.log('PASS held-out scores and language filter')
         if(process.env.QA_QUALITY_ONLY)return
         await panel.locator('summary').first().click()
