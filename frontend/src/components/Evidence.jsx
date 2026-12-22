@@ -4,10 +4,10 @@ import {assess,contextKey,loadRain} from '../utils/multimodal'
 // Serialize requests, prioritize recent reports and reuse a region across the feed.
 export function useWeather(rows){
   const [cache,set]=useState(new Map())
-  const [clock,tick]=useState(Date.now)
-  const now=Math.max(clock,Date.now())
+  const [,tick]=useState(0)
+  const now=Date.now()
   useEffect(()=>{
-    const refresh=()=>tick(Date.now())
+    const refresh=()=>tick(value=>value+1)
     const timer=setInterval(refresh,60000)
     window.addEventListener('online',refresh)
     return ()=>{clearInterval(timer);window.removeEventListener('online',refresh)}
@@ -38,9 +38,9 @@ export default function Evidence({value}){
     <small>PHOTO + DESCRIPTION</small>
     <strong>{state}</strong>
     <p>{detail}</p>
-    <div><span>GPS grid</span><b>{key?.grid || (location?'Pin available':'Missing pin')}</b></div>
+    <div><span>Approximate GPS grid</span><b>{key?.grid || (location?'Pin available':'Missing pin')}</b></div>
     <div><span>Precipitation · 24 h</span><b>{rain!=null?rain+' mm':pending?'Checking…':'Unavailable'}</b></div>
     <small>{rain!=null?'Modeled through '+new Date(key.end).toISOString().slice(0,13).replace('T',' ')+':00 UTC. '+(rain>0?'Precipitation in the area does not confirm flooding.':'Dry conditions do not rule out flooding.'):!key?'Requires a valid pin and report time within seven days.':'Weather is optional. Review the original report.'}</small>
-    <small>Approximate 0.1° grid · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+    <small>Weather data · 0.1° grid · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
   </section>
 }
