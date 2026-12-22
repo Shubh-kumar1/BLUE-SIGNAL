@@ -66,7 +66,10 @@ export async function retrieve({question, rows, lookup, previous, preview, local
       ranked=exact.length?exact.map(row=>({row,score:1})):quick
       searchMode=exact.length?'Exact keywords':'Local concepts'
       if(!ranked.length)return {...empty('No local match. Semantic search may still be starting. Try a place or report status.'),needsSearch:true}
-      needsSearch=!exact.length && (quick.length>1 || quick[0].score<.40)
+      // Re-ranking identical evidence at one named place cannot improve the summary.
+      const identical=place && quick.length>1 && quick.every(({row})=>
+        row.description && row.description===quick[0].row.description && row.title===quick[0].row.title)
+      needsSearch=!exact.length && (!identical && quick.length>1 || quick[0].score<.40)
     }
     const cutoff=Math.max(.28,(ranked[0]?.score||0)-.08)
     candidates=ranked.filter(x=>x.score>=cutoff).slice(0,5).map(x=>x.row)

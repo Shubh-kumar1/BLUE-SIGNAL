@@ -38,3 +38,5 @@ After 30 minutes without a Copilot request from the tester, the deployed authori
 | बांद्रा ईस्ट की रिपोर्ट #48 में पानी कहाँ घुस रहा है? | 5 ms | 1.2 s | 9 | #48, building lobby |
 
 Both English answers matched the displayed source excerpts. Times include lookup and server response, rounded by the UI. These prompts supplied IDs. A third prompt without an ID, “Sion railway bridge ke neeche paani kahan hai?”, returned no local match. This prompted an additional normalization fix and regression test. One cold sample cannot establish a latency guarantee.
+
+The first ID-free Sion retry on 1383f25 cited #33 correctly in 4.0 s including 1.62 s waiting for semantic ranking. Identical local matches for a named location now skip that wait when the concept score is strong.

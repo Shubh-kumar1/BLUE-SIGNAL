@@ -59,3 +59,11 @@ test('Hinglish railway bridge matches an underpass before embeddings load',async
   ]},new AbortController().signal)
   assert.deepEqual(result.sources.map(s=>s.id),[1])
 })
+
+test('Identical evidence at one place skips semantic startup but preserves citations',async()=>{
+  const {fastAnswer}=await import('../src/utils/fastAnswer.js')
+  let called=false
+  const result=await fastAnswer({question:'Sion railway bridge ke neeche paani kahan hai?',rows:rows.slice(0,2).map(row=>({...row,description:'Water covers both lanes under the railway bridge.'})),lookup:async()=>{called=true;return []}},new AbortController().signal)
+  assert.equal(called,false)
+  assert.deepEqual(result.sources.map(s=>s.id),[1,2])
+})
