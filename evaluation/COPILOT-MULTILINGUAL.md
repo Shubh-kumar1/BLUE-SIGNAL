@@ -27,3 +27,14 @@ The publisher uses the recorded first attempt and original-set replay. It checks
 ## Post-release replay
 
 [Same V4 questions after fixes](unseen-v4-retest.json) passed 50/50 including 42/42 source sets. Shed terms now match across scripts and count filters ignore feed qualifiers. This is a regression run, separate from the original 48/50.
+
+## Live idle check on b9a12b0
+
+After 30 minutes without a Copilot request from the tester, the deployed authority practice UI reported first generation on the server. The browser session had changed tabs during the wait. Other traffic was not monitored. The test used simulated reports and server SmolLM2 with on-device generation off.
+
+| Question | Report lookup | AI answer elapsed | Generated tokens | Evidence |
+| --- | --- | --- | --- | --- |
+| Where is water pooling in Chembur according to report #49? | 6 ms | 2.8 s | 10 | #49, edge of the market |
+| बांद्रा ईस्ट की रिपोर्ट #48 में पानी कहाँ घुस रहा है? | 5 ms | 1.2 s | 9 | #48, building lobby |
+
+Both English answers matched the displayed source excerpts. Times include lookup and server response, rounded by the UI. These prompts supplied IDs. A third prompt without an ID, “Sion railway bridge ke neeche paani kahan hai?”, returned no local match. This prompted an additional normalization fix and regression test. One cold sample cannot establish a latency guarantee.

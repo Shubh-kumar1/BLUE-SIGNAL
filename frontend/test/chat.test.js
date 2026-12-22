@@ -50,3 +50,12 @@ test('Hindi shed queries distinguish reports at the same location',async()=>{
   assert.equal(result.countOnly,false)
   assert.deepEqual(result.sources.map(s=>s.id),[2])
 })
+
+test('Hinglish railway bridge matches an underpass before embeddings load',async()=>{
+  const {fastAnswer}=await import('../src/utils/fastAnswer.js')
+  const result=await fastAnswer({question:'Sion railway bridge ke neeche paani kahan hai?',rows:[
+    {...rows[0],description:'Water covers both lanes under the railway bridge.'},
+    {...rows[1],description:'Water on the road bridge.'}
+  ]},new AbortController().signal)
+  assert.deepEqual(result.sources.map(s=>s.id),[1])
+})
