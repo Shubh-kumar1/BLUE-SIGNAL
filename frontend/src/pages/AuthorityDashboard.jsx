@@ -1,3 +1,4 @@
+import Investigation,{useInvestigations} from '../components/Investigation'
 import Evaluation from '../components/Evaluation'
 import {reviewQueue,triage} from '../utils/reviewQueue'
 import ReportChat from '../components/ReportChat'
@@ -68,6 +69,7 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
   const [limit, setLimit] = useState(60)
   const [priority,setPriority]=useState(true)
   const ordered=useMemo(()=>priority && !search.matches ? reviewQueue(rows,demo) : rows,[rows,demo,priority,search.matches])
+  const investigation=useInvestigations(allRows,analysis,demo,active)
   const task=active && triage(active,demo)
   return <section className="ops-card ops-feed">
     <header><h2>{active ? 'Report details' : demo ? 'Demo reports' : 'Live reports'}</h2>
@@ -80,7 +82,7 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
     {active ? <div className="ops-details" key={active.id}>
       <small>#{String(active.id).slice(0,8)} · {verified(active) ? 'Verified' : active.status || 'Unverified'}</small>
       <button className="ai-jump" onClick={() => document.getElementById('ai-review')?.focus()}>AI review ↓</button>
-      <h3>{active.title}</h3>
+      <h3 id="incident-source" tabIndex={-1}>{active.title}</h3>
       <strong>{active.location_name || 'Unnamed location'}</strong>
       <p>{located(active) ? active.latitude.toFixed(6) + ', ' + active.longitude.toFixed(6) : 'No coordinates supplied'}</p>
       <b style={{color:colors[urgency(active)]}}>{urgency(active)} urgency</b> · {active.flood_type || 'Unclassified'}
@@ -91,6 +93,7 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
         {task.check==='ready' && <small>At analysis time · {task.duplicates.length} possible duplicates. See current matches below.</small>}
         <small>Suggested order only. Check the original report before acting.</small>
       </section>
+      <Investigation result={investigation(active)} row={active} rows={allRows} open={open}/>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
       <Duplicates row={active} rows={allRows} demo={demo} open={open}/>
       <ReportAnalysis analysis={analysis} row={active} demo={demo}/>
@@ -109,6 +112,7 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
           {demo?'Practice':'Review'} · {triage(row,demo).priority}
           {!!triage(row,demo).duplicates?.length && ' · Possible duplicate'}
         </small>}
+        {investigation(row)?.actions && !verified(row) && <small className="score-line">{investigation(row).actions[0].title}</small>}
         <ScoreLine row={row} demo={demo} analysis={analysis}/>
       </button>)}
       {rows.length > limit && <button onClick={() => setLimit(limit+60)}>Show more reports</button>}

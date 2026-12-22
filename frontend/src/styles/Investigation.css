@@ -1,0 +1,14 @@
+.ops .investigation{padding:16px;margin:16px 0;background:#f4f8ff;border:1px solid #cdddf3;border-radius:14px;color:#173451;font-size:14px}
+.ops .investigation header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 5px;padding:0;border:0;background:transparent}
+.ops .investigation header strong{font-size:16px}
+.ops .investigation small{display:block;font-size:12px;color:#48617c;line-height:1.55}
+.ops .investigation header small{background:#dfebff;color:#164b9b;padding:3px 8px;border-radius:12px}
+.ops .investigation ol{padding:0;margin:12px 0;list-style:none}
+.ops .investigation li{padding:12px;margin-top:8px;border-radius:9px;background:white;border:1px solid #dbe6f5}
+.ops .investigation li:first-child{border-left:4px solid #1264c5}
+.ops .investigation p{margin:6px 0 9px;line-height:1.5;color:#3e5770;overflow-wrap:anywhere}
+.ops .investigation li div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ops .investigation button,.ops .investigation a{background:white;color:#1257a9;border:1px solid #b4cfef;padding:6px 9px;width:auto;border-radius:7px;font-size:12px;margin:0;cursor:pointer}
+.ops .investigation button:hover{background:#eaf3ff}
+.ops .investigation>button{margin-bottom:10px}
+.ops #incident-source:focus{outline:2px solid #3572bf;outline-offset:3px}

@@ -26,6 +26,11 @@ async function check(){
    assert.match(await page.locator('.score-line').last().innerText(),/Possible flood · Signals differ/)
    const score=await page.getByRole('row').filter({hasText:'Multimodal flood flag'}).innerText()
    for(const pct of ['92.31%','96.00%','94.12%'])assert.ok(score.includes(pct))
+   const agent=page.getByLabel('Incident investigation')
+   await agent.getByText('Compare the scene with the description').waitFor({timeout:5000})
+   await agent.getByRole('button',{name:/Show .* more checks/}).click({timeout:3000})
+   await agent.getByRole('button',{name:'Report #1',exact:true}).click({timeout:3000})
+   await agent.getByText('Resolve the photo and text mismatch').waitFor({timeout:3000})
    assert.equal(requests,1)
    await page.close()
   }

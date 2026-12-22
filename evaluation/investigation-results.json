@@ -1,0 +1,15 @@
+{
+  "cases": 100,
+  "exactActions": 100,
+  "validReferences": 270,
+  "distressFirst": 30,
+  "conflicts": 40,
+  "weather": 20,
+  "duplicates": 20,
+  "latencyMs": {
+    "first": 20.85,
+    "median": 2.24,
+    "p95": 4.77,
+    "max": 20.85
+  }
+}
