@@ -37,12 +37,14 @@ def rows(name):
 captions = {r["image_id"]: r["title"].strip() for r in rows("test.csv")}
 labels = {r["id"]: int(r["label"]) for r in rows("testset_images/manual.csv")}
 hash_id = lambda k: hashlib.sha256(("blue-v1-" + k).encode()).hexdigest()
+offset = int(sys.argv[2]) if len(sys.argv)>2 else 0
+assert offset >= 0
 sample = []
 for y in [0, 1]:
     ids = sorted((k for k in labels if labels[k] == y and captions.get(k)), key=hash_id)
     print(y, len(ids), flush=True)
-    assert len(ids) >= 50
-    sample.extend(ids[:50])
+    assert len(ids) >= offset + 50
+    sample.extend(ids[offset:offset+50])
 
 
 def download(k):

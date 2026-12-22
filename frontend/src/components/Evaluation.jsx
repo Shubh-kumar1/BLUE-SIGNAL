@@ -1,3 +1,4 @@
+import {validation} from '../../../evaluation/recall-results.json'
 import React,{useMemo,useState} from 'react'
 import {benchmarks} from '../../../evaluation/monitor-results.json'
 import {example,labels,metrics,monitor,size,versions} from '../utils/evaluation'
@@ -12,6 +13,7 @@ const {semantic,words} = summary.retrieval.All
 const models={
   text:['DistilBERT + rules','Held-out titles vs image labels · proxy'],
   photo:['CLIP ViT-B/32','Labeled flood photos · balanced sample'],
+  multimodal:['Multimodal flood flag','Photo + title · balanced validation set'],
   duplicate:['Duplicate detection','Synthetic report pairs · tuning set'],
   river:['XGBoost','2021–24 modeled high-flow days · three sites']
 }
@@ -53,12 +55,13 @@ export default function Evaluation({rows,status,updated,demo}){
     <div className="eval-scroll">
       <table aria-label="AI benchmark scores"><thead><tr><th>Model and dataset</th><th>Cases</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
       <tbody>{Object.entries(models).map(([key,[name,description]])=>{
-        const c=benchmarks[key]
+        const c=key==='multimodal'?validation.after:benchmarks[key]
         const {precision,recall,f1}=metrics(c)
         return <tr key={key}><td><details><summary>{name}</summary>
-          <small>True positives {c.tp} · False alarms {c.fp} · Misses {c.fn} · True negatives {c.tn}</small></details>
+          <small>True positives {c.tp} · False alarms {c.fp} · Misses {c.fn} · True negatives {c.tn}</small>
+          {key==='multimodal' && <small>Previous rule on these pairs · Recall {pct(validation.before.recall)} · Precision {pct(validation.before.precision)} · False alarms {validation.before.fp}</small>}</details>
           <small>{description}</small></td>
-          <td>{c.n.toLocaleString()}</td><td>{pct(precision)}</td><td>{pct(recall)}</td>
+          <td>{(c.tp+c.tn+c.fp+c.fn).toLocaleString()}</td><td>{pct(precision)}</td><td>{pct(recall)}</td>
           <td><strong>{pct(f1)}</strong><div className="eval-bar"><span style={{width:pct(f1)}}/></div></td></tr>
       })}</tbody></table>
     </div>

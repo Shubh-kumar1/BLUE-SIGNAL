@@ -22,7 +22,10 @@ async function check(){
    const panel=page.getByLabel('Multimodal evidence')
    await panel.getByText(offline?'Unavailable':'24 mm',{exact:true}).waitFor({timeout:7000})
    assert.match(await panel.innerText(),/Flood signals agree/)
-   assert.match(await page.locator('.score-line').innerText(),/Signals differ/)
+   assert.match(await page.locator('.score-line').first().innerText(),/Signals differ/)
+   assert.match(await page.locator('.score-line').last().innerText(),/Possible flood · Signals differ/)
+   const score=await page.getByRole('row').filter({hasText:'Multimodal flood flag'}).innerText()
+   for(const pct of ['92.31%','96.00%','94.12%'])assert.ok(score.includes(pct))
    assert.equal(requests,1)
    await page.close()
   }

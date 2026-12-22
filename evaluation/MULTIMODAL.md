@@ -23,3 +23,5 @@ From frontend run npm test and node checks/evidence.cjs with playwright-core and
 | Both signal flooding | 25 | 2 | 25 | 48 | 92.59% | 50% | 64.94% |
 
 The paired local CPU inference median was 127.19 ms and p95 was 138.32 ms with cached weights and reusable sessions. Network, weather and upload time are excluded. There are no labeled GPS or weather outcomes in this set. The agreement flag trades recall for precision and must not replace independent model scores or manual review.
+
+[Updated review rule and separate validation results](RECALL.md)
