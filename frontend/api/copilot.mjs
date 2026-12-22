@@ -33,6 +33,9 @@ export async function generate(question,item,dir=join(root,'weights')){
   const prompt=messages(question,item).map(m=>'<|im_start|>'+m.role+'\n'+m.content+'<|im_end|>\n').join('')+'<|im_start|>assistant\n'
   let {ids}=tokenizer.encode(prompt,{add_special_tokens:false})
   if(ids.length>512)throw Error('Input too long')
+  // On the second pass limit the model to tokens present in this excerpt.
+  // It still chooses each next token from its logits and may stop early.
+  const allowed=question===null?new Set([2,...tokenizer.encode(item.text+' .',{add_special_tokens:false}).ids]):null
   const cache={}
   const keys=session.inputNames.slice(3)
   for(const name of keys)cache[name]=new ort.Tensor('float32',new Float32Array(0),[1,3,0,64])
@@ -44,8 +47,12 @@ export async function generate(question,item,dir=join(root,'weights')){
     const out=await session.run({...cache,input_ids:ints(ids),position_ids:ints(ids.map((_,i)=>i+offset)),attention_mask:ints(Array(length).fill(1))})
     for(const name of keys)cache[name]=out[name.replace('past_key_values','present')]
     const scores=out.logits.data.subarray(-out.logits.dims.at(-1))
-    let token=0
-    for(let i=1;i<scores.length;i++)if(scores[i]>scores[token])token=i
+    let token=allowed?2:0
+    if(allowed){
+      for(const i of allowed)if(scores[i]>scores[token])token=i
+    }else{
+      for(let i=1;i<scores.length;i++)if(scores[i]>scores[token])token=i
+    }
     if(token===2)break
     tokens.push(token)
     if(/[.!?\n]$/.test(tokenizer.decode([token])))break

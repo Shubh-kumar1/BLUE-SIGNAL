@@ -23,10 +23,8 @@ export function evidence(sources){
 
 export function messages(question, item){
   if(question===null)return [
-    {role:'system',content:'Summarize each report in one sentence. Preserve the original words and order.'},
-    {role:'user',content:'Report: Residents report a broken pipe flooding the yard.'},
-    {role:'assistant',content:'A broken pipe is flooding the yard.'},
-    {role:'user',content:'Report: '+item.text}
+    {role:'system',content:'Extract the key sentence from the report. Retain exact wording, numbers and word order. Output only the sentence.'},
+    {role:'user',content:'Report: '+item.text+'\nKey sentence:'}
   ]
   const prompt = (q,report) => 'Question: '+q+'\nEvidence: '+report.replace(/\s+/g,' ')+'\nShort answer:'
   return [

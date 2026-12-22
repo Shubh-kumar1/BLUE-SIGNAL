@@ -7,7 +7,7 @@ import {evidence,checkedGeneration} from '../frontend/src/utils/copilot.js'
 import {generate} from '../frontend/api/copilot.mjs'
 const file=name=>new URL(name,import.meta.url)
 const dataset=process.argv[5]||'copilot50'
-assert.ok(['copilot50','heldout','unseen-v2'].includes(dataset))
+assert.ok(['copilot50','heldout','unseen-v2','unseen-v3'].includes(dataset))
 const {incidents,counts,refusals}=JSON.parse(readFileSync(file(dataset+'.json')))
 const rows=incidents.map(([location_name,urgency_level,verified,description],i)=>({id:i+1,location_name,urgency_level,verified,description}))
 const questions=incidents.flatMap(([, , , ,facts,...queries],i)=>queries.map((question,j)=>({
