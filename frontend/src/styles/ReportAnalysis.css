@@ -15,3 +15,9 @@
 .report-ai:focus-visible {outline:2px solid #2570cc;outline-offset:2px}
 
 .ops .ops-list .score-line {display:block;color:#15549a;font-size:12px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.ops .report-ai .fusion{display:grid;gap:7px;background:white;border:1px solid #c7dce7;border-left:4px solid #08766b;border-radius:10px;padding:13px}
+.ops .report-ai .fusion>strong{color:#11534f;font-size:17px}
+.ops .report-ai .fusion>small:first-child{letter-spacing:.09em;color:#08766b;font-weight:700}
+.ops .report-ai .fusion p{margin:0 0 5px;line-height:1.45}
+.ops .report-ai .fusion div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid #e2ecf1;padding-top:7px;font-variant-numeric:tabular-nums}
+.ops .report-ai .fusion a{color:#1453a0}

@@ -1,3 +1,4 @@
+import Evidence,{useWeather} from './Evidence'
 import React, { useEffect, useRef, useState } from 'react'
 import { kindsFor, nextAnalysis, serverPending } from '../utils/analysisQueue'
 import { API_BASE_URL } from '../api/api'
@@ -91,6 +92,7 @@ function TextFallback({ id }) {
 
 // One worker at a time across the entire feed, independent of the selected report.
 export function useReportAnalysis(rows, demo) {
+  const weather=useWeather(rows)
   const pool = useRef({})
   useEffect(() => {
     const current = pool.current
@@ -155,6 +157,7 @@ export function useReportAnalysis(rows, demo) {
     }
   }, [])
   return {
+    weather,
     results: row => ({ ...jobs[row.id], ...row.browser_analysis }),
     request(row) {
       setJobs(old => ({...old, [row.id]: {requested:true, ...Object.fromEntries(
@@ -167,11 +170,12 @@ export function useReportAnalysis(rows, demo) {
 export function ScoreLine({row, demo, analysis}) {
   const values = analysis.results(row)
   if (demo && !row.local && !values.requested) return null
+  const evidence=kindsFor(row).length>1 && analysis.weather(row,values)
   const early = serverPending(row) && !values.text?.label && values.triage?.preliminary
   return <small className="score-line">{early && <>{early}<br/></>}{kindsFor(row).map(kind => {
     const value = values[kind]
     return (kind === 'text' ? 'Text ' : 'Photo ') + (value?.label ? Math.round(value.score * 100) + '%' : value || (serverPending(row) ? 'processing' : 'queued'))
-  }).join(' · ')}</small>
+  }).join(' · ')}{evidence && <><br/>{evidence.state}{evidence.rain!=null && <> · {evidence.rain} mm / 24 h</>}</>}</small>
 }
 
 export default function ReportAnalysis({ row, demo, analysis }) {
@@ -183,6 +187,7 @@ export default function ReportAnalysis({ row, demo, analysis }) {
   const retry = kinds.some(kind => results[kind] === 'Unavailable')
   return <section id="ai-review" tabIndex={-1} className="report-ai" aria-label="AI review">
     <div className="ai-heading"><strong>AI review</strong><small>{demo ? 'On this device' : kinds.every(k => results[k]?.label) ? 'Saved' : serverPending(row) ? 'Server processing' : 'Automatic'}</small></div>
+    {hasPhoto && <Evidence value={analysis.weather(row,results)}/>}
     {kinds.map(kind => {
       const result = results[kind]
       const percent = result?.label && Math.round(result.score * 100)

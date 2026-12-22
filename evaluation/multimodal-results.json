@@ -1,0 +1,32 @@
+{
+  "pairs": 100,
+  "states": {
+    "Inconclusive": 59,
+    "Flood signals agree": 27,
+    "Signals differ": 11,
+    "Document image": 3
+  },
+  "photo": {
+    "tp": 48,
+    "fp": 13,
+    "fn": 2,
+    "tn": 37,
+    "precision": 0.7868852459016393,
+    "recall": 0.96,
+    "f1": 0.8648648648648649
+  },
+  "agreement": {
+    "tp": 25,
+    "fp": 2,
+    "fn": 25,
+    "tn": 48,
+    "precision": 0.9259259259259259,
+    "recall": 0.5,
+    "f1": 0.6493506493506493
+  },
+  "pairedInferenceMs": {
+    "median": 127.19,
+    "p95": 138.32,
+    "max": 837.17
+  }
+}

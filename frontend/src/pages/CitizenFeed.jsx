@@ -186,6 +186,7 @@ export default function CitizenFeed() {
             <textarea name="notes" rows="3" maxLength="2000" placeholder="Water is rising near the bus stop…" onChange={() => setError('')}/>
           </label>
           <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>
+          {photo && <small>For weather context, the dashboard sends your pin rounded to 0.1° to Open-Meteo. Your photo and description stay out of that request.</small>}
           <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin, details and photo.'}</div>
           {error && <div role="alert">{error}</div>}
           <button className="rf-send" disabled={sending || preparing} type="submit">

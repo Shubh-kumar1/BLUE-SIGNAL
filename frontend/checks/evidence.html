@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><title>Evidence panel integration</title>
+<body><main class="ops"></main>
+<script type="module">
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import ReportAnalysis,{useReportAnalysis,ScoreLine} from '../src/components/ReportAnalysis.jsx'
+import {labels} from '../src/utils/evaluation.js'
+const rows=[0,2].map((i,id)=>({id,created_at:new Date().toISOString(),latitude:19.112,longitude:72.895,
+ media_url:'/api/posts/'+id+'/photo',browser_analysis:{text:{label:labels.text[0],score:.87},photo:{label:labels.photo[i],score:.81}}}))
+function Test(){
+ const analysis=useReportAnalysis(rows,false)
+ return React.createElement('div',{},React.createElement(ScoreLine,{row:rows[1],analysis}),React.createElement(ReportAnalysis,{row:rows[0],analysis}))
+}
+createRoot(document.querySelector('main')).render(React.createElement(Test))
+</script></body></html>
