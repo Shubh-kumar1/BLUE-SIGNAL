@@ -42,11 +42,14 @@ export function assess(row,results,series,now=Date.now()){
   const document=photo?.label==='a screenshot, text or document'
   const conflict=(positive&&photo?.label==='a dry street or unrelated scene')||
     (visible&&text?.label==='an unrelated topic')
+  // A score is a relative CLIP match, not a calibrated probability.
+  const visual=visible && Number.isFinite(photo.score) && photo.score>=0.72 && photo.score<=1
   const state=document?'Document image':conflict?'Signals differ':
     [photo,text].includes('Unavailable')?'Manual review':
     !photo?.label||!text?.label?'Analysis pending':
-    visible&&positive?'Flood signals agree':'Inconclusive'
+    visible&&positive?'Flood signals agree':visual?'Strong visual signal':'Inconclusive'
   const detail={
+    'Strong visual signal':'The photo suggests flooding. The description does not confirm it. Check both before verification.',
     'Document image':'Check for an original scene photo.',
     'Signals differ':'Compare the description with the scene before verification.',
     'Manual review':'A model is unavailable. Check the original evidence.',
@@ -54,5 +57,7 @@ export function assess(row,results,series,now=Date.now()){
     'Flood signals agree':'Both models suggest flooding. Confirm the location and timing.',
     Inconclusive:visible?'The photo suggests flooding. Check the report for context.':positive?'The text suggests flooding. Check the photo and surroundings.':'The models do not establish flooding. Review the original report.'
   }[state]
-  return {state,detail,key,rain,location:located(row)}
+  const floodFlag=state==='Flood signals agree'||(visual&&!!text?.label)
+  const headline=floodFlag && !positive?'Possible flood · '+state:state
+  return {state,headline,detail,key,rain,location:located(row),floodFlag}
 }

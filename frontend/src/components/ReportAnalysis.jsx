@@ -175,7 +175,7 @@ export function ScoreLine({row, demo, analysis}) {
   return <small className="score-line">{early && <>{early}<br/></>}{kindsFor(row).map(kind => {
     const value = values[kind]
     return (kind === 'text' ? 'Text ' : 'Photo ') + (value?.label ? Math.round(value.score * 100) + '%' : value || (serverPending(row) ? 'processing' : 'queued'))
-  }).join(' · ')}{evidence && <><br/>{evidence.state}{evidence.rain!=null && <> · {evidence.rain} mm / 24 h</>}</>}</small>
+  }).join(' · ')}{evidence && <><br/>{evidence.headline}{evidence.rain!=null && <> · {evidence.rain} mm / 24 h</>}</>}</small>
 }
 
 export default function ReportAnalysis({ row, demo, analysis }) {

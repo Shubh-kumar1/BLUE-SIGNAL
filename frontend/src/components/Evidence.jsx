@@ -33,10 +33,10 @@ export function useWeather(rows){
 }
 
 export default function Evidence({value}){
-  const {state,detail,location,key,rain,pending}=value
+  const {detail,location,key,rain,pending}=value
   return <section className="fusion" aria-label="Multimodal evidence">
     <small>PHOTO + DESCRIPTION</small>
-    <strong>{state}</strong>
+    <strong>{value.headline}</strong>
     <p>{detail}</p>
     <div><span>Approximate GPS grid</span><b>{key?.grid || (location?'Pin available':'Missing pin')}</b></div>
     <div><span>Precipitation · 24 h</span><b>{rain!=null?rain+' mm':pending?'Checking…':'Unavailable'}</b></div>
