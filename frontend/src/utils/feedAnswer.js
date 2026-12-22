@@ -21,7 +21,8 @@ export async function retrieve({question, rows, lookup, previous, preview, local
   const confirmed = !pending && /\b(verified|confirmed)\b/.test(q)
   const level = q.match(/\b(high|low|medium|urgent|critical)\b/)?.[1]
   const id = question.match(/#([\w-]+)/)?.[1]
-  const locations = [...new Set(rows.map(r=>r.location_name).filter(Boolean))]
+  const placeKey=name=>name?filterLanguage(words(name)):''
+  const locations = [...new Set(rows.map(r=>placeKey(r.location_name)).filter(Boolean))]
     .filter(n=>(' '+q+' ').includes(' '+words(n)+' ')).sort((a,b)=>b.length-a.length)
   const place = locations[0]
   const now=Date.now()
@@ -30,7 +31,7 @@ export async function retrieve({question, rows, lookup, previous, preview, local
   let candidates = rows.filter(r=>
     (!range || (stamp(r)<=now && stamp(r)>=now-range)) &&
     (!follow || previous.includes(r.id)) && (!id || String(r.id)===id) &&
-    (!place || r.location_name===place) && (!pending || !verified(r)) &&
+    (!place || placeKey(r.location_name)===place) && (!pending || !verified(r)) &&
     (!confirmed || verified(r)) &&
     (!level || urgency(r).toLowerCase()=== (['urgent','critical'].includes(level)?'high':level)))
   const topic = (' '+q+' ').replace(place?' '+words(place)+' ':'__',' ')

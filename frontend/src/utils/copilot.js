@@ -6,7 +6,8 @@ const uncertain = /\b(not|no|never|without|false|denied|unconfirmed|rumou?r|mayb
 export const risky = text => unsafe.test(text)
 const tokens = text => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []
 const filler = new Set('a an the is are has have been of at on in near to from and by report reports reported that there according'.split(' '))
-const terms = text => tokens(text).filter(t=>!filler.has(t))
+// Normalize only explicit causal phrases, keeping cause and effect in order.
+const terms = text => tokens(text.replace(/\b(?:due to|because of)\b/gi,'because')).filter(t=>!filler.has(t))
 
 // One source per model call keeps citations out of model control.
 export function evidence(sources){
@@ -22,8 +23,10 @@ export function evidence(sources){
 
 export function messages(question, item){
   if(question===null)return [
-    {role:'system',content:'Summarize the report in one sentence using only its words. Keep the original subject and object.'},
-    {role:'user',content:item.text}
+    {role:'system',content:'Summarize each report in one sentence. Preserve the original words and order.'},
+    {role:'user',content:'Report: Residents report a broken pipe flooding the yard.'},
+    {role:'assistant',content:'A broken pipe is flooding the yard.'},
+    {role:'user',content:'Report: '+item.text}
   ]
   const prompt = (q,report) => 'Question: '+q+'\nEvidence: '+report.replace(/\s+/g,' ')+'\nShort answer:'
   return [
@@ -43,7 +46,7 @@ export async function checkedGeneration(question,item,decode){
   const ok=grounded(first,item)
   const length=terms(item.text).length
   if(ok && (length>6 || terms(first).length>=length))return first
-  const echo=terms(first).some(word=>terms(question).includes(word)&&!terms(item.text).includes(word))
+  const echo=terms(first).join(' ')===terms(question).join(' ')
   const retry=await decode(ok || echo?'What happened?':null)
   if(grounded(retry,item) && (!ok || terms(retry).length>terms(first).length))return retry
   return ok?first:null

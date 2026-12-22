@@ -113,3 +113,28 @@ test('A fabricated actor cannot replace the actor in a report',async()=>{
   assert.equal(await checkedGeneration('Who helped?',item,async()=>attempts.shift()),item.text)
   assert.equal(await checkedGeneration('Who helped?',item,async()=>'Drivers moved patients to the shelter.'),null)
 })
+test('Quantity of water is distinct from a report count',async()=>{
+  const records=[{id:1,description:'Water reached the basement steps.'}]
+  for(const q of ['तहखाने में कितना पानी है','Basement me kitna paani hai']){
+    const r=await fastAnswer({question:q,rows:records},new AbortController().signal)
+    assert.equal(r.countOnly,false)
+    assert.equal(r.sources[0].id,1)
+  }
+})
+test('Future questions in Hindi and Hinglish are declined',async()=>{
+  for(const q of ['अगले महीने पानी बढ़ेगा क्या','Agle week kya hoga']){
+    const r=await fastAnswer({question:q,rows},new AbortController().signal)
+    assert.deepEqual(r.sources,[])
+  }
+})
+test('Causal paraphrases must preserve both sides and their order',()=>{
+  const item={text:'The footpath is closed because of an electrical fault.'}
+  assert.ok(grounded('The footpath is closed due to an electrical fault.',item))
+  assert.ok(!grounded('An electrical fault is due to the closed footpath.',item))
+  assert.ok(!grounded('The footpath is closed due to a landslide.',item))
+})
+test('A translated landmark selects the correct city even with competing clinics',async()=>{
+  const records=['Pune','Delhi'].map((location_name,id)=>({location_name,id,description:'The clinic is flooded.'}))
+  const r=await fastAnswer({question:'पुणे में क्लिनिक का हाल',rows:records},new AbortController().signal)
+  assert.deepEqual(r.sources.map(s=>s.id),[0])
+})
