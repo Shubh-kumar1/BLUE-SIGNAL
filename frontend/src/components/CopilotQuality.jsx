@@ -20,6 +20,7 @@ export default function CopilotQuality(){
     {Object.entries(languages).map(([k,label])=><div className="cp-lang" key={k}>
       {label}<progress aria-label={label+' questions passed'} value={held[k][0]} max={held[k][1]}/>{ratio(held[k])}
     </div>)}
+    <p>After fixes · Same questions replayed · {ratio(data.replay.all)} passed · {ratio(data.replay.sources)} exact sources</p>
     <table>
       <caption>Checks passed by task</caption>
       <thead><tr><th>Task</th><th>Retest</th><th>Unseen</th></tr></thead>

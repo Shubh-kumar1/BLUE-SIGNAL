@@ -19,4 +19,4 @@ const failures=held.cases.filter(c=>!c.correct).map(c=>({
   reason:!c.expected.length?'Should decline':!c.exact?'Source mismatch':c.type==='count'?'Count mismatch':!c.text?'No generated answer':'Missing detail'
 }))
 writeFileSync(new URL('../frontend/src/utils/quality.json',import.meta.url),
-  JSON.stringify({held:summarize(held),tuning:summarize(tuning),failures},null,2)+'\n')
+  JSON.stringify({replay:summarize(read('unseen-v4-retest')),held:summarize(held),tuning:summarize(tuning),failures},null,2)+'\n')

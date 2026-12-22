@@ -1,5 +1,6 @@
 // Match incident concepts across scripts, preserving the original report text.
 const groups = [
+  'shed sheds शेड शेडों shedon',
   'tanker tankers टैंकर',
   'truck trucks lorry ट्रक',
   'carpark garage parking basement बेसमेंट पार्किंग तहखाने तहखाना',

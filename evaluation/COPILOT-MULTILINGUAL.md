@@ -23,3 +23,7 @@ Run from the repository root with the cached ONNX model, tokenizer and evaluatio
     node evaluation/publish-evaluation.mjs
 
 The publisher uses the recorded first attempt and original-set replay. It checks for exact question reuse across previous suites. Related topics and paraphrases remain possible.
+
+## Post-release replay
+
+[Same V4 questions after fixes](unseen-v4-retest.json) passed 50/50 including 42/42 source sets. Shed terms now match across scripts and count filters ignore feed qualifiers. This is a regression run, separate from the original 48/50.

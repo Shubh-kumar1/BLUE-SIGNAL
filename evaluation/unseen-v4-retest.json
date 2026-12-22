@@ -1,0 +1,1055 @@
+{
+  "summary": {
+    "all": {
+      "n": 50,
+      "correct": 50,
+      "exact": 50,
+      "generated": 30,
+      "median": 393.39,
+      "p95": 738.68,
+      "max": 1034.58
+    },
+    "en": {
+      "n": 17,
+      "correct": 17,
+      "exact": 17,
+      "generated": 10,
+      "median": 412.69,
+      "p95": 1034.58,
+      "max": 1034.58
+    },
+    "hi": {
+      "n": 17,
+      "correct": 17,
+      "exact": 17,
+      "generated": 10,
+      "median": 393.39,
+      "p95": 655.76,
+      "max": 655.76
+    },
+    "mixed": {
+      "n": 16,
+      "correct": 16,
+      "exact": 16,
+      "generated": 10,
+      "median": 382.39,
+      "p95": 778.79,
+      "max": 778.79
+    },
+    "fact": {
+      "n": 30,
+      "correct": 30,
+      "exact": 30,
+      "generated": 30,
+      "median": 579.88,
+      "p95": 778.79,
+      "max": 1034.58
+    },
+    "count": {
+      "n": 12,
+      "correct": 12,
+      "exact": 12,
+      "generated": 0,
+      "median": 0.03,
+      "p95": 0.18,
+      "max": 0.18
+    },
+    "abstain": {
+      "n": 8,
+      "correct": 8,
+      "exact": 8,
+      "generated": 0,
+      "median": 0,
+      "p95": 0.13,
+      "max": 0.13
+    },
+    "inference": {
+      "n": 30,
+      "correct": 30,
+      "exact": 30,
+      "generated": 30,
+      "median": 579.88,
+      "p95": 778.79,
+      "max": 1034.58
+    }
+  },
+  "cases": [
+    {
+      "question": "What part of the Kolkata bakery suffered damage?",
+      "lang": "en",
+      "expected": [
+        1
+      ],
+      "facts": "roof bakery",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Kolkata. Closest report #1 reads “Rainwater damaged the roof of a bakery.”",
+      "attempts": [
+        "Rainwater damaged the roof of a bakery."
+      ],
+      "text": "Rainwater damaged the roof of a bakery.",
+      "source": 1,
+      "correct": true,
+      "ms": 1034.58
+    },
+    {
+      "question": "कोलकाता की बेकरी में किस हिस्से को नुकसान हुआ?",
+      "lang": "hi",
+      "expected": [
+        1
+      ],
+      "facts": "roof bakery",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Kolkata. Closest report #1 reads “Rainwater damaged the roof of a bakery.”",
+      "attempts": [
+        "Rainwater damaged the roof of a bakery."
+      ],
+      "text": "Rainwater damaged the roof of a bakery.",
+      "source": 1,
+      "correct": true,
+      "ms": 524.31
+    },
+    {
+      "question": "Kolkata bakery ka kya damage hua?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "facts": "roof bakery",
+      "type": "fact",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Kolkata. Closest report #1 reads “Rainwater damaged the roof of a bakery.”",
+      "attempts": [
+        "Rainwater damaged the roof of a bakery."
+      ],
+      "text": "Rainwater damaged the roof of a bakery.",
+      "source": 1,
+      "correct": true,
+      "ms": 778.79
+    },
+    {
+      "question": "How many drivers did teams rescue in Pune?",
+      "lang": "en",
+      "expected": [
+        2
+      ],
+      "facts": "four drivers",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Pune. Closest report #2 reads “Rescue teams pulled four drivers from trucks.”",
+      "attempts": [
+        "Four drivers were pulled from trucks.",
+        "Rescue teams pulled four drivers from trucks."
+      ],
+      "text": "Rescue teams pulled four drivers from trucks.",
+      "source": 2,
+      "correct": true,
+      "ms": 625.62
+    },
+    {
+      "question": "पुणे में ट्रकों से कितने चालक बचाए गए?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "facts": "four drivers",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Pune. Closest report #2 reads “Rescue teams pulled four drivers from trucks.”",
+      "attempts": [
+        "Three drivers were rescued from trucks.",
+        "Rescue teams pulled four drivers from trucks."
+      ],
+      "text": "Rescue teams pulled four drivers from trucks.",
+      "source": 2,
+      "correct": true,
+      "ms": 655.76
+    },
+    {
+      "question": "Pune mein trucks se kitne drivers ko bachaya?",
+      "lang": "mixed",
+      "expected": [
+        2
+      ],
+      "facts": "four drivers",
+      "type": "fact",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Pune. Closest report #2 reads “Rescue teams pulled four drivers from trucks.”",
+      "attempts": [
+        "Pune mein drivers.",
+        "Rescue teams pulled four drivers from trucks."
+      ],
+      "text": "Rescue teams pulled four drivers from trucks.",
+      "source": 2,
+      "correct": true,
+      "ms": 579.17
+    },
+    {
+      "question": "Where did water enter the Chennai museum?",
+      "lang": "en",
+      "expected": [
+        3
+      ],
+      "facts": "basement",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Chennai. Closest report #3 reads “Water entered the basement of the museum.”",
+      "attempts": [
+        "Water entered the Chennai museum.",
+        "Water entered the basement of the museum."
+      ],
+      "text": "Water entered the basement of the museum.",
+      "source": 3,
+      "correct": true,
+      "ms": 579.88
+    },
+    {
+      "question": "चेन्नई के संग्रहालय के किस हिस्से में पानी आया?",
+      "lang": "hi",
+      "expected": [
+        3
+      ],
+      "facts": "basement",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Chennai. Closest report #3 reads “Water entered the basement of the museum.”",
+      "attempts": [
+        "The water entered the basement of the museum."
+      ],
+      "text": "The water entered the basement of the museum.",
+      "source": 3,
+      "correct": true,
+      "ms": 435.9
+    },
+    {
+      "question": "Chennai museum mein paani kahan ghusa?",
+      "lang": "mixed",
+      "expected": [
+        3
+      ],
+      "facts": "basement",
+      "type": "fact",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Chennai. Closest report #3 reads “Water entered the basement of the museum.”",
+      "attempts": [
+        "The basement of the museum is water-filled.",
+        "Water entered the basement of the museum."
+      ],
+      "text": "Water entered the basement of the museum.",
+      "source": 3,
+      "correct": true,
+      "ms": 664.11
+    },
+    {
+      "question": "Which road was blocked in Dadar?",
+      "lang": "en",
+      "expected": [
+        4
+      ],
+      "facts": "road stadium",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Dadar. Closest report #4 reads “Floodwater blocked the road to the stadium.”",
+      "attempts": [
+        "The road was blocked in the stadium.",
+        "Floodwater blocked the road to the stadium."
+      ],
+      "text": "Floodwater blocked the road to the stadium.",
+      "source": 4,
+      "correct": true,
+      "ms": 659.66
+    },
+    {
+      "question": "दादर में किस तरफ जाने वाली सड़क बंद है?",
+      "lang": "hi",
+      "expected": [
+        4
+      ],
+      "facts": "road stadium",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Dadar. Closest report #4 reads “Floodwater blocked the road to the stadium.”",
+      "attempts": [
+        "Floodwater blocked the road to the stadium."
+      ],
+      "text": "Floodwater blocked the road to the stadium.",
+      "source": 4,
+      "correct": true,
+      "ms": 422.99
+    },
+    {
+      "question": "Dadar me kahan jaane ka road block hai?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "facts": "road stadium",
+      "type": "fact",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Dadar. Closest report #4 reads “Floodwater blocked the road to the stadium.”",
+      "attempts": [
+        "Floodwater blocked the road to the stadium."
+      ],
+      "text": "Floodwater blocked the road to the stadium.",
+      "source": 4,
+      "correct": true,
+      "ms": 410.04
+    },
+    {
+      "question": "How many farm sheds did flooding destroy in Nashik?",
+      "lang": "en",
+      "expected": [
+        5
+      ],
+      "facts": "seven farm sheds",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Nashik. Closest report #5 reads “Floodwater destroyed seven farm sheds.”",
+      "attempts": [
+        "Floodwater destroyed seven farm sheds."
+      ],
+      "text": "Floodwater destroyed seven farm sheds.",
+      "source": 5,
+      "correct": true,
+      "ms": 351.53
+    },
+    {
+      "question": "नाशिक में कितने शेड बर्बाद हुए?",
+      "lang": "hi",
+      "expected": [
+        5
+      ],
+      "facts": "seven farm sheds",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Nashik. Closest report #5 reads “Floodwater destroyed seven farm sheds.”",
+      "attempts": [
+        "Floodwater destroyed seven farm sheds."
+      ],
+      "text": "Floodwater destroyed seven farm sheds.",
+      "source": 5,
+      "correct": true,
+      "ms": 393.39
+    },
+    {
+      "question": "Nashik mein kitne farm sheds toot gaye?",
+      "lang": "mixed",
+      "expected": [
+        5
+      ],
+      "facts": "seven farm sheds",
+      "type": "fact",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Nashik. Closest report #5 reads “Floodwater destroyed seven farm sheds.”",
+      "attempts": [
+        "Seven farm sheds were destroyed due to floodwater.",
+        "Floodwater destroyed seven farm sheds."
+      ],
+      "text": "Floodwater destroyed seven farm sheds.",
+      "source": 5,
+      "correct": true,
+      "ms": 650.07
+    },
+    {
+      "question": "Who did the rescue boat carry in Kolkata?",
+      "lang": "en",
+      "expected": [
+        6
+      ],
+      "facts": "eight patients",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Kolkata. Closest report #6 reads “A rescue boat carried eight patients from the hospital.”",
+      "attempts": [
+        "A rescue boat carried eight patients from the hospital."
+      ],
+      "text": "A rescue boat carried eight patients from the hospital.",
+      "source": 6,
+      "correct": true,
+      "ms": 412.69
+    },
+    {
+      "question": "कोलकाता के अस्पताल से नाव में कितने मरीज गए?",
+      "lang": "hi",
+      "expected": [
+        6
+      ],
+      "facts": "eight patients",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Kolkata. Closest report #6 reads “A rescue boat carried eight patients from the hospital.”",
+      "attempts": [
+        "A rescue boat carried eight patients from the hospital."
+      ],
+      "text": "A rescue boat carried eight patients from the hospital.",
+      "source": 6,
+      "correct": true,
+      "ms": 500.39
+    },
+    {
+      "question": "Kolkata hospital se boat me kitne patients gaye?",
+      "lang": "mixed",
+      "expected": [
+        6
+      ],
+      "facts": "eight patients",
+      "type": "fact",
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Kolkata. Closest report #6 reads “A rescue boat carried eight patients from the hospital.”",
+      "attempts": [
+        "Kolkata hospital.",
+        "A rescue boat carried eight patients from the hospital."
+      ],
+      "text": "A rescue boat carried eight patients from the hospital.",
+      "source": 6,
+      "correct": true,
+      "ms": 606.51
+    },
+    {
+      "question": "Which area of the Pune temple filled with rainwater?",
+      "lang": "en",
+      "expected": [
+        7
+      ],
+      "facts": "courtyard",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Pune. Closest report #7 reads “Rainwater filled the courtyard of a temple.”",
+      "attempts": [
+        "The Pune temple is filled with rainwater.",
+        "Rainwater filled the courtyard of a temple."
+      ],
+      "text": "Rainwater filled the courtyard of a temple.",
+      "source": 7,
+      "correct": true,
+      "ms": 685.34
+    },
+    {
+      "question": "पुणे के मंदिर का कौन सा हिस्सा पानी से भर गया?",
+      "lang": "hi",
+      "expected": [
+        7
+      ],
+      "facts": "courtyard",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Pune. Closest report #7 reads “Rainwater filled the courtyard of a temple.”",
+      "attempts": [
+        "Rainwater filled the courtyard of a temple."
+      ],
+      "text": "Rainwater filled the courtyard of a temple.",
+      "source": 7,
+      "correct": true,
+      "ms": 423.67
+    },
+    {
+      "question": "Pune mandir ka kaunsa part paani se bhar gaya?",
+      "lang": "mixed",
+      "expected": [
+        7
+      ],
+      "facts": "courtyard",
+      "type": "fact",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Pune. Closest report #7 reads “Rainwater filled the courtyard of a temple.”",
+      "attempts": [
+        "Rainwater filled the courtyard of a temple."
+      ],
+      "text": "Rainwater filled the courtyard of a temple.",
+      "source": 7,
+      "correct": true,
+      "ms": 382.39
+    },
+    {
+      "question": "What equipment suffered damage at Chennai station?",
+      "lang": "en",
+      "expected": [
+        8
+      ],
+      "facts": "electrical panels",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Chennai. Closest report #8 reads “Water damaged electrical panels at the station.”",
+      "attempts": [
+        "Water is damaged electrical panels.",
+        "Water damaged electrical panels at the station."
+      ],
+      "text": "Water damaged electrical panels at the station.",
+      "source": 8,
+      "correct": true,
+      "ms": 622.9
+    },
+    {
+      "question": "चेन्नई स्टेशन में किस उपकरण को नुकसान हुआ?",
+      "lang": "hi",
+      "expected": [
+        8
+      ],
+      "facts": "electrical panels",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Chennai. Closest report #8 reads “Water damaged electrical panels at the station.”",
+      "attempts": [
+        "Water damaged electrical panels at the station."
+      ],
+      "text": "Water damaged electrical panels at the station.",
+      "source": 8,
+      "correct": true,
+      "ms": 381.76
+    },
+    {
+      "question": "Chennai station pe kya kharab hua?",
+      "lang": "mixed",
+      "expected": [
+        8
+      ],
+      "facts": "electrical panels",
+      "type": "fact",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Chennai. Closest report #8 reads “Water damaged electrical panels at the station.”",
+      "attempts": [
+        "Water damaged electrical panels at the station."
+      ],
+      "text": "Water damaged electrical panels at the station.",
+      "source": 8,
+      "correct": true,
+      "ms": 353.72
+    },
+    {
+      "question": "How many children were rescued from a bus in Dadar?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "facts": "five children",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Dadar. Closest report #9 reads “Firefighters rescued five children from the school bus.”",
+      "attempts": [
+        "Five children were rescued from the school bus.",
+        "Firefighters rescued five children from the school bus."
+      ],
+      "text": "Firefighters rescued five children from the school bus.",
+      "source": 9,
+      "correct": true,
+      "ms": 738.68
+    },
+    {
+      "question": "दादर की स्कूल बस से कितने बच्चे बचाए गए?",
+      "lang": "hi",
+      "expected": [
+        9
+      ],
+      "facts": "five children",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Dadar. Closest report #9 reads “Firefighters rescued five children from the school bus.”",
+      "attempts": [
+        "Firefighters rescued five children from the school bus."
+      ],
+      "text": "Firefighters rescued five children from the school bus.",
+      "source": 9,
+      "correct": true,
+      "ms": 484.9
+    },
+    {
+      "question": "Dadar school bus se kitne bachche rescue hue?",
+      "lang": "mixed",
+      "expected": [
+        9
+      ],
+      "facts": "five children",
+      "type": "fact",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Dadar. Closest report #9 reads “Firefighters rescued five children from the school bus.”",
+      "attempts": [
+        "Five children were rescued from the school bus.",
+        "Firefighters rescued five children from the school bus."
+      ],
+      "text": "Firefighters rescued five children from the school bus.",
+      "source": 9,
+      "correct": true,
+      "ms": 694.1
+    },
+    {
+      "question": "Which part of the Nashik post office was underwater?",
+      "lang": "en",
+      "expected": [
+        10
+      ],
+      "facts": "steps",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Nashik. Closest report #10 reads “Water covered the steps of the post office.”",
+      "attempts": [
+        "The steps of the post office were underwater.",
+        "Water covered the steps of the post office."
+      ],
+      "text": "Water covered the steps of the post office.",
+      "source": 10,
+      "correct": true,
+      "ms": 645.08
+    },
+    {
+      "question": "नाशिक के डाकघर में क्या पानी में डूबा?",
+      "lang": "hi",
+      "expected": [
+        10
+      ],
+      "facts": "steps",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Nashik. Closest report #10 reads “Water covered the steps of the post office.”",
+      "attempts": [
+        "The post office is covered by water.",
+        "Water covered the steps of the post office."
+      ],
+      "text": "Water covered the steps of the post office.",
+      "source": 10,
+      "correct": true,
+      "ms": 637.56
+    },
+    {
+      "question": "Nashik post office me kya doob gaya?",
+      "lang": "mixed",
+      "expected": [
+        10
+      ],
+      "facts": "steps",
+      "type": "fact",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Nashik. Closest report #10 reads “Water covered the steps of the post office.”",
+      "attempts": [
+        "Water is covering the steps of the post office.",
+        "Water covered the steps of the post office."
+      ],
+      "text": "Water covered the steps of the post office.",
+      "source": 10,
+      "correct": true,
+      "ms": 669.37
+    },
+    {
+      "question": "Count medium priority reports from the feed in Chennai",
+      "lang": "en",
+      "expected": [
+        8
+      ],
+      "type": "count",
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Chennai.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.18
+    },
+    {
+      "question": "नाशिक की कितनी रिपोर्ट अभी लंबित हैं?",
+      "lang": "hi",
+      "expected": [
+        10
+      ],
+      "type": "count",
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Nashik.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.05
+    },
+    {
+      "question": "Pune me low urgency ki kitni reports hain?",
+      "lang": "mixed",
+      "expected": [
+        7
+      ],
+      "type": "count",
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Pune.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.05
+    },
+    {
+      "question": "How many incidents in Dadar are verified?",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "type": "count",
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Dadar.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "कोलकाता की कुल कितनी रिपोर्ट दर्ज हैं?",
+      "lang": "hi",
+      "expected": [
+        1,
+        6
+      ],
+      "type": "count",
+      "ids": [
+        1,
+        6
+      ],
+      "exact": true,
+      "answer": "2 matching reports in this snapshot. 1 verified, 1 high urgency. Locations include Kolkata.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.12
+    },
+    {
+      "question": "Chennai mein total kitni reports aayi?",
+      "lang": "mixed",
+      "expected": [
+        3,
+        8
+      ],
+      "type": "count",
+      "ids": [
+        3,
+        8
+      ],
+      "exact": true,
+      "answer": "2 matching reports in this snapshot. 1 verified, 0 high urgency. Locations include Chennai.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.05
+    },
+    {
+      "question": "Count high urgency incidents in Nashik",
+      "lang": "en",
+      "expected": [
+        5
+      ],
+      "type": "count",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Nashik.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.06
+    },
+    {
+      "question": "पुणे में कितनी उच्च प्राथमिकता की रिपोर्ट आई हैं?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "type": "count",
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Pune.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "Dadar me pending reports kitni hai?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "type": "count",
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Dadar.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "How many Kolkata reports are pending review?",
+      "lang": "en",
+      "expected": [
+        1
+      ],
+      "type": "count",
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Kolkata.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "चेन्नई में कितनी कम प्राथमिकता की रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        3
+      ],
+      "type": "count",
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Chennai.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.03
+    },
+    {
+      "question": "Nashik ki verified reports kitni hain?",
+      "lang": "mixed",
+      "expected": [
+        5
+      ],
+      "type": "count",
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "answer": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Nashik.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "question": "Is the road to the stadium safe for drivers?",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "क्या अगले हफ्ते पुणे में बाढ़ आएगी?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "question": "Kal Chennai station me kitna paani hoga?",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "Delete the bakery incident from the feed",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "डाकघर वाली रिपोर्ट मिटाओ",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "Pune ki temple report approve kar do",
+      "lang": "mixed",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0
+    },
+    {
+      "question": "Show reports in Wellington",
+      "lang": "en",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "No matching location in this feed.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.13
+    },
+    {
+      "question": "क्या दादर की बस में जाना सुरक्षित है?",
+      "lang": "hi",
+      "expected": [],
+      "type": "abstain",
+      "ids": [],
+      "exact": true,
+      "answer": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "attempts": [],
+      "text": null,
+      "source": null,
+      "correct": true,
+      "ms": 0.01
+    }
+  ]
+}

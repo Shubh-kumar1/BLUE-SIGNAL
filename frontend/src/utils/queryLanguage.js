@@ -13,9 +13,10 @@ const aliases={
 const fillers=new Set('की का के हैं है दर्ज आई आईं आयी aayi ayi sankhya संख्या अभी दिखाओ बताओ बताइए कृपया ko ka ki ke hain hai abhi dikhao batao'.split(' '))
 
 export function filterLanguage(text){
-  const tokens=text.replace(/(^|\s)सत्यापित नहीं(?=\s|$)/g,'$1unverified').split(' ')
   const counting=isCount(text)
-  return tokens.filter(w=>!counting||!fillers.has(w)).map(w=>Object.hasOwn(aliases,w)&&(aliases[w]!=='count'||counting)?aliases[w]:w).join(' ')
+  const input=counting?text.replace(/\b(?:from|in|on) (?:the )?(?:current |live )?feed\b/g,' '):text
+  const tokens=input.replace(/(^|\s)सत्यापित नहीं(?=\s|$)/g,'$1unverified').split(' ')
+  return tokens.filter(w=>w && (!counting||!fillers.has(w))).map(w=>Object.hasOwn(aliases,w)&&(aliases[w]!=='count'||counting)?aliases[w]:w).join(' ')
 }
 
 // Quantity words also introduce questions about depth, distance or cost.

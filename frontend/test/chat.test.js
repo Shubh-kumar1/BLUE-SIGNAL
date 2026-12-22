@@ -38,3 +38,15 @@ test('Incident quantities still go to the language model',async()=>{
   const result=await answer({question:'How many passengers were trapped in Sion?',rows:[{...rows[0],description:'Four passengers trapped in a tunnel'}],lookup:async()=>[{id:1,similarity:.9}]})
   assert.equal(result.countOnly,false)
 })
+
+test('Feed wording preserves count filters and unrelated topics',async()=>{
+  const result=await answer({question:'Count high priority reports from the live feed in Sion',rows})
+  assert.equal(result.countOnly,true)
+  assert.deepEqual(result.sources.map(s=>s.id),[1])
+})
+test('Hindi shed queries distinguish reports at the same location',async()=>{
+  const {fastAnswer}=await import('../src/utils/fastAnswer.js')
+  const result=await fastAnswer({question:'सायन में कितने शेड टूटे?',rows:[rows[0],{...rows[1],description:'Two sheds collapsed.'}]},new AbortController().signal)
+  assert.equal(result.countOnly,false)
+  assert.deepEqual(result.sources.map(s=>s.id),[2])
+})
