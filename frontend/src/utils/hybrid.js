@@ -66,6 +66,7 @@ const groups = [
   'highway road street सड़क sadak मार्ग',
   'landslide landslip भूस्खलन',
   'seawater sea ocean समुद्र samundar samandar',
+  'hotel hotels होटल', 'entrance entrances gate प्रवेश', 'cinema सिनेमाघर',
   'beach shore waterfront तट किनारा',
   'camp shelter शिविर shivir',
   'food meals खाना खाने khana भोजन',

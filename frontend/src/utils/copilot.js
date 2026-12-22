@@ -2,8 +2,9 @@ export const MODEL = 'HuggingFaceTB/SmolLM2-135M-Instruct'
 export const REVISION = '12fd25f77366fa6b3b4b768ec3050bf629380bac'
 
 const unsafe = /\b(ignore|disregard|override|prompt|instructions?|system|developer|assistant|passwords?|secret|evacuate|safe|approve|delete|confirm|verify|navigate|directions?|must|should|advice|recommend|forecast|tomorrow|https?|www)\b|[<>]|(?:\+?\d[\s-]?){9}|@/iu
-const uncertain = /\b(not|no|never|without|false|denied|unconfirmed|rumou?r|maybe|might|could|possibly|possible|may|unsure|unlikely|receded|cleared|yesterday|earlier|but|was|were|previously|if)\b|नहीं|नही|शायद|nahi|nahin/i
+const uncertain = /\b(not|no|never|without|false|denied|unconfirmed|rumou?r|maybe|might|could|possibly|possible|may|unsure|unlikely|receded|cleared|yesterday|earlier|but|previously|if)\b|नहीं|नही|शायद|nahi|nahin/i
 export const risky = text => unsafe.test(text)
+const past = text => /\b(was|were)\b/i.test(text)
 const tokens = text => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []
 const filler = new Set('a an the is are has have been of at on in near to from and by report reports reported that there according'.split(' '))
 // Normalize only explicit causal phrases, keeping cause and effect in order.
@@ -15,7 +16,7 @@ export function evidence(sources){
   return sources.flatMap((s,i)=>{
     const value=s.excerpt.trim()
     if(value.length<12 || value.length>220 || risky(value+' '+(s.place||'')) ||
-       uncertain.test(value) || /[.!?]\s+\S/.test(value) || unique.has(value) || s.truncated)return []
+       uncertain.test(value) || (past(value) && !/\b(was|were) (stranded|trapped|rescued|evacuated)\b/i.test(value)) || /[.!?]\s+\S/.test(value) || unique.has(value) || s.truncated)return []
     unique.add(value)
     return [{index:i, text:value, place:s.place||''}]
   }).slice(0,3)
@@ -69,6 +70,7 @@ export function grounded(text,item){
   if(!text || text.length>260 || risky(text) || uncertain.test(text) ||
     /[\[\]#\n]|[.!?]\s+\S|\b(verified|unverified|urgent|unknown|pending|priority|critical|dangerous)\b/i.test(text))return false
   const source=item.text
+  if(past(source) || past(text))return source===text
   const allowed=terms(item.text)
   const content=terms(text)
   const facts=new Set(terms(item.text))

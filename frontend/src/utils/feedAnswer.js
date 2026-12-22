@@ -35,7 +35,7 @@ export async function retrieve({question, rows, lookup, previous, preview, local
     (!confirmed || verified(r)) &&
     (!level || urgency(r).toLowerCase()=== (['urgent','critical'].includes(level)?'high':level)))
   const topic = (' '+q+' ').replace(place?' '+words(place)+' ':'__',' ')
-    .replace(/\b(what|about|the|is|are|there|of|them|ones|those|and|only|which|where|how|many|show|list|me|all|any|in|at|near|for|do|we|have|reports?|floods?|incidents?|give|summary|situation|overview|latest|recent|high|low|medium|urgency|critical|urgent|verified|confirmed|pending|unverified|not|awaiting|review|right|now|status|count|please)\b/g,' ').trim()
+    .replace(/\b(what|about|the|is|are|there|of|them|ones|those|and|only|which|where|how|many|show|list|me|all|any|in|at|near|for|do|we|have|reports?|floods?|incidents?|give|summary|situation|overview|latest|recent|high|low|medium|priority|urgency|critical|urgent|verified|confirmed|pending|unverified|not|awaiting|review|right|now|status|count|please)\b/g,' ').trim()
   if(!place && /^(?:show |list |how many )?(?:flood )?reports (?:in|at|near) /i.test(q)) return empty('No matching location in this feed.')
   if(/\b(latest|recent|newest)\b/.test(q)) candidates.sort((a,b)=>stamp(b)-stamp(a))
   const semantic = !id && !!topic

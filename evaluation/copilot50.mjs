@@ -7,7 +7,7 @@ import {evidence,checkedGeneration} from '../frontend/src/utils/copilot.js'
 import {generate} from '../frontend/api/copilot.mjs'
 const file=name=>new URL(name,import.meta.url)
 const dataset=process.argv[5]||'copilot50'
-assert.ok(['copilot50','heldout','unseen-v2','unseen-v3'].includes(dataset))
+assert.ok(['copilot50','heldout','unseen-v2','unseen-v3','unseen-v4'].includes(dataset))
 const {incidents,counts,refusals}=JSON.parse(readFileSync(file(dataset+'.json')))
 const rows=incidents.map(([location_name,urgency_level,verified,description],i)=>({id:i+1,location_name,urgency_level,verified,description}))
 const questions=incidents.flatMap(([, , , ,facts,...queries],i)=>queries.map((question,j)=>({
@@ -29,7 +29,7 @@ for(const c of questions){
   const exact=ids.slice().sort((a,b)=>a-b).join()===c.expected.join()
   const attempts=[]
   let text=null,source=null
-  if(ids.length && !/\b(how many|count|total)\b/i.test(c.question) && !r.countOnly){
+  if(ids.length && !r.countOnly){
     const [item]=evidence(r.sources)
     if(item){
       text=await checkedGeneration(c.question,item,async q=>{
