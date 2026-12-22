@@ -68,6 +68,9 @@ async function run(){
       console.log('current match',await match.locator('small').innerText())
       await agent.locator('li').first().waitFor()
       if(i)assert.match(await agent.locator('li').first().innerText(),/immediate human review/)
+      await a.locator('.fusion div').last().getByText(/^(?:[0-9.]+ mm|Unavailable)$/).waitFor({timeout:18000})
+      if(await a.locator('.fusion div').last().getByText(/^[0-9.]+ mm$/).isVisible())
+        await agent.getByText(/Checks run .*evidence/).waitFor()
       const more=agent.getByRole('button',{name:/Show .* more checks/})
       if(await more.isVisible())await more.click()
       await agent.getByRole('button',{name:'AI review #'+ids[i],exact:true}).click()
@@ -75,10 +78,26 @@ async function run(){
       console.log('recommendations',await agent.locator('li b').allTextContents())
       console.log('weather',await a.locator('.fusion div').last().innerText())
       if(i){
+        await agent.getByRole('button',{name:'Report #'+ids[i],exact:true}).click()
+        assert.equal(await a.locator('#incident-source:focus').count(),1)
+      }
+      const weather=agent.getByRole('button',{name:'Open-Meteo #'+ids[i],exact:true})
+      if(await a.locator('.fusion div').last().getByText(/^[0-9.]+ mm$/).isVisible()){
+        await weather.waitFor({timeout:5000})
+        await weather.click()
+        assert.equal(await a.locator('#ai-review:focus').count(),1)
+        const mm=await a.locator('.fusion div').last().locator('b').innerText()
+        assert.match(mm,/^[0-9.]+ mm$/)
+        assert.ok((await agent.innerText()).includes(mm+' modeled'))
+        console.log('weather source verified',ids[i])
+      }
+      if(i || await agent.getByText('Compare possible duplicates before counting').isVisible()){
         const related=agent.locator('li').filter({hasText:'Compare possible duplicates'})
         await related.getByRole('button',{name:'Similarity check #'+ids[i],exact:true}).click()
         assert.equal(await a.locator('#duplicate-evidence:focus').count(),1)
-        await related.getByRole('button',{name:'Report #'+ids[0],exact:true}).click()
+        await related.getByRole('button',{name:'Report #'+ids[1-i],exact:true}).click()
+        await detail.getByText(marker+' '+(2-i),{exact:true}).first().waitFor()
+        console.log('related source verified',ids[i],ids[1-i])
       }
     }
     console.log('PASS cited report navigation',ids[1],ids[0])
