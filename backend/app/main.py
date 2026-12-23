@@ -163,7 +163,11 @@ class PrivateResponses:
         await self.app(scope, receive, protected)
 
 
+from app import telemetry
+app.add_middleware(telemetry.Observe)
 app.add_middleware(PrivateResponses)
+app.get("/metrics", include_in_schema=False)(telemetry.metrics)
+app.get("/internal/traces", include_in_schema=False)(telemetry.traces)
 
 
 @app.get("/api/posts/{post_id:int}/photo")
@@ -457,6 +461,7 @@ def persist_citizen_report(
                 post.status = "pending_review"
             if server_scores() or not manual_review_only():
                 db.add(AIJob(report_id=report.id))
+                telemetry.remember(report.id)
             queue_stream_change(db)
             db.commit()
             db.refresh(post)

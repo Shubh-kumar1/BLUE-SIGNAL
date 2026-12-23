@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
+from app.telemetry import stage, trace
 from app.models.ai_job import AIJob
 from app.models.post import Post
 from app.models.report import Report
@@ -74,7 +75,10 @@ class AIJobWorker:
             job_id, report_id, image_filename = job
             image_path = str(self.upload_folder / image_filename) if image_filename else None
             try:
-                succeeded = self.process_report(report_id, image_path)
+                with stage("job", report_id) as span:
+                    succeeded = self.process_report(report_id, image_path)
+                    if not succeeded:
+                        span.set_status(trace.StatusCode.ERROR)
             except Exception:
                 logger.exception("AI job %s failed unexpectedly", job_id)
                 succeeded = False

@@ -91,3 +91,7 @@ Desktop.ini
 /backend/model_bundle/*.egg-info/
 
 /frontend/api/weights/
+# Machine-local observability credentials and runtime state
+*.token
+monitoring/targets.json
+monitoring/*.password

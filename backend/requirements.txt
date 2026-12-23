@@ -26,3 +26,6 @@ langsmith==0.7.9
 
 # Build pinned assets into the deployment. Run pip from backend/.
 ./model_bundle
+prometheus-client==0.22.1
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2

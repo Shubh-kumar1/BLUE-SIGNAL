@@ -23,7 +23,9 @@ def infer(script, args, payload):
         "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "BLUESIGNAL_PACKAGED",
     ) if key in os.environ}
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", TOKENIZERS_PARALLELISM="false")
-    with _model_slot:
+    from app.telemetry import stage
+    model = "minilm" if script == "embed.py" else ("clip" if args == ["photo"] else "distilbert")
+    with stage(model), _model_slot:
         proc = subprocess.run(
             [sys.executable, str(Path(__file__).with_name(script)), *args],
             input=payload, stdout=subprocess.PIPE, timeout=200, check=True, env=env,
