@@ -29,6 +29,11 @@ function add(parent,tag,text){
   parent.append(node)
   return node
 }
+function jobData(metrics) {
+  const value=name=>Number(metrics.split('\n').find(line=>line.startsWith('bluesignal_'+name+' '))?.split(' ').pop())
+  const latency=value('job_p95_seconds')
+  return {online:value('jobs_available')===1,p95:Number.isFinite(latency)?latency.toFixed(2)+' s':'—'}
+}
 const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('')
 $('form').onsubmit=async event=>{
   event.preventDefault()
@@ -50,9 +55,8 @@ $('form').onsubmit=async event=>{
     const {spans}=await (await get('/internal/traces')).json()
     const counts=metrics.split('\n').filter(line=>line.startsWith('bluesignal_requests_total{'))
     const sum=pattern=>counts.filter(line=>pattern.test(line)).reduce((total,line)=>total+Number(line.split(' ').pop()),0)
-    const value=name=>metrics.split('\n').find(line=>line.startsWith('bluesignal_'+name+' '))?.split(' ').pop()
-    const latency=value('job_p95_seconds')
-    for(const [name,text] of [['Requests',sum(/./)],['Client errors',sum(/code="4/)],['Server errors',sum(/code="5/)],['AI job p95',latency?Number(latency).toFixed(2)+' s':'—'],['Job data',value('jobs_available')==='1'?'Online':'Offline']]){
+    const jobs=jobData(metrics)
+    for(const [name,text] of [['Requests',sum(/./)],['Client errors',sum(/code="4/)],['Server errors',sum(/code="5/)],['AI job p95',jobs.p95],['Job data',jobs.online?'Online':'Offline']]){
       add(add($('main'),'article',name),'b',text)
     }
     for(const span of spans.reverse()){

@@ -34,7 +34,9 @@ jobs:
           npm test
           npm run build
       - name: Replay frozen multimodal predictions
-        run: node ci/replay.mjs
+        run: |
+          node ci/replay.mjs
+          node ci/monitor.mjs
   docker:
     if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
