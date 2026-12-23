@@ -243,7 +243,7 @@ export default function AuthorityDashboard({ practice = false }) {
         </section>)}
       </div>
       <div className="ops-grid">
-        <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
+        <AuthorityMap demo={demo} rows={filtered} {...{active,select,filterKey}}/>
         <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed} reviewed={reviewed}/>
       </div>
       {rows && !search.loading && !search.error && <Briefing rows={filtered} {...{open,status,updated}}/>}

@@ -79,3 +79,8 @@
 .ops-review {display:grid;gap:10px;margin:10px 0}
 .ops-review img {width:100%;height:auto;max-height:255px;object-fit:contain;border-radius:10px;background:#edf4f9}
 .ops-review strong {color:#076751}
+.ops-canvas .geo-badge{display:grid;place-items:center;background:#07566b;color:white;border:3px solid white;border-radius:50%;font:bold 16px system-ui;box-shadow:0 0 0 7px #007b9345,0 3px 10px #15263842}
+.ops-canvas .geo-panel{position:absolute;right:10px;top:10px;z-index:800;display:grid;gap:5px;background:#fffffff7;border:1px solid #cfdee9;border-radius:12px;padding:12px;box-shadow:0 3px 14px #13263c20;max-height:42%;overflow:auto;max-width:62%;color:#133451;font:14px/1.4 system-ui}
+.ops-canvas .geo-panel button{padding:6px 8px;text-align:left;color:#07566b;background:#eff8fa;white-space:normal;overflow-wrap:anywhere;height:auto}
+.ops-canvas .geo-panel button:hover{background:#daf3f4}
+.ops-canvas .geo-panel small{color:#47617a}

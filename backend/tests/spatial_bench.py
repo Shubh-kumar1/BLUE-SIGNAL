@@ -34,15 +34,19 @@ with engine.connect() as db:
             times.append((perf_counter()-start)*1000)
         return result, round(median(times),3)
     for mode in ("off","on"):
+        run("SET LOCAL enable_seqscan="+("off" if mode=="on" else "on"))
+        statement = sql + " /* " + mode + " */"
         run("SET LOCAL enable_indexscan="+mode)
         run("SET LOCAL enable_bitmapscan="+mode)
-        plan = str(run("EXPLAIN (FORMAT JSON) "+sql).scalar_one())
+        plan = str(run("EXPLAIN (FORMAT JSON) "+statement).scalar_one())
+        print(plan[:1200],flush=True)
         assert ("ix_reports_geog" in plan) == (mode == "on")
-        n, ms = measure(lambda: run(sql).scalar_one())
+        n, ms = measure(lambda: run(statement).scalar_one())
         if mode == "off":
             baseline = n
         assert n == baseline and n > 0
         print("Spatial radius",mode,n,ms,"ms",flush=True)
+    run("SET LOCAL enable_seqscan=on")
     result, ms = measure(lambda: groups(list(range(11,511))))
     assert sum(map(len,result)) == 500
     print("Spatial clusters",len(result),ms,"ms",flush=True)

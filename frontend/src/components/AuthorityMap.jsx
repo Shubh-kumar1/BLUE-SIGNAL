@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import { colors, coords, located, urgency } from '../utils/authority'
 import {sites} from '../utils/river'
 import {RiverLegend,RiverMarkers,useRiverRisk} from './RiverRisk'
+import Hotspots from './Hotspots'
 import RiverExplanation from './RiverExplanation'
 
 function Density({ points }) {
@@ -69,22 +70,23 @@ function View({ points, active, reset }) {
   return null
 }
 
-export default function AuthorityMap({ rows, active, select, filterKey }) {
+export default function AuthorityMap({ rows, active, select, filterKey, demo }) {
   const [mode,setMode]=useState('Heatmap')
   const risk=mode==='River risk' && !active
+  const hotspots=mode==='Hotspots' && !active
   const heat=mode==='Heatmap'
   const outlook=useRiverRisk(risk)
   const [site,setSite]=useState(null)
   const selected=risk && outlook.data?.rows?.find(r=>r.name===site && r.features)
   useEffect(()=>{if(!selected)setSite(null)},[selected])
-  useEffect(()=>{if(active && mode==='River risk')setMode('Pins')},[active,mode])
+  useEffect(()=>{if(active && ['Hotspots','River risk'].includes(mode))setMode('Pins')},[active,mode])
   const [reset, setReset] = useState(0)
   const [failed, setFailed] = useState(false)
   const points = useMemo(() => rows.filter(located), [rows])
   return <section className="ops-card ops-map">
     <header><h2>Flood map</h2>
-      <div className="ops-tabs">{['Heatmap','Pins','River risk'].map(name =>
-        <button key={name} aria-pressed={mode===name} onClick={() => {if(name==='River risk')select(null);setMode(name)}}>{name}</button>)}</div>
+      <div className="ops-tabs">{['Heatmap','Pins','Hotspots','River risk'].map(name =>
+        <button key={name} aria-pressed={mode===name} onClick={() => {if(name==='River risk'||name==='Hotspots')select(null);setMode(name)}}>{name}</button>)}</div>
       <button onClick={() => { select(null); setReset(v => v+1) }}>Fit map</button>
     </header>
     <MapContainer center={[21,79]} zoom={4} scrollWheelZoom={false} className="ops-canvas">
@@ -94,7 +96,8 @@ export default function AuthorityMap({ rows, active, select, filterKey }) {
       <View points={risk?sites:points} active={active} reset={(risk?'river':filterKey) + ':' + reset}/>
       {risk && <RiverMarkers data={outlook.data} choose={setSite}/>}
       {heat && <Density points={points}/>}
-      {!risk && points.map(row => <CircleMarker key={row.id} center={coords(row)}
+      {hotspots && <Hotspots points={points} demo={demo} select={select}/> }
+      {!risk && !hotspots && points.map(row => <CircleMarker key={row.id} center={coords(row)}
         radius={active === row ? 10 : heat ? 5 : 8}
         pathOptions={{ color:'white', weight:2, fillOpacity:1, fillColor:heat ? '#163856' : colors[urgency(row)] }}
         eventHandlers={{click: () => select(row)}}>
@@ -102,7 +105,7 @@ export default function AuthorityMap({ rows, active, select, filterKey }) {
       </CircleMarker>)}
     </MapContainer>
     {selected && <RiverExplanation row={selected} data={outlook.data} close={()=>setSite(null)}/>}
-    {risk?<RiverLegend {...outlook} choose={setSite}/>:<footer>{heat ? <span>Report density　Low <i/> High</span> : <span>Pin colour shows urgency</span>}
+    {risk?<RiverLegend {...outlook} choose={setSite}/>:<footer>{hotspots ? <span>Report groups · unverified reports included</span> : heat ? <span>Report density　Low <i/> High</span> : <span>Pin colour shows urgency</span>}
       <span>{failed ? 'Street tiles unavailable' : points.length + ' of ' + rows.length + ' mapped'}</span>
     </footer>}
   </section>
