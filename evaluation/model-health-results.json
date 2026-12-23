@@ -1,0 +1,26 @@
+{
+  "stable": {
+    "trials": 500,
+    "accuracyAlerts": 2,
+    "driftAlerts": 2
+  },
+  "accuracyDrop": {
+    "trials": 500,
+    "accuracyAlerts": 497,
+    "driftAlerts": 5
+  },
+  "distributionShift": {
+    "trials": 500,
+    "accuracyAlerts": 0,
+    "driftAlerts": 500
+  },
+  "both": {
+    "trials": 500,
+    "accuracyAlerts": 492,
+    "driftAlerts": 500
+  },
+  "localMs": {
+    "median": 0.121,
+    "p95": 0.278
+  }
+}

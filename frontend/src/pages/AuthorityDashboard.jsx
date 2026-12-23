@@ -1,3 +1,5 @@
+import {health} from '../utils/modelHealth'
+import {HealthAlerts} from '../components/ModelHealth'
 import Investigation,{useInvestigations} from '../components/Investigation'
 import Evaluation from '../components/Evaluation'
 import {reviewQueue,triage} from '../utils/reviewQueue'
@@ -65,7 +67,7 @@ function Review({ row, demo, confirmed }) {
   </div>
 }
 
-function Reports({ search, allRows, open, analysis, active, rows, select, demo, ready, confirmed }) {
+function Reports({ search, allRows, open, analysis, active, rows, select, demo, ready, confirmed, reviewed }) {
   const [limit, setLimit] = useState(60)
   const [priority,setPriority]=useState(true)
   const ordered=useMemo(()=>priority && !search.matches ? reviewQueue(rows,demo) : rows,[rows,demo,priority,search.matches])
@@ -96,7 +98,7 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
       <Investigation result={investigation(active)} row={active} rows={allRows} open={open}/>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
       <Duplicates row={active} rows={allRows} demo={demo} open={open}/>
-      <ReportAnalysis analysis={analysis} row={active} demo={demo}/>
+      <ReportAnalysis analysis={analysis} row={active} demo={demo} reviewed={reviewed}/>
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}
     </div> : <div className="ops-list">
@@ -123,7 +125,8 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
 export default function AuthorityDashboard({ practice = false }) {
   const navigate = useNavigate()
   const demo = practice
-  const { rows, status, updated, confirmed } = useAuthorityFeed(demo)
+  const { rows, status, updated, confirmed, reviewed } = useAuthorityFeed(demo)
+  const models=useMemo(()=>['text','photo'].map(k=>health(rows||[],k)),[rows])
   const search = useSemantic(rows,demo)
   const analysis = useReportAnalysis(rows, demo)
   const [mine, setMine] = useState(false)
@@ -191,7 +194,7 @@ export default function AuthorityDashboard({ practice = false }) {
           <div role="status">
             <strong className={'ops-status ' + status.toLowerCase()}>{status === 'Sign in again' ? <Link to="/auth?portal=authority">{status}</Link> : '● ' + status}</strong>
             {demo ? ' Local citizen reports and simulated Mumbai data' :
-              status === 'Polling' ? ' Stream unavailable · Refreshing every 30 seconds' :
+              status === 'Polling' ? ' Stream unavailable · Refreshing every 4 seconds' :
               status === 'Disconnected' || status === 'Reconnecting' ? ' Data may be outdated' : ''}
             {updated && ' · Updated ' + updated.toLocaleTimeString()}
           </div>
@@ -200,6 +203,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <div>Export all {['csv','json'].map(format => <button disabled={!rows?.length} key={format}
           onClick={() => exportAll(format)}>↓ {format.toUpperCase()}</button>)}</div>
       </div>
+      {!demo && <HealthAlerts models={models}/>}
       <ReportChat {...{rows,demo,open,updated,status}}/>
       <SemanticBar search={search} demo={demo} reset={resetFilters}/>
       <div className="ops-controls" onChange={() => select(null)}>
@@ -226,10 +230,10 @@ export default function AuthorityDashboard({ practice = false }) {
       </div>
       <div className="ops-grid">
         <AuthorityMap rows={filtered} {...{active,select,filterKey}}/>
-        <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed}/>
+        <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed} reviewed={reviewed}/>
       </div>
       {rows && !search.loading && !search.error && <Briefing rows={filtered} {...{open,status,updated}}/>}
-      <Evaluation {...{rows,status,updated,demo}}/>
+      <Evaluation {...{rows,status,updated,demo,models,open}}/>
       <h2 id="analytics">Report analytics</h2>
       {rows ? <div className="ops-charts">
         <Chart title="Urgency" rows={filtered} group={urgency} palette={colors}/>

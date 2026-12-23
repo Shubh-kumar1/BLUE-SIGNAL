@@ -1,3 +1,4 @@
+import {ReviewLabel} from './ModelHealth'
 import Evidence,{useWeather} from './Evidence'
 import React, { useEffect, useRef, useState } from 'react'
 import { kindsFor, nextAnalysis, serverPending } from '../utils/analysisQueue'
@@ -178,7 +179,7 @@ export function ScoreLine({row, demo, analysis}) {
   }).join(' · ')}{evidence && <><br/>{evidence.headline}{evidence.rain!=null && <> · {evidence.rain} mm / 24 h</>}</>}</small>
 }
 
-export default function ReportAnalysis({ row, demo, analysis }) {
+export default function ReportAnalysis({ row, demo, analysis, reviewed }) {
   const results = analysis.results(row)
   const kinds = kindsFor(row)
   const hasPhoto = kinds.length > 1
@@ -187,12 +188,14 @@ export default function ReportAnalysis({ row, demo, analysis }) {
   const retry = kinds.some(kind => results[kind] === 'Unavailable')
   return <section id="ai-review" tabIndex={-1} className="report-ai" aria-label="AI review">
     <div className="ai-heading"><strong>AI review</strong><small>{demo ? 'On this device' : kinds.every(k => results[k]?.label) ? 'Saved' : serverPending(row) ? 'Server processing' : 'Automatic'}</small></div>
+    {!demo && reviewed && <small>Label the evidence independently for model monitoring. Leave uncertain cases blank. Saving a label does not verify the incident.</small>}
     {hasPhoto && <Evidence value={analysis.weather(row,results)}/>}
     {kinds.map(kind => {
       const result = results[kind]
       const percent = result?.label && Math.round(result.score * 100)
       return <div key={kind} className="ai-result">
         <div><b>{kind === 'text' ? 'Report text' : 'Photo'}</b> · {result?.model === 'distilbert-mnli-v1' ? 'DistilBERT v1' : names[kind]}</div>
+        {!demo && <ReviewLabel kind={kind} row={row} onSave={reviewed}/>}
         {result?.label ? <>
           <div className="ai-score"><span>{result.label}</span><b>{percent}%</b></div>
           <meter min="0" max="1" value={result.score} aria-label={kind + ' model confidence'}/>

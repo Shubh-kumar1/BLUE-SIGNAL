@@ -127,5 +127,13 @@ export default function useAuthorityFeed(demo) {
     setRows(old => updateReports(old || [], { ...report, can_verify: false }))
     setUpdated(new Date())
   }
-  return { rows, status, updated, confirmed }
+  function reviewed(id,kind,item){
+    setRows(old=>old?.map(row=>{
+      if(row.id!==id)return row
+      const data=row.browser_analysis||{}
+      if(data.reviews?.[kind]?.revision>=item.revision)return row
+      return {...row,browser_analysis:{...data,reviews:{...data.reviews,[kind]:item}}}
+    }))
+  }
+  return { rows, status, updated, confirmed, reviewed }
 }

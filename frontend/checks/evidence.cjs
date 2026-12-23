@@ -19,6 +19,16 @@ async function check(){
      return route.fulfill({json:{hourly_units:{precipitation:'mm'},hourly:{time,precipitation:time.map(()=>1)}}})
    })
    await page.goto('http://127.0.0.1:5298/checks/evidence.html')
+   await page.route('**/api/auth/authority/hotspots/0/reviews/text',route=>{
+     assert.equal(route.request().method(),'PUT')
+     const body=route.request().postDataJSON()
+     assert.equal(body.revision,0)
+     assert.equal(body.label,'drainage or rain concerns')
+     return route.fulfill({json:{...body,revision:1}})
+   })
+   await page.getByLabel('Authority label · text').selectOption({label:'drainage or rain concerns'},{timeout:4000})
+   await page.getByRole('button',{name:'Save label'}).click()
+   await page.getByRole('button',{name:'Correct label'}).waitFor({timeout:4000})
    const panel=page.getByLabel('Multimodal evidence')
    await panel.getByText(offline?'Unavailable':'24 mm',{exact:true}).waitFor({timeout:7000})
    assert.match(await panel.innerText(),/Flood signals agree/)
@@ -33,10 +43,15 @@ async function check(){
    assert.equal(await page.locator('#duplicate-evidence:focus').count(),1)
    await agent.getByRole('button',{name:'Report #1',exact:true}).click({timeout:3000})
    await agent.getByText('Resolve the photo and text mismatch').waitFor({timeout:3000})
+   await page.getByText('Try drift example',{exact:true}).click()
+   await page.getByRole('alert').getByText(/Accuracy down 20 percentage points/).waitFor({timeout:3000})
+   assert.match(await page.locator('.accuracy').first().innerText(),/74%/)
+   await page.getByText('Exit example',{exact:true}).click()
+   assert.equal(await page.getByRole('alert').count(),0)
    assert.equal(requests,1)
    await page.close()
   }
-  console.log('PASS automatic evidence, shared grid, unavailable weather')
+  console.log('PASS review save, accuracy and drift alerts, automatic evidence, shared grid, unavailable weather')
  }finally{await browser.close();server.httpServer.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})

@@ -23,3 +23,13 @@
 .drift-row :first-child{text-align:left}
 .drift-card details,.ops .evaluation details p{margin-top:10px}
 @media(max-width:920px){.drift-grid{grid-template-columns:1fr}.ops .evaluation{padding:14px}}
+.ops .health-alert{border:1px solid #f3bc78;border-left:5px solid #b45309;background:#fff7e9;color:#743810;border-radius:12px;margin:12px 0;padding:14px 18px;line-height:1.65}
+.ops .health-alert a{font-weight:650;color:#174986}
+.ops #model-health{scroll-margin-top:90px;margin-top:24px}
+.ops .accuracy details button{display:block;text-align:left;background:#fff;color:#154488;border:1px solid #c6d8ec;border-radius:8px;padding:8px;margin:6px 0;width:100%}
+.ops .outcome{display:grid;gap:6px;min-width:0;padding:10px 0}
+.ops .outcome label{display:grid;min-width:0;gap:6px}
+.ops .outcome select{background:white;color:#173455;border:1px solid #acbfd7;border-radius:8px;padding:9px;width:100%;min-width:0}
+.ops .outcome button{justify-self:start;padding:7px 12px}
+.ops .outcome button:disabled{opacity:.55;cursor:default}
+.ops .accuracy progress{margin-top:6px}
