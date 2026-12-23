@@ -46,6 +46,8 @@ Start with the [PostgreSQL and Vite setup](docs/engineering.md#local-development
 
 [API monitoring, tracing and Grafana](monitoring/README.md)
 
+[PostGIS hotspot clustering and benchmark](evaluation/SPATIAL.md)
+
 ## Explore the code
 
 | Area | Entry points |
