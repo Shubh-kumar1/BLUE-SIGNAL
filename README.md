@@ -42,6 +42,8 @@ These tests measure separate tasks. Hosted latency depends on network conditions
 
 Start with the [PostgreSQL and Vite setup](docs/engineering.md#local-development). The manual review path needs no cloud AI keys. Authority registration requires a private invitation. Use synthetic reports for development and keep account credentials out of Git.
 
+[![BlueSignal quality](https://github.com/Shubh-kumar1/BLUE-SIGNAL/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Shubh-kumar1/BLUE-SIGNAL/actions/workflows/quality.yml) · [Docker, regression checks and production releases](docs/delivery.md)
+
 ## Explore the code
 
 | Area | Entry points |
