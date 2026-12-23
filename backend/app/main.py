@@ -479,6 +479,22 @@ def hotspots(db: Session = Depends(get_db), user: User = Depends(authority_user)
     return {"hotspots": map_reports(db)}
 
 
+class ClusterRequest(BaseModel):
+    ids: list[int] = Field(min_length=3, max_length=500)
+
+
+@app.post("/api/auth/authority/clusters")
+def spatial_clusters(payload: ClusterRequest, db: Session = Depends(get_db),
+                     user: User = Depends(authority_user)):
+    from app.services.spatial import clusters
+    if any(i < 1 or i > 2147483647 for i in payload.ids):
+        raise HTTPException(422, "Invalid report ID")
+    groups = clusters(db, payload.ids)
+    if groups is None:
+        raise HTTPException(503, "Spatial index unavailable")
+    return {"groups": groups}
+
+
 class BrowserScore(BaseModel):
     label: str = Field(max_length=80)
     score: float = Field(strict=True, ge=0, le=1, allow_inf_nan=False)

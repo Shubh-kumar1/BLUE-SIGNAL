@@ -81,3 +81,8 @@ jobs:
           exit 1
       - name: Check private Prometheus scrape and Grafana queries
         run: bash monitoring/check.sh
+      - name: PostGIS migration, clustering and spatial benchmark
+        run: |
+          docker run -d --name geo --network isolated -e POSTGRES_PASSWORD=ci_only postgis/postgis:17-3.5
+          timeout 90 bash -c 'until docker exec geo pg_isready -h 127.0.0.1 -U postgres; do sleep 2; done'
+          docker run --rm --network isolated -e DATABASE_URL=postgresql://postgres:ci_only@geo/postgres bluesignal-checks sh -ec 'python -m alembic upgrade head && PYTHONPATH=. python tests/spatial_bench.py'

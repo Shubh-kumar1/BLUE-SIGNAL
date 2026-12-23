@@ -875,5 +875,15 @@ class BlueSignalAPITests(unittest.TestCase):
         )
 
 
+    def test_spatial_filter_access(self):
+        path = "/api/auth/authority/clusters"
+        self.register("visitor")
+        self.register("mapper", "authority", authority_registration_token="test-authority-invitation")
+        def call(user, ids):
+            return self.client.post(path, headers=self.auth(self.login(user)), json={"ids": ids})
+        self.assertEqual(call("visitor", [1,2,3]).status_code, 403)
+        self.assertEqual(call("mapper", list(range(1,502))).status_code, 422)
+        self.assertEqual(call("mapper", [1,2,3]).status_code, 503)
+
 if __name__ == "__main__":
     unittest.main()
