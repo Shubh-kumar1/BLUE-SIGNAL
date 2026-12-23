@@ -1,3 +1,4 @@
+import {estimate} from './outlook.js'
 import model from './flowModel.json' with {type:'json'}
 export const sites=model.sites
 export const day=(now,offset=0)=>new Date(now+offset*86400000).toISOString().slice(0,10)
@@ -26,8 +27,12 @@ export function predict(rivers,rainfall,now){
     const sum=a=>a.reduce((s,n)=>s+n,0)
     const t=site.threshold
     const features=[q[6]/t,(q[6]-q[4])/t,p[6],sum(p.slice(4)),sum(p),t]
+    const sequence=[...features,(q[6]-q[5])/t,(q[6]-q[0])/t,sum(q)/7/t,Number(day(now,-1).slice(5,7))]
+    const outlook=[1,2,3].map(offset=>({
+      date:day(now,offset),...estimate(site,sequence,offset-1)
+    }))
     const result=score(features)
-    return {...site,features,flow:q[6],rain:sum(p),label:result>=model.threshold?'Elevated':'Below trigger'}
+    return {...site,features,outlook,flow:q[6],rain:sum(p),label:result>=model.threshold?'Elevated':'Below trigger'}
   })
 }
 let cache

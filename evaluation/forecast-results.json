@@ -1,0 +1,83 @@
+[
+  {
+    "day": 1,
+    "site": "Varanasi",
+    "ml": true,
+    "n": 1461,
+    "persistence": 299.019,
+    "mae": 148.241,
+    "coverage": 0.9014
+  },
+  {
+    "day": 1,
+    "site": "Patna",
+    "ml": true,
+    "n": 1461,
+    "persistence": 679.036,
+    "mae": 372.673,
+    "coverage": 0.8966
+  },
+  {
+    "day": 1,
+    "site": "Kalyan",
+    "ml": true,
+    "n": 1461,
+    "persistence": 47.632,
+    "mae": 37.368,
+    "coverage": 0.9008
+  },
+  {
+    "day": 2,
+    "site": "Varanasi",
+    "ml": true,
+    "n": 1461,
+    "persistence": 439.944,
+    "mae": 252.198,
+    "coverage": 0.9008
+  },
+  {
+    "day": 2,
+    "site": "Patna",
+    "ml": true,
+    "n": 1461,
+    "persistence": 976.857,
+    "mae": 594.253,
+    "coverage": 0.9069
+  },
+  {
+    "day": 2,
+    "site": "Kalyan",
+    "ml": true,
+    "n": 1461,
+    "persistence": 65.277,
+    "mae": 53.814,
+    "coverage": 0.8939
+  },
+  {
+    "day": 3,
+    "site": "Varanasi",
+    "ml": true,
+    "n": 1461,
+    "persistence": 572.971,
+    "mae": 354.934,
+    "coverage": 0.8857
+  },
+  {
+    "day": 3,
+    "site": "Patna",
+    "ml": true,
+    "n": 1461,
+    "persistence": 1246.818,
+    "mae": 810.515,
+    "coverage": 0.9049
+  },
+  {
+    "day": 3,
+    "site": "Kalyan",
+    "ml": true,
+    "n": 1461,
+    "persistence": 79.649,
+    "mae": 67.881,
+    "coverage": 0.8987
+  }
+]

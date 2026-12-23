@@ -24,6 +24,18 @@ export default function RiverExplanation({row,data,close}){
     <button className="river-close" onClick={close}>Close</button>
     <small>RIVER OUTLOOK · {data.target} UTC</small>
     <h2 id="why-river">{row.name} · {row.label}</h2>
+    {row.outlook && <section className="flow-days">
+      <h3>Three-day river forecast</h3>
+      <p>Daily discharge in m³/s · High-flow threshold {row.threshold.toFixed(1)}</p>
+      <table><thead><tr><th>UTC date</th><th>Estimate</th><th>Range</th></tr></thead>
+        <tbody>{row.outlook.map(d=><tr key={d.date}>
+          <td>{d.date}</td><td><b>{d.flow.toFixed(1)}</b>{d.above && ' · High'}</td>
+          <td>{d.low.toFixed(1)} – {d.high.toFixed(1)}</td>
+        </tr>)}</tbody>
+      </table>
+      <small>Experimental estimates using data through {day(data.time,-1)} UTC. Ranges use historical errors and may miss extremes. Street flooding cannot be inferred.</small>
+      <h3>Separate high-flow classifier · {data.target}</h3>
+    </section>}
     <p><b>{top.label}</b> had the strongest influence, pushing the model score {top.v>0?'up':'down'} from its baseline.</p>
     <div className="shap-key"><b>SHAP contributions</b><span>← Lower　 Higher →</span></div>
     {factors.map(({label,reading,v})=><div key={label} className="shap-factor">

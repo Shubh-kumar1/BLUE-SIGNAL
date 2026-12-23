@@ -31,7 +31,7 @@ export function RiverLegend({data,retry,choose}){
   return <footer className="river-legend">
     {data?.error?<><b>Current data unavailable</b><button onClick={retry}>Retry</button></>:
       <b>{data?'High-flow outlook · '+data.target+' UTC':'Loading rainfall and river flow…'}</b>}
-    {data?.rows && <div className="river-choices">Explain prediction {data.rows.map(r=>
+    {data?.rows && <div className="river-choices">3-day forecast &amp; explanation {data.rows.map(r=>
       <button key={r.name} disabled={!r.features} onClick={()=>choose(r.name)}>{r.name}</button>)}</div>}
     <span>Experimental XGBoost · Independent of report filters</span>
     <span>Estimates flow above the local 98th percentile. Street flooding and safety cannot be inferred.</span>

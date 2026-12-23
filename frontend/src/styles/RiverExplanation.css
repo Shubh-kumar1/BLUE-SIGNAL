@@ -13,3 +13,9 @@
 .shap-scale span{position:absolute;height:100%;border-radius:3px}
 .shap-factor strong{text-align:right;font-variant-numeric:tabular-nums}
 .shap-totals{margin:12px 0 6px;font-weight:600}
+.flow-days table{width:100%;border-collapse:collapse;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.flow-days th,.flow-days td{text-align:right;padding:8px 4px;border-bottom:1px solid #d6e4ec}
+.flow-days :is(th,td):first-child{text-align:left}
+.flow-days tbody{background:#f0f9fa;color:#07566b}
+.flow-days h3{margin:16px 0 5px}
+.flow-days small{color:#486077}

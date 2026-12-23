@@ -48,6 +48,8 @@ Start with the [PostgreSQL and Vite setup](docs/engineering.md#local-development
 
 [PostGIS hotspot clustering and benchmark](evaluation/SPATIAL.md)
 
+[Three-day discharge forecasts and historical benchmarks](evaluation/FORECAST.md)
+
 ## Explore the code
 
 | Area | Entry points |
