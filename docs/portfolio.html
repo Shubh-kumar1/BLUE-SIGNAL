@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlueSignal • Engineering portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dce7ed;color:#112f46;font:17px/1.5 'Segoe UI',sans-serif}
+main{max-width:820px;margin:auto}section{padding:7%;background:white;margin:24px 0}section:first-child{background:#092b43;color:#eefaff}
+header,footer{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid #849eac;padding-bottom:15px}
+header,b,small{font:700 13px/1.4 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+b,small,a{color:#006a67}section:first-child :is(b,small,a){color:#60e8cd}
+h1,h2{font-size:clamp(37px,6vw,61px);line-height:1.06;letter-spacing:-.045em;margin:38px 0 20px}
+h2{font-size:40px}h3{font-size:22px;margin:0 0 6px}p{margin:0 0 16px}
+article{padding:18px 0;border-top:1px solid #829ca966}article p{margin:0}
+aside{background:#113f59;padding:22px;margin:28px 0;border-left:4px solid #60e8cd}
+footer{border:0;border-top:1px solid #849eac;margin-top:24px;padding:17px 0 0;font-size:14px}
+figure{margin:16px 0}figure div{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:bold;margin:6px 0}
+i{display:block;background:#95abbc;height:14px;width:var(--bar)}div+div i{background:#008a80}
+@page{size:A4;margin:0}@media print{body{font-size:16px;print-color-adjust:exact}section{margin:0;min-height:296mm;break-after:page}section:last-child{break-after:auto}}
+</style><main>
+<section>
+<header>BlueSignal <small>Engineering portfolio / 01</small></header>
+<h1>From a flooded street<br>to a verified report</h1>
+<p>What happens when someone photographs a flooded underpass and loses signal before the upload finishes?</p>
+<aside><b>Design decision</b><br>Save the evidence on the device. Let the server acknowledge the report before AI analysis finishes. Give the final decision to a reviewer.</aside>
+<article><h3>01 &nbsp; Capture the evidence</h3><p>Citizens confirm a GPS position or move a map pin. An IndexedDB queue keeps the photo, description and location together. Retries reuse the submission ID.</p></article>
+<article><h3>02 &nbsp; Compare nearby reports</h3><p>PostgreSQL stores the report and analysis job together. MiniLM embeddings help find related accounts of the incident. LangGraph combines these matches with text and image predictions to suggest review priority.</p></article>
+<article><h3>03 &nbsp; Check the recommendation</h3><p>Authorities can inspect the photo, compare conflicting evidence and open reports cited by Copilot. Verification remains a separate human action.</p></article>
+<footer><a href="https://blue-signal.vercel.app">Open BlueSignal</a><a href="https://github.com/Shubh-kumar1/BLUE-SIGNAL/blob/main/docs/engineering.md">Architecture and setup ↗</a></footer>
+</section>
+<section>
+<header>BlueSignal <small>Benchmark evidence / 02</small></header>
+<h2>What changed under test?</h2>
+<article><b>01 / API performance</b><h3>6.26× the read throughput</h3>
+<figure><div><i style="--bar:11%"></i>12.83 req/s</div><div><i style="--bar:69%"></i>80.26 req/s</div></figure>
+<p>Filtering before vote aggregation and selecting fewer dashboard fields cut p95 latency from 2,262 to 339 ms. Each <a href="https://github.com/Shubh-kumar1/BLUE-SIGNAL/blob/main/evaluation/PHASE6.md">local PostgreSQL run</a> used 20 clients and 300 timed reads. Uploads and inference were excluded.</p></article>
+<article><b>02 / Multimodal review</b><h3>28 more floods flagged for review</h3>
+<figure><div><i style="--bar:29%"></i>40% recall</div><div><i style="--bar:69.6%"></i>96% recall</div></figure>
+<p>Allowing strong visual evidence to trigger review raised detections from 20 to 48 of 50 floods. False alarms rose from two to four. Precision reached 92.31% on <a href="https://github.com/Shubh-kumar1/BLUE-SIGNAL/blob/main/evaluation/RECALL.md">100 balanced validation pairs</a>. Rarer floods could lower precision.</p></article>
+<article><b>03 / Copilot</b><h3>48 of 50 multilingual checks passed</h3>
+<p>The <a href="https://github.com/Shubh-kumar1/BLUE-SIGNAL/blob/main/evaluation/COPILOT-MULTILINGUAL.md">first V4 attempt</a> covered English, Hindi and Hinglish on synthetic reports. Exact sources matched for 40 of 42 answerable prompts. All eight unsupported requests were declined.</p></article>
+<article><b>04 / Monitoring</b><h3>497 of 500 accuracy drops detected</h3>
+<p>Rolling review windows caught a simulated decline from 94% to 74% in 99.4% of trials. Two of 500 stable trials triggered a false accuracy alert.</p></article>
+<footer>BlueSignal · Technical case study<a href="https://github.com/Shubh-kumar1/BLUE-SIGNAL/tree/main/evaluation">Evaluation files ↗</a></footer>
+</section></main></html>
