@@ -1,5 +1,5 @@
 FROM python:3.12-slim AS api
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV UPLOAD_FOLDER=/tmp/uploads PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /srv/backend
 COPY backend/model_bundle/ model_bundle/
 COPY backend/requirements.txt .

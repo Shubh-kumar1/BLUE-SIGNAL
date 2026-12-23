@@ -1,0 +1,32 @@
+name: Verify production
+on:
+  workflow_run:
+    workflows: ["BlueSignal quality"]
+    types: [completed]
+    branches: [main]
+permissions: {}
+concurrency:
+  group: verify-production
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.repository.visibility == 'public' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verify deployed revision, page and service worker
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          site=https://blue-signal.vercel.app
+          for i in {1..24}; do
+            if curl -fsS --max-time 8 "$site/revision.json?build=$SHA" | jq -e --arg sha "$SHA" '.sha == $sha'; then
+              curl -fsS --max-time 15 "$site/" | grep -i 'BlueSignal'
+              curl -fsS --max-time 15 "$site/sw.js" -o sw.js
+              node --check sw.js
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Production revision did not match the verified commit"
+          exit 1

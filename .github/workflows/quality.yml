@@ -58,3 +58,18 @@ jobs:
       - name: DistilBERT, CLIP and multilingual MiniLM
         run: docker run --rm bluesignal-checks python /srv/ci/models.py
 
+      - name: Start the runtime image on the migrated database
+        run: |
+          docker build -t bluesignal-api .
+          docker run -d --name api --network isolated \
+            -e DATABASE_URL=postgresql://postgres:ci_only@pg/postgres \
+            -e SECRET_KEY="$(openssl rand -hex 32)" -e MANUAL_REVIEW_ONLY=true \
+            -e LOAD_AI_MODELS=false bluesignal-api
+          for i in {1..15}; do
+            if docker exec api python -c "import requests; assert requests.get('http://127.0.0.1:8000/api/health', timeout=3).json()['database']=='postgresql'"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs api
+          exit 1

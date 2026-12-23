@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node fetch-copilot.mjs && npm run build",
+  "buildCommand": "node fetch-copilot.mjs && npm run build && node release.mjs",
   "regions": ["bom1"],
   "functions": {
     "api/copilot.mjs": {
