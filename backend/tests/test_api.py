@@ -300,8 +300,7 @@ class BlueSignalAPITests(unittest.TestCase):
             self.assertEqual(self.client.get("/api/auth/practice", headers=headers).json()["role"],"authority")
             for endpoint in ("/api/auth/authority/hotspots", "/api/posts", "/api/auth/citizen/posts"):
                 self.assertEqual(self.client.get(endpoint,headers=headers).status_code,401)
-            with self.assertRaises(main.HTTPException):
-                main.query_user(None, token, "authority")
+            self.assertEqual(self.client.get("/api/auth/authority/hotspots/stream", headers=headers).status_code, 401)
             self.register("normalcitizen")
             normal = self.auth(self.login("normalcitizen"))
             self.assertEqual(self.client.get("/api/auth/practice",headers=normal).status_code,401)
@@ -603,13 +602,16 @@ class BlueSignalAPITests(unittest.TestCase):
         with SessionLocal() as db:
             self.assertIsNotNone(db.get(Report, report_id).verified_by)
             self.assertEqual(db.get(Post, post_id).status, "verified")
+        self.assertEqual(self.client.get("/api/auth/authority/reports/export", headers=self.auth(token)).status_code, 403)
         json_export = self.client.get(
-            f"/api/auth/authority/reports/export?format=json&token={authority_token}"
+            "/api/auth/authority/reports/export?format=json", headers=self.auth(authority_token)
         )
         self.assertEqual(json_export.status_code, 200)
+        self.assertEqual(json_export.headers["cache-control"], "private, no-store")
+        self.assertEqual(json_export.headers["x-content-type-options"], "nosniff")
         self.assertEqual(json.loads(json_export.text)[0]["report_id"], report_id)
         csv_export = self.client.get(
-            f"/api/auth/authority/reports/export?format=csv&token={authority_token}"
+            "/api/auth/authority/reports/export?format=csv", headers=self.auth(authority_token)
         )
         self.assertEqual(csv_export.status_code, 200)
         self.assertIn("report_id,post_id,title", csv_export.text)
@@ -827,7 +829,7 @@ class BlueSignalAPITests(unittest.TestCase):
         citizen_token = self.login("citizen1")
         with self.client.stream(
             "GET",
-            f"/api/posts/stream?token={citizen_token}",
+            "/api/posts/stream", headers=self.auth(citizen_token),
         ) as response:
             self.assertEqual(response.status_code, 200)
             first_line = next(response.iter_lines())
@@ -847,7 +849,7 @@ class BlueSignalAPITests(unittest.TestCase):
         authority_token = self.login("authority1")
         with self.client.stream(
             "GET",
-            f"/api/auth/authority/hotspots/stream?token={authority_token}",
+            "/api/auth/authority/hotspots/stream", headers=self.auth(authority_token),
         ) as response:
             self.assertEqual(response.status_code, 200)
             first_line = next(response.iter_lines())

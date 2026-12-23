@@ -38,7 +38,18 @@ async function main() {
       }
       poll()
       setInterval(poll,2000)
-      window.stream = new EventSource(api+'/api/auth/authority/hotspots/stream?token='+encodeURIComponent(token))
+      const stream=window.stream={}
+      fetch(api+'/api/auth/authority/hotspots/stream',{headers:{Authorization:'Bearer '+token}}).then(async response=>{
+        const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
+        let pending=''
+        for(;;){
+          const {done,value}=await reader.read()
+          if(done)return
+          const lines=(pending+value).split('\n')
+          pending=lines.pop()
+          for(const line of lines)if(line.startsWith('data: '))stream.onmessage({data:line.slice(6)})
+        }
+      })
       stream.onmessage = e=>{
         const {type,data}=JSON.parse(e.data)
         for(const row of type==='snapshot'? data : [data]) window.received[row.location_name] ??= Date.now()

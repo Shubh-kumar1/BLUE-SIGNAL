@@ -152,10 +152,23 @@ export default function AuthorityDashboard({ practice = false }) {
     ['Missing location',filtered.filter(r => !located(r)).length,'#874d12']
   ]
 
-  function exportAll(format) {
+  const [exportMessage,setExportMessage]=useState('')
+  async function exportAll(format) {
     if (!demo) {
-      const params = new URLSearchParams({ format, token:localStorage.getItem('token') })
-      window.open(API_BASE_URL + '/api/auth/authority/reports/export?' + params, '_blank', 'noopener')
+      setExportMessage('Preparing download…')
+      try {
+        const response=await fetch(API_BASE_URL+'/api/auth/authority/reports/export?format='+format,{
+          headers:{Authorization:'Bearer '+localStorage.getItem('token')},
+          cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000)
+        })
+        if(!response.ok)throw Error()
+        const link=document.createElement('a')
+        link.href=URL.createObjectURL(await response.blob())
+        link.download='reports.'+format
+        link.click()
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+        setExportMessage('')
+      }catch{setExportMessage('Export unavailable. Check your session and retry.')}
       return
     }
     const fields = ['id','title','description','location_name','latitude','longitude','status','urgency_level','flood_type','local','createdAt']
@@ -203,6 +216,7 @@ export default function AuthorityDashboard({ practice = false }) {
         <div>Export all {['csv','json'].map(format => <button disabled={!rows?.length} key={format}
           onClick={() => exportAll(format)}>↓ {format.toUpperCase()}</button>)}</div>
       </div>
+      {exportMessage && <p role="status">{exportMessage}</p>}
       {!demo && <HealthAlerts models={models}/>}
       <ReportChat {...{rows,demo,open,updated,status}}/>
       <SemanticBar search={search} demo={demo} reset={resetFilters}/>

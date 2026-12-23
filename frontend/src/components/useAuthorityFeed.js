@@ -1,3 +1,4 @@
+import {subscribe} from '../api/subscribe'
 import { list, sync } from '../utils/outbox'
 import { useEffect, useState } from 'react'
 import { reportRead } from '../api/reports'
@@ -86,8 +87,8 @@ export default function useAuthorityFeed(demo) {
     }
     refresh()
     const timer = setInterval(() => { if (!document.hidden) refresh() }, 4000)
-    if (window.EventSource) {
-      stream = new EventSource(url + '/stream?token=' + encodeURIComponent(token))
+    if (window.TextDecoderStream) {
+      stream = subscribe(url + '/stream',token)
       stream.onmessage = event => {
         try {
           const {type, data} = JSON.parse(event.data)

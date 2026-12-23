@@ -75,6 +75,12 @@ def run(tmp, dsn):
             requests.post(base+'/api/auth/register',json=dict(**login,role=role,email=role+'@example.org',
                 full_name='Local Test',authority_registration_token=auth)).raise_for_status()
             tokens.append(requests.post(base+'/api/auth/login',json=login).json()['token'])
+        if len(sys.argv)==2 and sys.argv[1] in ('before','after'):
+            from phase6 import measure
+            result = measure(dsn,base,tokens)
+            (here/('phase6-'+sys.argv[1]+'.json')).write_text(json.dumps(result,indent=2))
+            print(result)
+            return
         subprocess.run(['node',str(here/'outbox.cjs')],env=dict(os.environ,LOCAL_PASSWORD=password,
             REVIEW_TOKEN=tokens[0], LOCAL_DIST=str(tmp/'dist')),**options)
         with psycopg.connect(dsn) as db:

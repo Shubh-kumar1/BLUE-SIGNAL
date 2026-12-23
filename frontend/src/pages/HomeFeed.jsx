@@ -1,3 +1,4 @@
+import {subscribe} from '../api/subscribe'
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import ReportPhoto from '../components/ReportPhoto'
@@ -27,7 +28,7 @@ function HomeFeed() {
     loadPosts()
     // SSE subscription for real-time updates
     try {
-     const es = new EventSource(`${API_BASE_URL}/api/posts/stream?token=${encodeURIComponent(token)}`)
+     const es = subscribe(API_BASE_URL+'/api/posts/stream',token)
       esRef.current = es
       es.onmessage = (evt) => {
         try {

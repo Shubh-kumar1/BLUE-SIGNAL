@@ -48,7 +48,6 @@ from app.security import (
     current_user,
     hash_password,
     is_legacy_password_hash,
-    query_user,
     verify_password,
 )
 from app.services.classification_service import (
@@ -145,6 +144,28 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
 )
+
+
+class PrivateResponses:
+    """Set response headers without buffering SSE or image streams."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        async def protected(message):
+            if message["type"] == "http.response.start":
+                from starlette.datastructures import MutableHeaders
+                headers = MutableHeaders(scope=message)
+                headers["Cache-Control"] = "private, no-store"
+                headers["X-Content-Type-Options"] = "nosniff"
+                headers["Referrer-Policy"] = "no-referrer"
+            await send(message)
+        await self.app(scope, receive, protected)
+
+
+app.add_middleware(PrivateResponses)
+
+
 @app.get("/api/posts/{post_id:int}/photo")
 def read_photo(post_id: int, db: Session = Depends(get_db), user: User = Depends(current_user)):
     photo = db.get(ReportPhoto, post_id)
@@ -578,7 +599,7 @@ def vote(post_id: int, payload: VoteRequest, db: Session = Depends(get_db), user
         raise HTTPException(500, {"error": "Failed to record vote"})
     if db.get_bind().dialect.name != "postgresql":
         updated_post = next(
-            (item for item in posts_with_votes(db) if item["id"] == post_id),
+            (item for item in posts_with_votes(db, post_id=post_id) if item["id"] == post_id),
             None,
         )
         publish(post_listeners, {"type": "post", "data": updated_post})
@@ -603,23 +624,20 @@ def profile_by_username(username: str, db: Session = Depends(get_db), user: User
 
 
 @app.get("/api/auth/authority/hotspots/stream")
-def hotspot_stream(token: str | None = Query(default=None), db: Session = Depends(get_db)) -> StreamingResponse:
-    query_user(db, token, "authority")
+def hotspot_stream(user: User = Depends(authority_user), db: Session = Depends(get_db)) -> StreamingResponse:
     db.close()
     return stream(hotspot_listeners, load_hotspot_snapshot)
 
 
 @app.get("/api/posts/stream")
-def post_stream(token: str | None = Query(default=None), db: Session = Depends(get_db)) -> StreamingResponse:
-    query_user(db, token)
+def post_stream(user: User = Depends(current_user), db: Session = Depends(get_db)) -> StreamingResponse:
     db.close()
     return stream(post_listeners, load_post_snapshot)
 
 
 @app.get("/api/auth/authority/reports/export")
-def export_reports(format: str = Query(default="json"), token: str | None = Query(default=None),
+def export_reports(format: str = Query(default="json"), user: User = Depends(authority_user),
                    db: Session = Depends(get_db)):
-    query_user(db, token, "authority")
     rows = all_reports(db)
     export_rows = [{key: row.get(key) for key in ("report_id", "post_id", "title", "description", "urgency_level",
                                                    "flood_type", "confidence_score", "verified", "ai_summary",
@@ -743,10 +761,10 @@ def process_report(report_id: int, image_path: str | None) -> bool:
             return analysis_result is not None
 
         updated_hotspot = next(
-            (item for item in map_reports(task_db) if item["id"] == report_id),
+            (item for item in map_reports(task_db, report_id=report_id) if item["id"] == report_id),
             None,
         )
-        posts = posts_with_votes(task_db)
+        posts = posts_with_votes(task_db, post_id=report.post_id)
         updated_post = next((item for item in posts if item["id"] == report.post_id), None)
         publish(hotspot_listeners, {"type": "hotspot", "data": updated_hotspot})
         publish(post_listeners, {"type": "post", "data": updated_post})

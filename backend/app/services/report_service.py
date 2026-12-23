@@ -29,8 +29,8 @@ def create_report(db: Session, post: Post, user_id: int, urgency: str | None, fl
     return report
 
 
-def posts_with_votes(db: Session) -> list[dict]:
-    rows = db.execute(
+def posts_with_votes(db: Session, *, user_id: int | None = None, post_id: int | None = None) -> list[dict]:
+    query = (
         select(
             Post, User.username, User.authenticity_score,
             func.coalesce(func.sum(case((Vote.vote_type == "up", 1), else_=0)), 0).label("upvotes"),
@@ -39,7 +39,12 @@ def posts_with_votes(db: Session) -> list[dict]:
          .outerjoin(Vote, Vote.post_id == Post.id)
          .group_by(Post.id, User.username, User.authenticity_score)
          .order_by(Post.created_at.desc())
-    ).all()
+    )
+    if user_id is not None:
+        query = query.where(Post.user_id == user_id)
+    if post_id is not None:
+        query = query.where(Post.id == post_id)
+    rows = db.execute(query)
     output = []
     for post, username, score, upvotes, downvotes in rows:
         output.append({**post_payload(post), "username": username, "authenticity_score": score,
@@ -62,22 +67,22 @@ def user_posts(db: Session, user_id: int) -> list[dict]:
     return [{**post_payload(post), "username": post.user.username} for post in posts]
 
 
-def map_reports(db: Session) -> list[dict]:
-    rows = db.execute(
-        select(Report, Post, AIJob.status).join(Post, Post.id == Report.post_id)
-        .outerjoin(AIJob, AIJob.report_id == Report.id).order_by(Report.created_at.desc())
-    ).all()
-    return [{
-        "id": report.id, "post_id": report.post_id, "title": post.title,
-        "media_url": post.media_url, "verified": report.verified, "verified_at": report.verified_at,
-        "browser_analysis": report.browser_analysis, "analysis_status": job_status,
-        "can_verify": report.verified_by is None, "created_at": report.created_at,
-        "description": post.description, "urgency_level": report.urgency_level,
-        "flood_type": report.flood_type, "ai_summary": report.ai_summary,
-        "image_classification": report.image_classification,
-        "latitude": report.latitude, "longitude": report.longitude,
-        "location_name": report.location_name, "status": post.status,
-    } for report, post, job_status in rows]
+def map_reports(db: Session, *, report_id: int | None = None) -> list[dict]:
+    # Project only the wire fields. Keep photo bytes and ORM instances out of snapshots.
+    query = (
+        select(Report.id, Report.post_id, Post.title, Post.media_url, Report.verified,
+               Report.verified_at, Report.browser_analysis, AIJob.status.label("analysis_status"),
+               Report.verified_by.is_(None).label("can_verify"), Report.created_at,
+               Post.description, Report.urgency_level, Report.flood_type, Report.ai_summary,
+               Report.image_classification, Report.latitude, Report.longitude, Report.location_name,
+               Post.status)
+        .select_from(Report).join(Post, Post.id == Report.post_id)
+        .outerjoin(AIJob, AIJob.report_id == Report.id)
+        .order_by(Report.created_at.desc(), Report.id.desc())
+    )
+    if report_id is not None:
+        query = query.where(Report.id == report_id)
+    return [dict(row) for row in db.execute(query).mappings()]
 
 
 def all_reports(db: Session) -> list[dict]:
@@ -101,9 +106,9 @@ def user_profile(db: Session, user_id: int) -> dict | None:
     user = db.get(User, user_id)
     if not user:
         return None
-    profile_posts = posts_with_votes(db)
+    profile_posts = posts_with_votes(db, user_id=user_id)
     return {
         "username": user.username, "full_name": user.full_name,
         "authenticity_score": user.authenticity_score, "created_at": user.created_at,
-        "posts": [post for post in profile_posts if post["user_id"] == user_id],
+        "posts": profile_posts,
     }
