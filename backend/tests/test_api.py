@@ -147,6 +147,34 @@ class BlueSignalAPITests(unittest.TestCase):
                     self.assertNotIn(private, str(call))
 
     @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true"})
+    def test_model_review_is_authority_only_and_revision_checked(self):
+        self.register("source")
+        self.register("annotator", "authority", authority_registration_token="test-authority-invitation")
+        citizen = self.auth(self.login("source"))
+        auth = self.auth(self.login("annotator"))
+        created = self.client.post("/api/auth/citizen/posts", headers=citizen,
+                                   json={"description": "Heavy rain", "latitude": 19, "longitude": 72}).json()
+        root = "/api/auth/authority/hotspots"
+        base = root + "/" + str(created["report_id"])
+        path = base + "/reviews/text"
+        payload = dict(label="drainage or rain concerns", model="distilbert-hybrid-v2", revision=0)
+        def put(data, headers=auth):
+            return self.client.put(path, headers=headers, json=data)
+        self.assertEqual(put(payload, citizen).status_code, 403)
+        self.assertEqual(put(payload).status_code, 409)
+        pred = dict(label="flooding or rising water", score=0.86)
+        self.client.put(base + "/scores/text", headers=auth, json=pred)
+        self.assertEqual(put(dict(payload, label="unknown")).status_code, 422)
+        self.assertEqual(put(dict(payload, model="obsolete")).status_code, 409)
+        self.assertEqual(put(payload).json()["revision"], 1)
+        self.assertEqual(put(payload).status_code, 409)
+        self.assertEqual(put(dict(payload, revision=1, label=pred["label"])).json()["revision"], 2)
+        row = self.client.get(root, headers=auth).json()["hotspots"][0]
+        self.assertFalse(row["verified"])
+        self.assertEqual(row["browser_analysis"]["text"]["score"], 0.86)
+        self.assertEqual(row["browser_analysis"]["reviews"]["text"]["revision"], 2)
+
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true"})
     def test_authority_scores_are_idempotent_and_separate_from_verification(self):
         self.register("writer")
         self.register("reader", "authority", authority_registration_token="test-authority-invitation")

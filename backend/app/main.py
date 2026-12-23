@@ -464,6 +464,39 @@ BROWSER_MODELS = {
 }
 
 
+class ModelReview(BaseModel):
+    label: str = Field(max_length=80)
+    model: str = Field(max_length=64)
+    revision: int = Field(strict=True, ge=0)
+
+
+@app.put("/api/auth/authority/hotspots/{report_id:int}/reviews/{kind}")
+def review_prediction(report_id: int, kind: str, body: ModelReview,
+                      db: Session = Depends(get_db), user: User = Depends(authority_user)):
+    if kind not in BROWSER_MODELS or body.label not in BROWSER_MODELS[kind][1]:
+        raise HTTPException(422, "Unknown review label")
+    report = db.get(Report, report_id, with_for_update=True)
+    if report is None:
+        raise HTTPException(404, "Report not found")
+    scores = report.browser_analysis or {}
+    prediction = scores.get(kind) or {}
+    if (prediction.get("model") != body.model or body.model != BROWSER_MODELS[kind][0]
+            or prediction.get("label") not in BROWSER_MODELS[kind][1]
+            or not prediction.get("analyzed_at")):
+        raise HTTPException(409, "Current prediction required")
+    reviews = scores.get("reviews", {})
+    previous = reviews.get(kind, {})
+    if previous.get("revision", 0) != body.revision:
+        raise HTTPException(409, "Review changed. Refresh before editing.")
+    item = dict(label=body.label, model=body.model, prediction=prediction["label"],
+                analyzed_at=prediction["analyzed_at"], reviewer=user.id, revision=body.revision + 1,
+                reviewed_at=datetime.now(timezone.utc).isoformat())
+    report.browser_analysis = {**scores, "reviews": {**reviews, kind: item}}
+    queue_stream_change(db)
+    db.commit()
+    return item
+
+
 @app.put("/api/auth/authority/hotspots/{report_id:int}/scores/{kind}")
 def save_score(report_id: int, kind: str, result: BrowserScore,
                db: Session = Depends(get_db), user: User = Depends(authority_user)):
