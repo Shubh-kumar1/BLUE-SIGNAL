@@ -28,3 +28,5 @@ powershell.exe -NoProfile -File D:\BlueSignal-Recovery\backup.ps1 -VerifyOnly -A
 Set $archive to the absolute encrypted file path. For a full restore replace -VerifyOnly with -RestoreLocal only after provisioning an isolated PostgreSQL 18 instance on loopback port 5432 with D: storage, local postgres login and both vector and PostGIS available. Disable outbound traffic, notifications and job consumers. The script creates a unique database from template0 and restores transactionally. Inspect failures before removing any disposable database.
 
 Compare migrations, counts, photo bytes, foreign keys, reviews, AI jobs and spatial and vector queries with expected data. Recreate and verify roles and grants separately. External assets and deployment secrets need separate recovery. Record archive age, elapsed time and gaps. Keep the original database intact. Require operator approval before switching traffic, reconcile writes and prevent duplicate pushes. Roll back by stopping writes and reverting the connection after reconciling changes. No automatic production cutover.
+
+[Hosted encryption and isolated restore procedure](OFFSITE.md)
