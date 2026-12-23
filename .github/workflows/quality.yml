@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, 'ci/**']
   pull_request:
+  schedule:
+    - cron: '17 3 * * 0'
   workflow_dispatch:
 permissions:
   contents: read
@@ -89,3 +91,7 @@ jobs:
           docker run -d --name geo --network isolated -e POSTGRES_PASSWORD=ci_only postgis/postgis:17-3.5
           timeout 90 bash -c 'until docker exec geo pg_isready -h 127.0.0.1 -U postgres; do sleep 2; done'
           docker run --rm --network isolated -e DATABASE_URL=postgresql://postgres:ci_only@geo/postgres bluesignal-checks sh -ec 'python -m alembic upgrade head && PYTHONPATH=. python tests/spatial_bench.py'
+      - name: Restore synthetic backups into fresh PostgreSQL databases
+        run: |
+          bash recovery/drill.sh pg
+          bash recovery/drill.sh geo
