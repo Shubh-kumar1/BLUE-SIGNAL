@@ -1,5 +1,7 @@
 # BlueSignal
 
+[Knowledge base](docs/KNOWLEDGE.md) · [Master context](BLUESIGNAL_MASTER_CONTEXT.md) · [Engineering handbook PDF](docs/BlueSignal-Handbook.pdf) · [AI handover prompt](docs/AI_HANDOVER.md) · [Interview guide](INTERVIEW_PREPARATION.md)
+
 **Flood reporting and incident review for citizens and local authorities**
 
 [Open BlueSignal](https://blue-signal.vercel.app) · [Portfolio PDF](docs/BlueSignal.pdf) · [Engineering guide](docs/engineering.md) · [Benchmark evidence](evaluation/PHASE6.md) · [Resume bullets](docs/resume.md)
