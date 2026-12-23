@@ -13,7 +13,7 @@ powershell.exe -NoProfile -File D:\BlueSignal-Recovery\backup.ps1 -Configure
 
 Enter the direct Neon postgresql URI for bluesignal at the masked prompt. Use minimal privileges allowing complete dumps. For rotation disable the task, securely retire connection.dpapi, configure again and re-enable and test the task. Never upload credentials, dumps or restored rows. Treat archives as sensitive even when encrypted.
 
-Each successful dump must pass TLS hostname verification, Windows current-user DPAPI encryption, decryption and pg_restore decoding before publication. Retain 14 successes. The 128 MiB compressed size limit requires review as data grows. This protects against database loss while the Windows profile and disk survive. Plan a separately encrypted independent copy and test key recovery before relying on this for machine loss. Daily cadence gives no guaranteed recovery point or recovery time.
+Each successful dump must pass TLS hostname verification, Windows current-user DPAPI encryption, decryption and pg_restore decoding before publication. Retain 14 successes. The 128 MiB compressed size limit requires review as data grows. This protects against database loss while the Windows profile and disk survive. The hosted workflow adds independent encrypted copies. Store a separate offline copy of the age key for machine loss. Daily cadence gives no guaranteed recovery point or recovery time.
 
 ## Recovery exercise
 

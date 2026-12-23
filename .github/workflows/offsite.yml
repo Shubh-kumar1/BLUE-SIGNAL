@@ -1,5 +1,7 @@
 name: Encrypted PostgreSQL recovery
 on:
+  schedule:
+    - cron: '42 1 * * *'
   workflow_dispatch:
     inputs:
       fixture:
