@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: BlueSignal
+    type: file
+    allowUiUpdates: false
+    options:
+      path: $BLUE_DASHBOARDS

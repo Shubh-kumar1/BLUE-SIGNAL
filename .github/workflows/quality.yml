@@ -61,7 +61,11 @@ jobs:
       - name: Start the runtime image on the migrated database
         run: |
           docker build -t bluesignal-api .
+          token=$(openssl rand -hex 32)
+          echo "::add-mask::$token"
+          echo "MONITOR_TOKEN=$token" >> "$GITHUB_ENV"
           docker run -d --name api --network isolated \
+            -e METRICS_TOKEN_SHA256="$(printf %s "$token" | sha256sum | cut -d' ' -f1)" \
             -e DATABASE_URL=postgresql://postgres:ci_only@pg/postgres \
             -e SECRET_KEY="$(openssl rand -hex 32)" -e MANUAL_REVIEW_ONLY=true \
             -e LOAD_AI_MODELS=false bluesignal-api
@@ -73,3 +77,5 @@ jobs:
           done
           docker logs api
           exit 1
+      - name: Check private Prometheus scrape and Grafana queries
+        run: bash monitoring/check.sh
