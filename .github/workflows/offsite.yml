@@ -1,0 +1,85 @@
+name: Encrypted PostgreSQL recovery
+on:
+  workflow_dispatch:
+    inputs:
+      fixture:
+        description: Use synthetic data only
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: bs-offsite
+  cancel-in-progress: false
+jobs:
+  backup:
+    if: github.repository == 'Shubh-kumar1/BLUE-SIGNAL' && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    environment: bs-offsite
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare disposable PostgreSQL 17
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age python3-psycopg2 postgresql-17 postgresql-17-pgvector postgresql-17-postgis-3
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+          mkdir -m 700 "$RUNNER_TEMP/vault"
+      - name: Exercise encryption with synthetic records
+        if: inputs.fixture
+        run: |
+          set -eu
+          umask 077
+          export PGHOST="$RUNNER_TEMP/vault" PGDATABASE=postgres PGPASSWORD=fixture
+          initdb -D "$PGHOST/sample" -A trust --locale=C.UTF-8 >/dev/null
+          pg_ctl -D "$PGHOST/sample" -l "$PGHOST/sample.log" -o "-k $PGHOST -h ''" -w start
+          trap 'pg_ctl -D "$PGHOST/sample" -m immediate -w stop' EXIT
+          psql -X -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION vector;
+          CREATE EXTENSION postgis;
+          CREATE TABLE users(id int primary key);
+          CREATE TABLE reports(point geometry(Point,4326));
+          CREATE TABLE report_vectors(v vector(2));
+          CREATE TABLE report_photos(photo bytea);
+          CREATE TABLE ai_jobs(id int);
+          INSERT INTO reports VALUES (ST_SetSRID(ST_Point(72,19),4326));
+          INSERT INTO report_vectors VALUES ('[1,2]');
+          INSERT INTO report_photos VALUES (decode('ff00','hex'));
+          SQL
+          /usr/bin/python3 recovery/offsite.py capture
+      - name: Capture consistent snapshot and encrypt
+        if: ${{ !inputs.fixture }}
+        env:
+          PGHOST: ${{ secrets.BS_ARCHIVE_HOST }}
+          PGPASSWORD: ${{ secrets.BS_ARCHIVE_PASSWORD }}
+          PGUSER: bs_archive_reader
+          PGDATABASE: bluesignal
+          PGSSLMODE: verify-full
+          PGSSLROOTCERT: /etc/ssl/certs/ca-certificates.crt
+          PGCONNECT_TIMEOUT: '30'
+        run: |
+          umask 077
+          /usr/bin/python3 recovery/offsite.py capture
+      - name: Preserve ciphertext even if the drill fails
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ inputs.fixture && 'fixture' || 'bluesignal' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/vault/bluesignal.dump.age
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore into socket-only cluster and compare every application table
+        run: |
+          set -eu
+          umask 077
+          export PGHOST="$RUNNER_TEMP/vault"
+          initdb -D "$PGHOST/data" -A trust --locale=C.UTF-8 > /dev/null
+          pg_ctl -D "$PGHOST/data" -l "$PGHOST/server.log" -o "-k $PGHOST -h ''" -w start
+          trap 'pg_ctl -D "$PGHOST/data" -m immediate -w stop' EXIT
+          createdb -T template0 drill
+          /usr/bin/python3 recovery/offsite.py check
+      - name: Remove scratch data
+        if: always()
+        run: rm -rf -- "${RUNNER_TEMP:?}/vault"
