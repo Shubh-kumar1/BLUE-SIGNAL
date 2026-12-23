@@ -1,3 +1,4 @@
+import Brand from '../components/Brand'
 import PushAlerts from '../components/PushAlerts'
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
@@ -128,7 +129,7 @@ export default function CitizenFeed() {
 
   const queued = waiting.some(item => item.id === sent)
   return <main className="report-flow">
-    <nav><Link to="/">≋ BlueSignal</Link>
+    <nav><Link to="/"><Brand/></Link>
       {demo ? <a href="/auth?portal=authority" target="_blank" rel="noopener">Authority sign in ↗</a> : <Link to="/feed">Community feed</Link>}
       <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
       <button onClick={async () => {
@@ -143,7 +144,7 @@ export default function CitizenFeed() {
       }}>{demo ? 'Exit demo' : 'Sign out'}</button>
     </nav>
     <div className="rf-row rf-intro">
-      <div><small>{demo ? 'DEMO WORKSPACE' : 'CITIZEN WORKSPACE'}</small>
+      <div><small className="bs-kicker">{demo ? 'DEMO WORKSPACE' : 'CITIZEN WORKSPACE'}</small>
         <h1>{sent ? (queued ? 'Report saved on this device' : demo ? 'Practice report saved' : delivered === sent ? 'Report sent' : 'Check report status') : 'Report flooding'}</h1>
       </div>
       <span className={online ? 'connected' : 'disconnected'}>{online ? '● Online' : '● Offline'}</span>
@@ -176,7 +177,7 @@ export default function CitizenFeed() {
       <fieldset disabled={sending}>
         <LocationPicker point={point} onChange={next => { setPoint(next); setError('') }}/>
         <section className="rf-panel">
-          <h2>What do you see?</h2>
+          <small className="bs-kicker">02 · Details</small><h2>What do you see?</h2>
           <div>Choose one or describe the flooding below.</div>
           <div className="rf-choices">
             {types.map(item => <button key={item} type="button" aria-pressed={type === item}

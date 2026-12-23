@@ -1,3 +1,4 @@
+import Brand from '../components/Brand'
 import {health} from '../utils/modelHealth'
 import {HealthAlerts} from '../components/ModelHealth'
 import Investigation,{useInvestigations} from '../components/Investigation'
@@ -187,9 +188,9 @@ export default function AuthorityDashboard({ practice = false }) {
   }
 
   return <main className="ops">
-    <nav><Link to="/">≋ BlueSignal</Link><span>Authority</span>
+    <nav><Link to="/"><Brand/></Link><span>Authority</span>
       {demo && <a href="/auth" target="_blank" rel="noopener">Citizen sign in ↗</a>}
-      <a href="#monitor">Overview</a><a href="#analytics">Analytics</a><a href="#evaluation">AI evaluation</a>
+      <a href="#monitor">Overview</a><a href="#flood-map">Map</a><a href="#analytics">Analytics</a><a href="#evaluation">AI evaluation</a>
       <button onClick={async () => {
         if (practice) {
           sessionStorage.removeItem('practice-authority')
@@ -203,7 +204,7 @@ export default function AuthorityDashboard({ practice = false }) {
     </nav>
     <div className="ops-body" id="monitor">
       <div className="ops-title">
-        <div><h1>Flood monitoring</h1>
+        <div><small className="bs-kicker">Authority operations</small><h1>Flood monitoring</h1>
           <div role="status">
             <strong className={'ops-status ' + status.toLowerCase()}>{status === 'Sign in again' ? <Link to="/auth?portal=authority">{status}</Link> : '● ' + status}</strong>
             {demo ? ' Local citizen reports and simulated Mumbai data' :
@@ -242,7 +243,7 @@ export default function AuthorityDashboard({ practice = false }) {
           <span>{name}</span><b>{rows ? n : '—'}</b>
         </section>)}
       </div>
-      <div className="ops-grid">
+      <div className="ops-grid" id="flood-map">
         <AuthorityMap demo={demo} rows={filtered} {...{active,select,filterKey}}/>
         <Reports search={search} allRows={rows || []} open={open} analysis={analysis} rows={filtered} {...{active,select,demo}} ready={!!rows} confirmed={confirmed} reviewed={reviewed}/>
       </div>

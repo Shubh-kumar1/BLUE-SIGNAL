@@ -1,3 +1,4 @@
+import Brand from '../components/Brand'
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import React from 'react'
@@ -15,7 +16,7 @@ export default function Home() {
   const navigate=useNavigate()
   const user = JSON.parse(localStorage.getItem('user') || 'null')
   return <main className="landing">
-    <header><strong><span>≋</span> BlueSignal</strong>
+    <header><Brand/><a className="how-link" href="#how">How it works</a>
       <div>{user && <button onClick={async () => {
         await Promise.all([disableAlerts({leaving:true}).catch(() => {}),clearBackground()])
         localStorage.removeItem('user')
@@ -27,16 +28,21 @@ export default function Home() {
     <div className="overview">
       <section className="intro">
         <small>COMMUNITY FLOOD MONITORING</small>
-        <h1>Flood reports,<br/><em>street by street.</em></h1>
-        <p>Pin the flooding, add a photo and share what you see. Lose your connection? Save your report offline and send it when you reconnect.</p>
+        <h1>Report floods.<br/><em>Help your city.</em></h1>
+        <p>Show local authorities where water is rising. Pin the location, add a photo and send your report when you reconnect.</p>
         <Link to={user?.role === 'authority' ? '/dashboard' : user ? '/report' : '/auth'}>
           {user?.role === 'authority' ? 'Open dashboard' : 'Report flooding'} &nbsp; →</Link>{!user && <Link className="tour" to="/auth?portal=authority">Authority sign in</Link>}
       </section>
       <section className="sample">
-        <small>MUMBAI &nbsp; / &nbsp; SAMPLE MAP</small>
-        <div>Fictional reports for practice. No live alerts.</div>
+        <small>Mumbai · Sample map</small>
+        <div>Select a pin to explore fictional reports.</div>
         <FloodMap reports={examples}/>
       </section>
     </div>
+    <section id="how" aria-label="How it works">
+      <div><b>01</b><strong>Mark the location</strong><p>Use GPS or place a pin on the map.</p></div>
+      <div><b>02</b><strong>Describe the flooding</strong><p>Add details and an optional photo.</p></div>
+      <div><b>03</b><strong>Track your report</strong><p>Check delivery and verification in My reports.</p></div>
+    </section>
   </main>
 }

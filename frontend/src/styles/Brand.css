@@ -1,0 +1,6 @@
+.app .bs-brand{display:inline-flex;align-items:center;vertical-align:middle;gap:10px;font:750 22px/1 system-ui;letter-spacing:-1px;color:inherit}
+.app :is(.landing,.report-flow,.ops,.access) :focus-visible{outline:3px solid #2594fa;outline-offset:3px}
+.app :is(.landing,.report-flow,.ops,.access) a{text-decoration:none}
+.app :is(.landing,.report-flow,.ops,.access) a:hover{text-decoration:underline}
+.app .bs-kicker{display:block;color:#087568;font:750 11px/1.6 system-ui;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:480px){.app .bs-brand{font-size:19px;gap:7px}.bs-brand svg{width:30px;height:30px}}

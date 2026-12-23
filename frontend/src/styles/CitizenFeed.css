@@ -83,3 +83,16 @@
 .rf-drop .rf-choices label {min-height:38px;padding:6px;border:1px solid #b6d3ed;background:white;font-size:14px}
 @media(pointer:fine){.rf-drop .rf-choices label:first-child {display:none}.rf-drop .rf-choices {grid-template-columns:1fr;max-width:170px}}
 @media(min-width:901px) and (max-height:850px){.report-flow nav{margin-bottom:10px}.rf-intro h1{font-size:30px}.rf-panel{padding:18px}.report-flow fieldset{margin-top:12px}.rf-choices {margin:8px 0 12px}.rf-panel .rf-choices button{padding:10px}.rf-drop{padding:8px}.report-flow textarea{height:68px}}
+
+.report-flow{background:#edf4f7;padding-inline:max(4vw,(100% - 1260px)/2)}
+.report-flow nav{background:#08273d;margin-inline:min(-4vw,(1260px - 100%)/2);padding:12px max(4vw,(100% - 1260px)/2);border:none}
+.report-flow nav a,.report-flow nav a:first-child{color:white}
+.report-flow nav button{background:#ffffff12;border-color:#ffffff40;color:white}
+.report-flow .rf-notice{background:#e0f4f0;border:1px solid #bde1dc;color:#17534f;border-radius:12px;padding:12px 16px}
+.report-flow .rf-panel{border-color:#d6e3e9;border-radius:18px;box-shadow:0 6px 20px #14334408}
+.report-flow h2{font-size:21px}
+.report-flow .rf-send{background:#006d67;color:white;width:100%;min-height:52px}
+.report-flow .rf-choices button[aria-pressed=true],.report-flow .map-heading .rf-gps{color:#005b54;background:#e3f7f3;border-color:#68b8ac}
+.report-flow .rf-drop{border:1px dashed #74afa8;background:#f3fbfa;border-radius:14px}
+.report-flow textarea:focus{border-color:#00766b}
+@media(max-width:900px){.report-flow fieldset{grid-template-columns:minmax(0,1fr);gap:16px}.report-flow nav{gap:10px;margin-bottom:16px}.report-flow nav a{font-size:14px}}

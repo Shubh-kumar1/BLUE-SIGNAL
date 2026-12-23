@@ -1,3 +1,4 @@
+import Brand from '../components/Brand'
 import { disableAlerts } from '../utils/alerts'
 import { clearBackground } from '../utils/outbox'
 import { rememberPractice } from '../utils/practiceSession'
@@ -197,6 +198,7 @@ function AuthPage() {
     }
   }
 
+  const [visible,setVisible]=useState(false)
   const citizen = portal === 'citizen'
   const mode = citizen ? citizenMode : authorityMode
   const signup = mode === 'signup'
@@ -204,14 +206,14 @@ function AuthPage() {
   const busy = loading.authority || loading.citizen
   function field(name, label, type = 'text', autoComplete) {
     return <label>{label}
-      <input name={name} type={type} autoComplete={autoComplete} required
+      <input name={name} type={name==='password' && visible?'text':type} autoComplete={autoComplete} required
         minLength={type === 'password' && signup ? 6 : 1}
         value={data[name]} onChange={citizen ? handleCitizenChange : handleAuthorityChange}/>
     </label>
   }
   return <main className="access">
     <aside>
-      <a href="/">≋ BlueSignal</a>
+      <a href="/"><Brand/></a>
       {citizen ? <div><small>COMMUNITY FLOOD REPORTING</small>
         <h1>See flooding?<br/>Put it on the map.</h1>
         <p>Mark the location, add a photo and share what you see. If your connection drops, your report stays on this device until it can send.</p>
@@ -224,20 +226,21 @@ function AuthPage() {
     </aside>
     <section>
       <form onFocus={prepare} onSubmit={citizen ? handleCitizenSubmit : handleAuthoritySubmit}>
-        <h2>{signup ? 'Create an account' : 'Welcome back'}</h2>
+        <small className="bs-kicker">{citizen ? 'Citizen reporting' : 'Authority workspace'}</small><h2>{signup ? 'Create an account' : 'Welcome back'}</h2>
         <div className="portals">{['citizen','authority'].map(role =>
           <button type="button" key={role} disabled={busy} aria-pressed={portal === role}
-            onClick={() => setPortal(role)}>{role === 'citizen' ? 'Citizen' : 'Authority'}</button>)}</div>
+            onClick={() => {setVisible(false);setPortal(role)}}>{role === 'citizen' ? 'Citizen' : 'Authority'}</button>)}</div>
         {signup && (citizen ? field('full_name','Full name') : field('organization','Organisation'))}
         {signup && field(citizen ? 'email' : 'official_email',citizen ? 'Email' : 'Official email','email','email')}
         {field('username','Username','text','username')}
         {field('password','Password','password',signup ? 'new-password' : 'current-password')}
+        <button className="password-toggle" type="button" onClick={()=>setVisible(!visible)}>{visible?'Hide password':'Show password'}</button>
         {signup && !citizen && field('registration_token','Authority registration token','password')}
         {slowAuth[portal] && <div role="status">Still connecting. Your session will open automatically.</div>}
         {errors[portal] && <div role="alert">{errors[portal]}</div>}
         <button className="primary" disabled={busy}>{busy ? (signup ? 'Creating account…' : 'Signing in…') : signup ? 'Create account' : 'Sign in →'}</button>
         <button type="button" disabled={busy} onClick={() => {
-          (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
+          setVisible(false); (citizen ? setCitizenMode : setAuthorityMode)(signup ? 'login' : 'signup')
           setErrors({citizen:'',authority:''})
         }}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</button>
 

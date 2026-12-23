@@ -57,7 +57,7 @@ export default function LocationPicker({ point, onChange }) {
   }
 
   return <section className="rf-panel">
-    <div className="rf-row map-heading"><h2>Where is the flooding?</h2>
+    <small className="bs-kicker">01 · Location</small><div className="rf-row map-heading"><h2>Where is the flooding?</h2>
     <button className="rf-gps" type="button" onClick={locate} disabled={finding}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4"/>

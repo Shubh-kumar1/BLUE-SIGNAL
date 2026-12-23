@@ -15,3 +15,24 @@
 @media(max-width:900px){.overview{grid-template-columns:100%;gap:36px}.intro h1{font-size:clamp(38px,10vw,64px)}.sample{padding:12px}.landing header{height:68px}.intro p{font-size:16px}}
 .landing header button {background:none;border:0;color:inherit;padding:10px;cursor:pointer}.landing header {flex-wrap:wrap;height:auto;min-height:74px}
 .intro .tour {background:transparent;color:#095acd}.landing .intro h1 {font-weight:800}.landing .intro p {max-width:44ch}
+
+.landing{background:url('./contours.svg') center/cover,#08273d;color:white;padding-inline:6vw}
+.landing header{border-color:#ffffff29;gap:18px}
+.landing header a,.landing header button{color:white;font:600 14px system-ui}
+.landing header div a{display:inline-block;padding:10px 19px;border:1px solid #ffffff60;border-radius:40px}
+.landing .how-link{margin-left:auto;color:#c0d5e3}
+.landing .overview{grid-template-columns:1fr 1.1fr;padding:clamp(42px,7vh,88px) 0;gap:5vw}
+.landing .intro small,.landing .intro em{color:#53e6cb}
+.landing .intro h1{font-size:clamp(42px,5.35vw,84px);line-height:1.04}
+.landing .intro p{color:#c9dce8;margin:0 0 30px;max-width:39ch}
+.landing .intro a{background:#47e5c6;color:#072b3e;border-radius:10px}
+.landing .intro a:hover{background:white}
+.landing .intro .tour{background:none;color:white}
+.landing .sample{color:#102d43;box-shadow:0 24px 64px #00121f70;border:0;border-radius:20px}
+.landing .sample small{font-size:17px;letter-spacing:-.4px;color:#08273d}
+.landing .sample .atlas-map{height:clamp(245px,35vh,410px)}
+#how{display:grid;grid-template-columns:repeat(3,1fr);max-width:1400px;margin:auto;border-top:1px solid #ffffff38;padding-top:30px;gap:25px}
+#how b{float:left;margin-right:14px;color:#55e5ca;font:600 14px/24px monospace}
+#how p{font:14px/1.6 system-ui;color:#bdd3df;margin:6px 0 0 31px}
+@media(max-width:920px){.landing .overview,#how{grid-template-columns:100%}.landing .intro h1{font-size:clamp(38px,9.4vw,66px)}.landing .intro p{max-width:48ch}.landing .intro a{padding:14px 15px;font-size:15px}}
+@media(max-width:550px){.landing .how-link{display:none}.landing header{gap:4px}.landing .intro .tour{padding-inline:9px}.landing{padding-inline:4vw}.landing .sample{padding:14px}}
