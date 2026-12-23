@@ -23,6 +23,10 @@ jobs:
           persist-credentials: false
       - name: Prepare disposable PostgreSQL 17
         run: |
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$RUNNER_TEMP/pg.asc"
+          test "$(gpg --show-keys --with-colons "$RUNNER_TEMP/pg.asc" | awk -F: '$1=="fpr"{print $10;exit}')" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
+          sudo install -m 644 "$RUNNER_TEMP/pg.asc" /etc/apt/keyrings/bs-pg.asc
+          echo 'deb [signed-by=/etc/apt/keyrings/bs-pg.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/bs-pg.list
           sudo apt-get update -qq
           sudo apt-get install -y -qq age python3-psycopg2 postgresql-17 postgresql-17-pgvector postgresql-17-postgis-3
           echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
