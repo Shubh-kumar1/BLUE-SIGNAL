@@ -13,11 +13,12 @@ def upgrade():
     )):
         return
     op.execute("CREATE EXTENSION IF NOT EXISTS postgis")
-    op.execute("""CREATE INDEX ix_reports_geog ON reports USING gist
-        ((ST_SetSRID(ST_MakePoint(longitude,latitude),4326)::geography))
-        WHERE latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180""")
+    op.execute("""ALTER TABLE reports ADD COLUMN geo_point geography(Point,4326)
+        GENERATED ALWAYS AS (CASE WHEN latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180
+        THEN ST_SetSRID(ST_MakePoint(longitude,latitude),4326)::geography END) STORED""")
+    op.execute("CREATE INDEX ix_reports_geog ON reports USING gist (geo_point)")
 
 
 def downgrade():
     if op.get_bind().dialect.name == "postgresql":
-        op.execute("DROP INDEX IF EXISTS ix_reports_geog")
+        op.execute("ALTER TABLE reports DROP COLUMN IF EXISTS geo_point")
