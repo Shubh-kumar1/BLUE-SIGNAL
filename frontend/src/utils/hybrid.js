@@ -87,16 +87,39 @@ const concepts=text=>new Set((text.toLowerCase().normalize().replace(/\s+/g,' ')
   .replace(/\brail(?:way)? services?\b/g,'railservice').match(/[\p{L}\p{M}]+/gu)||[])
   .map(word=>dictionary.get(word)).filter(id=>id!==undefined))
 
+const words = s => s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []
+
+// Compute BM25 over the authorized, filtered snapshot only.
 export function rank(topic,rows,hits=[]){
+  if(!rows.length)return []
   const query=concepts(topic)
-  const scores=new Map(hits.map(h=>[h.id,Number(h.similarity)]))
-  return rows.map(row=>{
-    const doc=concepts([row.title,row.description,row.location_name].join(' '))
-    let matches=0
+  const phrase=words(topic).join(' ')
+  const keys=[...new Set(words(topic))]
+  const scores=new Map(hits.filter(h=>Number.isFinite(Number(h.similarity)) && Math.abs(h.similarity)<=1)
+    .map(h=>[h.id,Number(h.similarity)]))
+  const df=new Map()
+  const docs=rows.map(row=>{
+    const fields=[row.title,row.description,row.location_name].filter(Boolean)
+    const tokens=words(fields.join(' '))
+    const tf=new Map()
+    for(const t of tokens)tf.set(t,(tf.get(t)||0)+1)
+    for(const key of keys)if(tf.has(key))df.set(key,(df.get(key)||0)+1)
+    return {row,fields,tf,length:tokens.length}
+  })
+  const avg=docs.reduce((n,d)=>n+d.length,0)/docs.length || 1
+  return docs.map(({row,fields,tf,length})=>{
+    const doc=concepts(fields.join(' '))
+    let matches=0, bm25=0
     for(const id of query)if(doc.has(id))matches++
+    for(const key of keys){
+      const n=tf.get(key)
+      if(n)bm25+=Math.log((rows.length+1)/(df.get(key)+.5))*n*2.2/(n+1.2*(.25+.75*length/avg))
+    }
     const fraction=matches/Math.max(query.size,1)
-    const similarity=scores.get(row.id) || 0
-    const boost=.33*fraction+.08*Math.min(matches,3)
-    return {row,score:similarity+boost,local:matches>0 && fraction>=.5}
+    const exact=keys.length>=2 && fields.some(f=>(' '+words(f).join(' ')+' ').includes(' '+phrase+' '))
+    const local=exact || (matches>0 && fraction>=.5)
+    const score=(scores.get(row.id)||0)+.33*fraction+.08*Math.min(matches,3)
+      +(scores.size ? .16*bm25/(1+bm25) : 0)+(exact ? .42 : 0)
+    return {row,score,local}
   }).filter(x=>x.local || scores.has(x.row.id)).sort((a,b)=>b.score-a.score)
 }

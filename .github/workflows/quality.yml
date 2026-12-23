@@ -37,6 +37,7 @@ jobs:
         run: |
           node ci/replay.mjs
           node ci/monitor.mjs
+          node evaluation/phase11.mjs
   docker:
     if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04

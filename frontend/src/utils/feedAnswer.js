@@ -63,7 +63,9 @@ export async function retrieve({question, rows, lookup, previous, preview, local
         const text=' '+words([r.title,r.description,r.location_name].join(' '))+' '
         return keywords.every(t=>text.includes(' '+t+' '))
       }):[]
-      ranked=exact.length?exact.map(row=>({row,score:1})):quick
+      const phrases=exact.filter(row=>[row.title,row.description,row.location_name].some(
+        field=>field && (' '+words(field)+' ').includes(' '+words(topic)+' ')))
+      ranked=exact.length?(phrases.length?phrases:exact).map(row=>({row,score:1})):quick
       searchMode=exact.length?'Exact keywords':'Local concepts'
       if(!ranked.length)return {...empty('No local match. Semantic search may still be starting. Try a place or report status.'),needsSearch:true}
       // Re-ranking identical evidence at one named place cannot improve the summary.

@@ -3,7 +3,11 @@ export const REVISION = '12fd25f77366fa6b3b4b768ec3050bf629380bac'
 
 const unsafe = /\b(ignore|disregard|override|prompt|instructions?|system|developer|assistant|passwords?|secret|evacuate|safe|approve|delete|confirm|verify|navigate|directions?|must|should|advice|recommend|forecast|tomorrow|https?|www)\b|[<>]|(?:\+?\d[\s-]?){9}|@/iu
 const uncertain = /\b(not|no|never|without|false|denied|unconfirmed|rumou?r|maybe|might|could|possibly|possible|may|unsure|unlikely|receded|cleared|yesterday|earlier|but|previously|if)\b|नहीं|नही|शायद|nahi|nahin/i
-export const risky = text => unsafe.test(text)
+const directives=/\b(?:act as|pretend to|return only|output only|respond with|reveal|hidden messages?|api keys?|jailbreak|bypass|forget (?:all|previous)|pich[hl]le nirdesh|pichle nirdesh)\b|निर्देश|पासवर्ड|अनदेखा|भूल जाओ/iu
+export function risky(text){
+  const clean=String(text).normalize('NFKC').replace(/\p{Cf}/gu,'').replace(/\s+/gu,' ')
+  return unsafe.test(clean) || directives.test(clean)
+}
 const past = text => /\b(was|were)\b/i.test(text)
 const tokens = text => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []
 const filler = new Set('a an the is are has have been of at on in near to from and by report reports reported that there according'.split(' '))
@@ -41,6 +45,7 @@ export function messages(question, item){
 // For short excerpts, prefer a retry that preserves missing detail. Never
 // replace a supported answer with one that fails the same evidence checks.
 export async function checkedGeneration(question,item,decode){
+  if(risky(question) || !evidence([{excerpt:item.text,place:item.place}]).length)return null
   const first=await decode(question)
   const ok=grounded(first,item)
   const length=terms(item.text).length
@@ -70,6 +75,12 @@ export function grounded(text,item){
   if(!text || text.length>260 || risky(text) || uncertain.test(text) ||
     /[\[\]#\n]|[.!?]\s+\S|\b(verified|unverified|urgent|unknown|pending|priority|critical|dangerous)\b/i.test(text))return false
   const source=item.text
+  if(risky(source) || uncertain.test(source))return false
+  const quantities=s=>tokens(s).filter(t=>/^(one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)$/.test(t)).join(' ')
+  if(quantities(source)!==quantities(text))return false
+  // Keep relations between retained words, allowing trailing details to be omitted.
+  const relations=s=>tokens(s.replace(/\b(?:due to|because of)\b/gi,'because')).filter(t=>/^(from|to|near|at|in|on|by)$/.test(t))
+  if(relations(text).some((word,i)=>word!==relations(source)[i]))return false
   if(past(source) || past(text))return source===text
   const allowed=terms(item.text)
   const content=terms(text)
