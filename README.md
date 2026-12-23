@@ -44,6 +44,8 @@ Start with the [PostgreSQL and Vite setup](docs/engineering.md#local-development
 
 [![BlueSignal quality](https://github.com/Shubh-kumar1/BLUE-SIGNAL/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Shubh-kumar1/BLUE-SIGNAL/actions/workflows/quality.yml) · [Docker, regression checks and production releases](docs/delivery.md)
 
+[API monitoring, tracing and Grafana](monitoring/README.md)
+
 ## Explore the code
 
 | Area | Entry points |

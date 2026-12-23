@@ -166,6 +166,7 @@ class PrivateResponses:
 from app import telemetry
 app.add_middleware(telemetry.Observe)
 app.add_middleware(PrivateResponses)
+app.get("/internal/monitor", include_in_schema=False)(telemetry.dashboard)
 app.get("/metrics", include_in_schema=False)(telemetry.metrics)
 app.get("/internal/traces", include_in_schema=False)(telemetry.traces)
 

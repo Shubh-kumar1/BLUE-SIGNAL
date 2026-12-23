@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlueSignal | Service health</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:5vw 4vw;background:#f2f6f9;color:#102e46;font:16px/1.5 system-ui}
+header,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+strong{letter-spacing:.12em;font-size:13px;text-transform:uppercase;color:#076e65}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:12px 0}
+input,button,article,section{border:1px solid #ccdae4;border-radius:12px;padding:14px;background:white;font:inherit}
+button{background:#075a64;color:white;cursor:pointer}input{flex:1;min-width:0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+section{margin:24px 0;overflow:auto}h2{font-size:19px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px}td,th{padding:9px;border-bottom:1px solid #edf1f4}
+p,th{color:#486579}td:last-child{font-family:monospace}tr.failed{color:#a3292e}
+</style>
+<header><strong>BlueSignal / Operations</strong></header>
+<h1>API and AI health</h1>
+<form><input aria-label="Monitoring token" type="password" autocomplete="off" required placeholder="Private monitoring token"><button>Refresh snapshot</button></form>
+<p id="status" role="status">Use the read-only monitoring token. Close the tab to end this session.</p>
+<main></main>
+<section hidden><h2>Recent spans</h2><table><thead><tr><th>Local time</th><th>Operation</th><th>Duration</th><th>Status</th><th>Trace ID</th></tr></thead><tbody></tbody></table></section>
+<p>HTTP counts cover this API process since startup. Job latency includes queuing and retries for completed jobs among the latest 100. Each refresh runs a health probe. No automatic polling.</p>
+<script>
+const $=selector=>document.querySelector(selector)
+function add(parent,tag,text){
+  const node=document.createElement(tag)
+  node.textContent=text
+  parent.append(node)
+  return node
+}
+const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('')
+$('form').onsubmit=async event=>{
+  event.preventDefault()
+  $('button').disabled=true
+  $('main').replaceChildren()
+  $('tbody').replaceChildren()
+  $('section').hidden=true
+  $('#status').textContent='Reading the API snapshot…'
+  try{
+    const headers={Authorization:'Bearer '+$('input').value.trim()}
+    const get=async path=>{
+      const response=await fetch(path,{headers,redirect:'error',cache:'no-store'})
+      if(!response.ok)throw Error('Monitoring unavailable · HTTP '+response.status)
+      return response
+    }
+    const metrics=await (await get('/metrics')).text()
+    const id=random(16)
+    const probe=await fetch('/api/health',{headers:{traceparent:'00-'+id+'-'+random(8)+'-01'},cache:'no-store'})
+    const {spans}=await (await get('/internal/traces')).json()
+    const counts=metrics.split('\n').filter(line=>line.startsWith('bluesignal_requests_total{'))
+    const sum=pattern=>counts.filter(line=>pattern.test(line)).reduce((total,line)=>total+Number(line.split(' ').pop()),0)
+    const value=name=>metrics.split('\n').find(line=>line.startsWith('bluesignal_'+name+' '))?.split(' ').pop()
+    const latency=value('job_p95_seconds')
+    for(const [name,text] of [['Requests',sum(/./)],['Client errors',sum(/code="4/)],['Server errors',sum(/code="5/)],['AI job p95',latency?Number(latency).toFixed(2)+' s':'—'],['Job data',value('jobs_available')==='1'?'Online':'Offline']]){
+      add(add($('main'),'article',name),'b',text)
+    }
+    for(const span of spans.reverse()){
+      const row=add($('tbody'),'tr','')
+      if(span.error)row.className='failed'
+      for(const text of [new Date(span.start_ms).toLocaleTimeString(),span.operation,span.duration_ms+' ms',span.error?'Error':'—',span.trace_id])add(row,'td',text)
+    }
+    $('section').hidden=false
+    $('#status').textContent='Updated '+new Date().toLocaleTimeString()+' · Health HTTP '+probe.status+' · '+(spans.some(s=>s.trace_id===id)?'Trace linked':'Trace unavailable')
+  }catch(error){$('#status').textContent=error.message}
+  finally{$('button').disabled=false}
+}
+</script></html>

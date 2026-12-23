@@ -22,3 +22,4 @@
 !inference/*.py
 !ci/
 !ci/models.py
+!backend/app/monitor.html

@@ -11,6 +11,7 @@ from fastapi import HTTPException, Request, Response
 from opentelemetry import trace
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider, SpanProcessor
+from opentelemetry.sdk.trace.sampling import ALWAYS_ON
 from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from sqlalchemy import text
@@ -37,7 +38,7 @@ class Summary(SpanProcessor):
                                error=span.status.status_code == trace.StatusCode.ERROR))
 
 
-provider = TracerProvider(resource=Resource.create({"service.name": "bluesignal-api"}))
+provider = TracerProvider(sampler=ALWAYS_ON, resource=Resource.create({"service.name": "bluesignal-api"}))
 provider.add_span_processor(Summary())
 if os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"):
     from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
@@ -162,3 +163,11 @@ def metrics(request: Request):
     return Response(generate_latest(registry) + generate_latest(snapshot),
                     headers={"Content-Type": CONTENT_TYPE_LATEST})
 
+
+
+def dashboard():
+    from pathlib import Path
+    return Response(Path(__file__).with_name("monitor.html").read_bytes(), media_type="text/html",
+                    headers={"Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; "
+                             "style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; "
+                             "form-action 'none'; base-uri 'none'", "X-Robots-Tag": "noindex"})
