@@ -62,3 +62,5 @@ Start with the [PostgreSQL and Vite setup](docs/engineering.md#local-development
 | Evaluation | [Investigation](evaluation/INVESTIGATION.md) · [Semantic search](evaluation/SEMANTIC.md) · [Risk](evaluation/RISK.md) · [SHAP](evaluation/SHAP.md) |
 
 [MIT License](LICENSE) · BlueSignal Team
+
+[Phase 15 disaster recovery runbook](recovery/README.md)

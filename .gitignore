@@ -95,3 +95,7 @@ Desktop.ini
 *.token
 monitoring/targets.json
 monitoring/*.password
+
+*.dpapi
+*.dump
+*.partial
