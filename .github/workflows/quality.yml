@@ -1,0 +1,60 @@
+name: BlueSignal quality
+on:
+  push:
+    branches: [main, 'ci/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Web tests and build
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Login function tests and build
+        working-directory: login
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Replay frozen multimodal predictions
+        run: node ci/replay.mjs
+  docker:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --target checks -t bluesignal-checks .
+      - name: API and worker tests
+        run: |
+          docker run --rm bluesignal-checks
+          docker run --rm -w /srv/inference bluesignal-checks python -m unittest discover
+      - name: PostgreSQL and pgvector migrations
+        run: |
+          docker network create isolated
+          docker run -d --name pg --network isolated -e POSTGRES_PASSWORD=ci_only pgvector/pgvector:pg17
+          timeout 60 bash -c 'until docker exec pg pg_isready -h 127.0.0.1 -U postgres; do sleep 2; done'
+          docker run --rm --network isolated -e DATABASE_URL=postgresql://postgres:ci_only@pg/postgres bluesignal-checks python -m alembic upgrade head
+          docker exec pg psql -U postgres -v ON_ERROR_STOP=1 -c 'SELECT embedding FROM report_vectors LIMIT 0'
+      - name: DistilBERT, CLIP and multilingual MiniLM
+        run: docker run --rm bluesignal-checks python /srv/ci/models.py
+
