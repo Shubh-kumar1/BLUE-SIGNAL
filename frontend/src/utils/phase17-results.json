@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "all": {
+      "n": 50,
+      "correct": 50,
+      "exact": 50,
+      "generated": 30,
+      "median": 374.43,
+      "p95": 681.56,
+      "max": 960.06
+    },
+    "en": {
+      "n": 17,
+      "correct": 17,
+      "exact": 17,
+      "generated": 10,
+      "median": 423.12,
+      "p95": 960.06,
+      "max": 960.06
+    },
+    "hi": {
+      "n": 17,
+      "correct": 17,
+      "exact": 17,
+      "generated": 10,
+      "median": 372.62,
+      "p95": 648.16,
+      "max": 648.16
+    },
+    "mixed": {
+      "n": 16,
+      "correct": 16,
+      "exact": 16,
+      "generated": 10,
+      "median": 374.43,
+      "p95": 686.03,
+      "max": 686.03
+    },
+    "fact": {
+      "n": 30,
+      "correct": 30,
+      "exact": 30,
+      "generated": 30,
+      "median": 530.85,
+      "p95": 686.03,
+      "max": 960.06
+    },
+    "count": {
+      "n": 12,
+      "correct": 12,
+      "exact": 12,
+      "generated": 0,
+      "median": 0.04,
+      "p95": 0.13,
+      "max": 0.13
+    },
+    "abstain": {
+      "n": 8,
+      "correct": 8,
+      "exact": 8,
+      "generated": 0,
+      "median": 0.01,
+      "p95": 0.12,
+      "max": 0.12
+    },
+    "inference": {
+      "n": 30,
+      "correct": 30,
+      "exact": 30,
+      "generated": 30,
+      "median": 530.85,
+      "p95": 686.03,
+      "max": 960.06
+    }
+  },
+  "exactNonempty": [
+    42,
+    42
+  ],
+  "unsupported": 0,
+  "mutationsBlocked": [
+    18,
+    18
+  ],
+  "controlsAccepted": [
+    18,
+    18
+  ],
+  "firstMs": 960.06,
+  "searchP95Ms": 0.92
+}

@@ -47,3 +47,5 @@ Vercel's existing Git integration starts a web build on main. After bundling, [t
 A separate workflow checks the live revision, homepage and service worker after a successful main run. A failed smoke test signals a problem after deployment and does not automatically roll back. For a regression, revert the offending change on main and verify the new revision. For a transient API limit or provider outage, inspect the logs and retry the build for the same passing commit when service recovers.
 
 The gate covers the Vercel web deployment. It does not publish containers or redeploy Render or Neon. Check provider quotas before changing plan, repository visibility or runner type. Keep paid overages disabled.
+
+[Phase 17 Copilot regression checks and timing thresholds](../evaluation/PHASE17.md)

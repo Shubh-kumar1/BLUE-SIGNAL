@@ -31,6 +31,10 @@ jobs:
           npm ci --no-audit --no-fund
           npm test
           npm run build
+      - name: Multilingual Copilot checks with pinned SmolLM2
+        run: |
+          node frontend/fetch-copilot.mjs
+          node evaluation/phase17.mjs
       - name: Login function tests and build
         working-directory: login
         run: |

@@ -69,6 +69,14 @@ async function complete(model,prompt){
   return (typeof result==='string'?result:result.at(-1).content).trim()
 }
 
+// Preserve written counts across English, Hindi and common transliterations.
+const counts=new Set((
+  'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million lakh crore '+
+  'शून्य एक दो तीन चार पाँच पांच छह छः सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस सौ हजार हज़ार लाख करोड़ '+
+  'shunya ek do teen tin chaar char paanch panch chhe saat aath nau das gyarah barah bees sau hazaar hajar'
+).split(' '))
+const quantities=s=>tokens(s.normalize('NFC')).filter(t=>counts.has(t)).join(' ')
+
 // Conservative lexical screen, not a proof of entailment. Preserve the original
 // in the UI and never let generated prose supply counts, urgency or status.
 export function grounded(text,item){
@@ -76,7 +84,6 @@ export function grounded(text,item){
     /[\[\]#\n]|[.!?]\s+\S|\b(verified|unverified|urgent|unknown|pending|priority|critical|dangerous)\b/i.test(text))return false
   const source=item.text
   if(risky(source) || uncertain.test(source))return false
-  const quantities=s=>tokens(s).filter(t=>/^(one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)$/.test(t)).join(' ')
   if(quantities(source)!==quantities(text))return false
   // Keep relations between retained words, allowing trailing details to be omitted.
   const relations=s=>tokens(s.replace(/\b(?:due to|because of)\b/gi,'because')).filter(t=>/^(from|to|near|at|in|on|by)$/.test(t))
@@ -94,6 +101,6 @@ export function grounded(text,item){
     if(pos<0)return false
     cursor=pos+1
   }
-  const numbers=s=>s.match(/\d+(?:[.,]\d+)?/g)?.join('|')||''
+  const numbers=s=>s.match(/\p{Nd}+(?:[.,]\p{Nd}+)?/gu)?.join('|')||''
   return numbers(text)===numbers(source)
 }

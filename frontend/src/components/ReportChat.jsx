@@ -50,9 +50,9 @@ export default function ReportChat({rows,demo,open,updated,status}){
         setProgress('Generating with SmolLM2…')
         const lines=local?await session.generate(question,result.sources,signal,setProgress)
           :await serverSummary(question,result.sources,demo?sessionStorage.getItem('practice-authority'):localStorage.getItem('token'),signal)
-        if(!signal.aborted)patch(lines.length?{lines,local,elapsed:Math.round(performance.now()-start)}:{notice:'No generated answer passed the source checks. Review the original reports below.'})
+        if(!signal.aborted)patch({local,elapsed:Math.round(performance.now()-start),...(lines.length?{lines}:{blocked:true,notice:'No generated answer passed the source checks. Review the original reports below.'})})
       }catch{
-        if(!signal.aborted)patch({notice:local?'Local AI unavailable.':'Server AI unavailable. You can select on-device mode and retry.'})
+        if(!signal.aborted)patch({local,elapsed:Math.round(performance.now()-start),failed:true,notice:local?'Local AI unavailable.':'Server AI unavailable. You can select on-device mode and retry.'})
       }
     }catch{
       if(!signal.aborted)setHistory(h=>[...h.slice(-4),{...turn,message:'Search unavailable. Try a status count or a location in the feed.',sources:[]}])
