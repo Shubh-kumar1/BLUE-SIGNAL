@@ -30,3 +30,5 @@ The [18 altered claims](phase17-probes.mjs) and 18 original controls test select
 The workflow fails on any incorrect case, altered claim accepted, original control rejected or normalized source mismatch. Limits are 3 seconds p95 for generation-path calls and 250 ms p95 for local retrieval. The authority panel separately shows recent device or server request time, requests over three seconds, withheld results and errors for the last five turns. No chat text is uploaded for monitoring.
 
 [Live browser test on 50 additional questions, first attempt and retest](LIVE50-V5.md)
+
+[Phase 18 fresh live evaluation and retrieval fix](LIVE50-V6.md)

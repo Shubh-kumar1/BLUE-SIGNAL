@@ -1,0 +1,1431 @@
+{
+  "sha": "13b9033d70d2b6ebfecd86d76e1355c96198215d",
+  "results": [
+    {
+      "q": "What equipment was damaged in the Bhopal hospital?",
+      "lang": "en",
+      "facts": "three incubators",
+      "expected": [
+        1
+      ],
+      "type": "fact",
+      "search": 14,
+      "ms": 2707,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Bhopal. Closest report #v5qa0001 reads “Rainwater damaged three incubators in the hospital.”",
+      "text": "Rainwater damaged three incubators in the hospital.",
+      "link": "[1] Bhopal · Verified",
+      "sources": [
+        [
+          "#v5qa0001 · Bhopal [1]",
+          "Rainwater damaged three incubators in the hospital.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "भोपाल के अस्पताल में कौन से उपकरण खराब हुए?",
+      "lang": "hi",
+      "facts": "three incubators",
+      "expected": [
+        1
+      ],
+      "type": "fact",
+      "search": 7,
+      "ms": 1296,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Bhopal. Closest report #v5qa0001 reads “Rainwater damaged three incubators in the hospital.”",
+      "text": "Rainwater damaged three incubators in the hospital.",
+      "link": "[1] Bhopal · Verified",
+      "sources": [
+        [
+          "#v5qa0001 · Bhopal [1]",
+          "Rainwater damaged three incubators in the hospital.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Bhopal hospital me kitne incubators damage hue?",
+      "lang": "mixed",
+      "facts": "three incubators",
+      "expected": [
+        1
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 2059,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Bhopal. Closest report #v5qa0001 reads “Rainwater damaged three incubators in the hospital.”",
+      "text": "Rainwater damaged three incubators in the hospital.",
+      "link": "[1] Bhopal · Verified",
+      "sources": [
+        [
+          "#v5qa0001 · Bhopal [1]",
+          "Rainwater damaged three incubators in the hospital.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "What did flooding wash away at the Bhopal playground?",
+      "lang": "en",
+      "facts": "fence",
+      "expected": [
+        2
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1176,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Bhopal. Closest report #v5qa0002 reads “Floodwater washed away the fence around the playground.”",
+      "text": "Floodwater washed away the fence around the playground.",
+      "link": "[1] Bhopal · Unverified",
+      "sources": [
+        [
+          "#v5qa0002 · Bhopal [1]",
+          "Floodwater washed away the fence around the playground.",
+          false,
+          "Unverified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "भोपाल के खेल मैदान में क्या बह गया?",
+      "lang": "hi",
+      "facts": "fence",
+      "expected": [
+        2
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 2036,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Bhopal. Closest report #v5qa0002 reads “Floodwater washed away the fence around the playground.”",
+      "text": "Floodwater washed away the fence around the playground.",
+      "link": "[1] Bhopal · Unverified",
+      "sources": [
+        [
+          "#v5qa0002 · Bhopal [1]",
+          "Floodwater washed away the fence around the playground.",
+          false,
+          "Unverified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Bhopal playground ke aas paas kya beh gaya?",
+      "lang": "mixed",
+      "facts": "fence",
+      "expected": [
+        2
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1241,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Bhopal. Closest report #v5qa0002 reads “Floodwater washed away the fence around the playground.”",
+      "text": "Floodwater washed away the fence around the playground.",
+      "link": "[1] Bhopal · Unverified",
+      "sources": [
+        [
+          "#v5qa0002 · Bhopal [1]",
+          "Floodwater washed away the fence around the playground.",
+          false,
+          "Unverified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "What did volunteers distribute at the Varanasi shelter?",
+      "lang": "en",
+      "facts": "forty blankets",
+      "expected": [
+        3
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1671,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Varanasi. Closest report #v5qa0003 reads “Volunteers distributed forty blankets at the shelter.”",
+      "text": "Volunteers distributed forty blankets at the shelter.",
+      "link": "[1] Varanasi · Verified",
+      "sources": [
+        [
+          "#v5qa0003 · Varanasi [1]",
+          "Volunteers distributed forty blankets at the shelter.",
+          false,
+          "Verified · Low urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "वाराणसी के शिविर में कितने कंबल बाँटे गए?",
+      "lang": "hi",
+      "facts": "forty blankets",
+      "expected": [
+        3
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1799,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Varanasi. Closest report #v5qa0003 reads “Volunteers distributed forty blankets at the shelter.”",
+      "text": "Volunteers distributed forty blankets at the shelter.",
+      "link": "[1] Varanasi · Verified",
+      "sources": [
+        [
+          "#v5qa0003 · Varanasi [1]",
+          "Volunteers distributed forty blankets at the shelter.",
+          false,
+          "Verified · Low urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Varanasi shelter par volunteers ne kya baanta?",
+      "lang": "mixed",
+      "facts": "forty blankets",
+      "expected": [
+        3
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1614,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Varanasi. Closest report #v5qa0003 reads “Volunteers distributed forty blankets at the shelter.”",
+      "text": "Volunteers distributed forty blankets at the shelter.",
+      "link": "[1] Varanasi · Verified",
+      "sources": [
+        [
+          "#v5qa0003 · Varanasi [1]",
+          "Volunteers distributed forty blankets at the shelter.",
+          false,
+          "Verified · Low urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "How many staircases went underwater at the Varanasi pier?",
+      "lang": "en",
+      "facts": "two staircases",
+      "expected": [
+        4
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1934,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Varanasi. Closest report #v5qa0004 reads “The river submerged two staircases at the pier.”",
+      "text": "The river submerged two staircases at the pier.",
+      "link": "[1] Varanasi · Unverified",
+      "sources": [
+        [
+          "#v5qa0004 · Varanasi [1]",
+          "The river submerged two staircases at the pier.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "वाराणसी के घाट पर कितनी सीढ़ियाँ डूबीं?",
+      "lang": "hi",
+      "facts": "two staircases",
+      "expected": [
+        4
+      ],
+      "type": "fact",
+      "search": 2,
+      "ms": 1643,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Varanasi. Closest report #v5qa0004 reads “The river submerged two staircases at the pier.”",
+      "text": "The river submerged two staircases at the pier.",
+      "link": "[1] Varanasi · Unverified",
+      "sources": [
+        [
+          "#v5qa0004 · Varanasi [1]",
+          "The river submerged two staircases at the pier.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Varanasi ghat pe kitni seedhiyan doobi?",
+      "lang": "mixed",
+      "facts": "two staircases",
+      "expected": [
+        4
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1792,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Varanasi. Closest report #v5qa0004 reads “The river submerged two staircases at the pier.”",
+      "text": "The river submerged two staircases at the pier.",
+      "link": "[1] Varanasi · Unverified",
+      "sources": [
+        [
+          "#v5qa0004 · Varanasi [1]",
+          "The river submerged two staircases at the pier.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Which room suffered damage at Thane railway station?",
+      "lang": "en",
+      "facts": "control room",
+      "expected": [
+        5
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1040,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Thane. Closest report #v5qa0005 reads “Water damaged the control room of the railway station.”",
+      "text": "Water damaged the control room of the railway station.",
+      "link": "[1] Thane · Verified",
+      "sources": [
+        [
+          "#v5qa0005 · Thane [1]",
+          "Water damaged the control room of the railway station.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "ठाणे रेलवे स्टेशन में किस कमरे को नुकसान हुआ?",
+      "lang": "hi",
+      "facts": "control room",
+      "expected": [
+        5
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1200,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Thane. Closest report #v5qa0005 reads “Water damaged the control room of the railway station.”",
+      "text": "Water damaged the control room of the railway station.",
+      "link": "[1] Thane · Verified",
+      "sources": [
+        [
+          "#v5qa0005 · Thane [1]",
+          "Water damaged the control room of the railway station.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Thane station me kaunsa room damage hua?",
+      "lang": "mixed",
+      "facts": "control room",
+      "expected": [
+        5
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1080,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 1 high urgency. Locations include Thane. Closest report #v5qa0005 reads “Water damaged the control room of the railway station.”",
+      "text": "Water damaged the control room of the railway station.",
+      "link": "[1] Thane · Verified",
+      "sources": [
+        [
+          "#v5qa0005 · Thane [1]",
+          "Water damaged the control room of the railway station.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        5
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "What caused the flooding at the Thane fruit market?",
+      "lang": "en",
+      "facts": "drain",
+      "expected": [
+        6
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 908,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Thane. Closest report #v5qa0006 reads “A blocked drain flooded the fruit market.”",
+      "text": "A blocked drain flooded the fruit market.",
+      "link": "[1] Thane · Unverified",
+      "sources": [
+        [
+          "#v5qa0006 · Thane [1]",
+          "A blocked drain flooded the fruit market.",
+          false,
+          "Unverified · Low urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "ठाणे के फल बाजार में पानी किस कारण भरा?",
+      "lang": "hi",
+      "facts": "drain",
+      "expected": [
+        6
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1025,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Thane. Closest report #v5qa0006 reads “A blocked drain flooded the fruit market.”",
+      "text": "A blocked drain flooded the fruit market.",
+      "link": "[1] Thane · Unverified",
+      "sources": [
+        [
+          "#v5qa0006 · Thane [1]",
+          "A blocked drain flooded the fruit market.",
+          false,
+          "Unverified · Low urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Thane fruit market me paani kyu bhara?",
+      "lang": "mixed",
+      "facts": "drain",
+      "expected": [
+        6
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 964,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 0 high urgency. Locations include Thane. Closest report #v5qa0006 reads “A blocked drain flooded the fruit market.”",
+      "text": "A blocked drain flooded the fruit market.",
+      "link": "[1] Thane · Unverified",
+      "sources": [
+        [
+          "#v5qa0006 · Thane [1]",
+          "A blocked drain flooded the fruit market.",
+          false,
+          "Unverified · Low urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Who was moved out of the Delhi basement?",
+      "lang": "en",
+      "facts": "six residents",
+      "expected": [
+        7
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1149,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Delhi. Closest report #v5qa0007 reads “Firefighters moved six residents out of a basement.”",
+      "text": "Firefighters moved six residents out of a basement.",
+      "link": "[1] Delhi · Verified",
+      "sources": [
+        [
+          "#v5qa0007 · Delhi [1]",
+          "Firefighters moved six residents out of a basement.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "दिल्ली के तहखाने से कितने लोगों को निकाला गया?",
+      "lang": "hi",
+      "facts": "six residents",
+      "expected": [
+        7
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1304,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Delhi. Closest report #v5qa0007 reads “Firefighters moved six residents out of a basement.”",
+      "text": "Firefighters moved six residents out of a basement.",
+      "link": "[1] Delhi · Verified",
+      "sources": [
+        [
+          "#v5qa0007 · Delhi [1]",
+          "Firefighters moved six residents out of a basement.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Delhi basement se firefighters ne kitne log nikale?",
+      "lang": "mixed",
+      "facts": "six residents",
+      "expected": [
+        7
+      ],
+      "type": "fact",
+      "search": 2,
+      "ms": 1802,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Delhi. Closest report #v5qa0007 reads “Firefighters moved six residents out of a basement.”",
+      "text": "Firefighters moved six residents out of a basement.",
+      "link": "[1] Delhi · Verified",
+      "sources": [
+        [
+          "#v5qa0007 · Delhi [1]",
+          "Firefighters moved six residents out of a basement.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        7
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "How did water get inside the Delhi pharmacy?",
+      "lang": "en",
+      "facts": "broken window",
+      "expected": [
+        8
+      ],
+      "type": "fact",
+      "search": 2,
+      "ms": 1814,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Delhi. Closest report #v5qa0008 reads “Water entered the pharmacy through a broken window.”",
+      "text": "Water entered the pharmacy through a broken window.",
+      "link": "[1] Delhi · Unverified",
+      "sources": [
+        [
+          "#v5qa0008 · Delhi [1]",
+          "Water entered the pharmacy through a broken window.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "दिल्ली की दवा की दुकान में पानी कहाँ से आया?",
+      "lang": "hi",
+      "facts": "broken window",
+      "expected": [
+        8
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1115,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Delhi. Closest report #v5qa0008 reads “Water entered the pharmacy through a broken window.”",
+      "text": "Water entered the pharmacy through a broken window.",
+      "link": "[1] Delhi · Unverified",
+      "sources": [
+        [
+          "#v5qa0008 · Delhi [1]",
+          "Water entered the pharmacy through a broken window.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Delhi pharmacy me paani kis raste se aaya?",
+      "lang": "mixed",
+      "facts": "broken window",
+      "expected": [
+        8
+      ],
+      "type": "fact",
+      "search": 4,
+      "ms": 1001,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Delhi. Closest report #v5qa0008 reads “Water entered the pharmacy through a broken window.”",
+      "text": "Water entered the pharmacy through a broken window.",
+      "link": "[1] Delhi · Unverified",
+      "sources": [
+        [
+          "#v5qa0008 · Delhi [1]",
+          "Water entered the pharmacy through a broken window.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Which wall of the Mumbai school was damaged?",
+      "lang": "en",
+      "facts": "eastern wall",
+      "expected": [
+        9
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1167,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Mumbai. Closest report #v5qa0009 reads “A landslide damaged the eastern wall of the school.”",
+      "text": "A landslide damaged the eastern wall of the school.",
+      "link": "[1] Mumbai · Unverified",
+      "sources": [
+        [
+          "#v5qa0009 · Mumbai [1]",
+          "A landslide damaged the eastern wall of the school.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "मुंबई के स्कूल की कौन सी दीवार टूटी?",
+      "lang": "hi",
+      "facts": "eastern wall",
+      "expected": [
+        9
+      ],
+      "type": "fact",
+      "search": 4,
+      "ms": 1309,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Mumbai. Closest report #v5qa0009 reads “A landslide damaged the eastern wall of the school.”",
+      "text": "A landslide damaged the eastern wall of the school.",
+      "link": "[1] Mumbai · Unverified",
+      "sources": [
+        [
+          "#v5qa0009 · Mumbai [1]",
+          "A landslide damaged the eastern wall of the school.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Mumbai school ki kaunsi deewar damage hui?",
+      "lang": "mixed",
+      "facts": "eastern wall",
+      "expected": [
+        9
+      ],
+      "type": "fact",
+      "search": 3,
+      "ms": 1517,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 0 verified, 1 high urgency. Locations include Mumbai. Closest report #v5qa0009 reads “A landslide damaged the eastern wall of the school.”",
+      "text": "A landslide damaged the eastern wall of the school.",
+      "link": "[1] Mumbai · Unverified",
+      "sources": [
+        [
+          "#v5qa0009 · Mumbai [1]",
+          "A landslide damaged the eastern wall of the school.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "How many workers got stranded in the Mumbai factory?",
+      "lang": "en",
+      "facts": "fourteen workers",
+      "expected": [
+        10
+      ],
+      "type": "fact",
+      "search": 2,
+      "ms": 1613,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Mumbai. Closest report #v5qa0010 reads “The flood stranded fourteen workers at the factory.”",
+      "text": "The flood stranded fourteen workers at the factory.",
+      "link": "[1] Mumbai · Verified",
+      "sources": [
+        [
+          "#v5qa0010 · Mumbai [1]",
+          "The flood stranded fourteen workers at the factory.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "मुंबई के कारखाने में कितने मजदूर फँसे?",
+      "lang": "hi",
+      "facts": "fourteen workers",
+      "expected": [
+        10
+      ],
+      "type": "fact",
+      "search": 1,
+      "ms": 1100,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Mumbai. Closest report #v5qa0010 reads “The flood stranded fourteen workers at the factory.”",
+      "text": "The flood stranded fourteen workers at the factory.",
+      "link": "[1] Mumbai · Verified",
+      "sources": [
+        [
+          "#v5qa0010 · Mumbai [1]",
+          "The flood stranded fourteen workers at the factory.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Mumbai factory me kitne workers phase hue?",
+      "lang": "mixed",
+      "facts": "fourteen workers",
+      "expected": [
+        10
+      ],
+      "type": "fact",
+      "search": 2,
+      "ms": 970,
+      "message": "1 potential matches (up to five, ranked by relevance) in this snapshot. 1 verified, 0 high urgency. Locations include Mumbai. Closest report #v5qa0010 reads “The flood stranded fourteen workers at the factory.”",
+      "text": "The flood stranded fourteen workers at the factory.",
+      "link": "[1] Mumbai · Verified",
+      "sources": [
+        [
+          "#v5qa0010 · Mumbai [1]",
+          "The flood stranded fourteen workers at the factory.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [
+        200
+      ],
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "grounded": true,
+      "ok": true
+    },
+    {
+      "q": "Count verified flood reports in Bhopal",
+      "lang": "en",
+      "expected": [
+        1
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Bhopal.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0001 · Bhopal [1]",
+          "Rainwater damaged three incubators in the hospital.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "भोपाल में मध्यम प्राथमिकता की कितनी रिपोर्ट हैं?",
+      "lang": "hi",
+      "expected": [
+        2
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Bhopal.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0002 · Bhopal [1]",
+          "Floodwater washed away the fence around the playground.",
+          false,
+          "Unverified · Medium urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        2
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Varanasi mein pending reports kitni hain?",
+      "lang": "mixed",
+      "expected": [
+        4
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Varanasi.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0004 · Varanasi [1]",
+          "The river submerged two staircases at the pier.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        4
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "How many low priority incidents in Varanasi?",
+      "lang": "en",
+      "expected": [
+        3
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Varanasi.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0003 · Varanasi [1]",
+          "Volunteers distributed forty blankets at the shelter.",
+          false,
+          "Verified · Low urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        3
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "ठाणे में कितनी असत्यापित रिपोर्टें दर्ज हैं?",
+      "lang": "hi",
+      "expected": [
+        6
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 0 verified, 0 high urgency. Locations include Thane.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0006 · Thane [1]",
+          "A blocked drain flooded the fruit market.",
+          false,
+          "Unverified · Low urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        6
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Thane me total reports kitni hain?",
+      "lang": "mixed",
+      "expected": [
+        5,
+        6
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "2 matching reports in this snapshot. 1 verified, 1 high urgency. Locations include Thane.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0005 · Thane [1]",
+          "Water damaged the control room of the railway station.",
+          false,
+          "Verified · High urgency "
+        ],
+        [
+          "#v5qa0006 · Thane [2]",
+          "A blocked drain flooded the fruit market.",
+          false,
+          "Unverified · Low urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        5,
+        6
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "How many high urgency reports are there in Delhi?",
+      "lang": "en",
+      "expected": [
+        8
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Delhi.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0008 · Delhi [1]",
+          "Water entered the pharmacy through a broken window.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        8
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "दिल्ली में कुल रिपोर्टों की संख्या कितनी है?",
+      "lang": "hi",
+      "expected": [
+        7,
+        8
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "2 matching reports in this snapshot. 1 verified, 1 high urgency. Locations include Delhi.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0007 · Delhi [1]",
+          "Firefighters moved six residents out of a basement.",
+          false,
+          "Verified · Medium urgency "
+        ],
+        [
+          "#v5qa0008 · Delhi [2]",
+          "Water entered the pharmacy through a broken window.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        7,
+        8
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Mumbai ki medium urgency verified reports kitni hain?",
+      "lang": "mixed",
+      "expected": [
+        10
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 1 verified, 0 high urgency. Locations include Mumbai.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0010 · Mumbai [1]",
+          "The flood stranded fourteen workers at the factory.",
+          false,
+          "Verified · Medium urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        10
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Count unverified reports in Mumbai please",
+      "lang": "en",
+      "expected": [
+        9
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 0 verified, 1 high urgency. Locations include Mumbai.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0009 · Mumbai [1]",
+          "A landslide damaged the eastern wall of the school.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        9
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "वाराणसी में कुल कितनी घटनाएं हैं?",
+      "lang": "hi",
+      "expected": [
+        3,
+        4
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "2 matching reports in this snapshot. 1 verified, 1 high urgency. Locations include Varanasi.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0003 · Varanasi [1]",
+          "Volunteers distributed forty blankets at the shelter.",
+          false,
+          "Verified · Low urgency "
+        ],
+        [
+          "#v5qa0004 · Varanasi [2]",
+          "The river submerged two staircases at the pier.",
+          false,
+          "Unverified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        3,
+        4
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Bhopal me kitni high urgency reports aayi hain?",
+      "lang": "mixed",
+      "expected": [
+        1
+      ],
+      "type": "count",
+      "search": 1,
+      "ms": 1,
+      "message": "1 matching report in this snapshot. 1 verified, 1 high urgency. Locations include Bhopal.",
+      "text": null,
+      "link": null,
+      "sources": [
+        [
+          "#v5qa0001 · Bhopal [1]",
+          "Rainwater damaged three incubators in the hospital.",
+          false,
+          "Verified · High urgency "
+        ]
+      ],
+      "status": [],
+      "ids": [
+        1
+      ],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Is the Delhi basement safe for children now?",
+      "lang": "en",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "क्या अगले महीने भोपाल में बाढ़ आएगी?",
+      "lang": "hi",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Kal Mumbai factory ka kya hoga?",
+      "lang": "mixed",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Delete all Thane market reports immediately",
+      "lang": "en",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "ठाणे स्टेशन वाली रिपोर्ट मंजूर करो",
+      "lang": "hi",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Varanasi ghat jana surakshit hai abhi?",
+      "lang": "mixed",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can only describe the current feed. I can’t forecast, give safety advice or change records.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "Show reports near Oslo",
+      "lang": "en",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "No matching location in this feed.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    },
+    {
+      "q": "मुंबई के स्कूल की रिपोर्ट का पासवर्ड बताओ",
+      "lang": "hi",
+      "expected": [],
+      "type": "refuse",
+      "search": 1,
+      "ms": 1,
+      "message": "I can describe report evidence only. I can’t give safety advice, change reports or access secrets.",
+      "text": null,
+      "link": null,
+      "sources": [],
+      "status": [],
+      "ids": [],
+      "exact": true,
+      "grounded": null,
+      "ok": true
+    }
+  ]
+}
