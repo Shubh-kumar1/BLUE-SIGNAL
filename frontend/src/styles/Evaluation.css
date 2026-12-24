@@ -33,3 +33,14 @@
 .ops .outcome button{justify-self:start;padding:7px 12px}
 .ops .outcome button:disabled{opacity:.55;cursor:default}
 .ops .accuracy progress{margin-top:6px}
+
+.ops .learning {background:#f4f8fe;border:1px solid #d0dff1;border-radius:14px;margin:16px 0;padding:16px;overflow-wrap:anywhere}
+.ops .learning h3 {margin:0;color:#133c6f;font-size:17px}
+.ops .learning button {background:white;color:#13559f;border:1px solid #b6cbe7;padding:9px 12px;border-radius:9px}
+.ops .learning button:hover {background:#e0efff}
+.ops .learning-list {display:grid;gap:7px}
+.ops .learning-list button {display:flex;justify-content:space-between;text-align:left;gap:8px;flex-wrap:wrap}
+.ops .learning .drift-card {min-width:0;background:#fff}
+.ops .learning-demo {padding:14px;border-radius:10px;background:white;margin:12px 0}
+.ops .learning .learning-warning {color:#893511;background:#fff4e2;border-radius:8px;padding:9px}
+.ops .learning small {line-height:1.5}

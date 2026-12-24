@@ -6,6 +6,8 @@ The benchmarks use local tests, small authored fixtures, modeled historical data
 
 The existing deployment is a portfolio system. Persistent hosted Grafana, independent backup restoration, tested disaster recovery targets and field trials remain open. Validate permissions, consent, sensitive data retention, accessibility and operating procedures before real emergency use.
 
+Phase 20 prioritizes feedback and evaluates candidate flood thresholds on later reviews. See evaluation/PHASE20.md. The offline candidate missed additional floods and was rejected.
+
 Phase 19 records authority corrections and agreement in PostgreSQL with model-specific revision history. See evaluation/PHASE19.md. Model training and incident verification remain separate.
 
 Phase 17 automates multilingual Copilot checks on 50 synthetic questions, 18 altered claims and 18 controls. See evaluation/PHASE17.md for citation rules, latency limits and scope.

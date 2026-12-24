@@ -1,3 +1,4 @@
+import ActiveLearning from './ActiveLearning'
 import {health,exampleReviews} from '../utils/modelHealth'
 import {Accuracy,HealthAlerts} from './ModelHealth'
 import {validation} from '../../../evaluation/recall-results.json'
@@ -61,6 +62,7 @@ export default function Evaluation({rows,status,updated,demo,models:live,open}){
     <div className="eval-line"><h2>AI evaluation</h2>
       <a href="https://github.com/Shubh-kumar1/BLUE-SIGNAL/blob/main/evaluation/MONITOR.md" target="_blank" rel="noreferrer">Benchmark methods ↗</a>
     </div>
+    <ActiveLearning {...{rows,inspect,demo}}/>
     <p>Offline benchmarks · Each row uses a different task and dataset. Live accuracy requires independently labeled outcomes.</p>
     <div className="eval-scroll">
       <table aria-label="AI benchmark scores"><thead><tr><th>Model and dataset</th><th>Cases</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
