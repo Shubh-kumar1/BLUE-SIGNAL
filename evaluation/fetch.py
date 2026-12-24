@@ -55,8 +55,33 @@ def download(k):
     return dict(id=k, label=labels[k], sha256=hashlib.sha256(data).hexdigest())
 
 
-with ThreadPoolExecutor(max_workers=5) as pool:
-    manifest = list(pool.map(download, sample))
+if "--skip-missing" in sys.argv:
+    # Substitute in deterministic hash order, never based on model results.
+    def available(k):
+        try:
+            return download(k)
+        except requests.HTTPError as exc:
+            if exc.response.status_code != 404:
+                raise
+            print("Unavailable:", k, flush=True)
+            return None
+
+    manifest = []
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for y in [0, 1]:
+            ids = sorted((k for k in labels if labels[k] == y and captions.get(k)), key=hash_id)
+            selected = []
+            start = offset
+            while len(selected) < 50:
+                batch = ids[start:start + 50 - len(selected)]
+                if not batch:
+                    raise ValueError("Not enough available images")
+                selected.extend(m for m in pool.map(available, batch) if m)
+                start += len(batch)
+            manifest.extend(selected)
+else:
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        manifest = list(pool.map(download, sample))
 assert len({r["sha256"] for r in manifest}) == 100
 (root / "manifest.json").write_text(json.dumps(manifest))
 print("100 distinct images ready")

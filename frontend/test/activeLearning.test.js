@@ -52,15 +52,15 @@ test('a candidate requires adequate labels in both windows',()=>{
   assert.equal(learning(same.slice(0,99),'photo').before,undefined)
 })
 test('only older labels determine threshold and new missed floods veto a trial',()=>{
-  const data=Array.from({length:100},(_,i)=>row(i,{truth:i%2===0,score:i%2===0?.89:.4}))
-  const first=learning(data,'photo')
+  const data=Array.from({length:100},(_,i)=>row(i,{kind:'text',truth:i%2===0,score:i%2===0?.89:.4}))
+  const first=learning(data,'text')
   assert.equal(first.train,80)
   assert.equal(first.test,20)
   assert.equal(first.before.accuracy,.5)
   assert.equal(first.after.accuracy,1)
   assert.equal(first.eligible,true)
-  data[81]=row(81,{truth:true,score:.4})
-  const second=learning(data,'photo')
+  data[81]=row(81,{kind:'text',truth:true,score:.4})
+  const second=learning(data,'text')
   assert.equal(first.threshold,second.threshold)
   assert.equal(second.after.fn,1)
   assert.ok(second.after.accuracy>second.before.accuracy)
@@ -74,4 +74,20 @@ test('an unresolved conflict gets review preference, never an automatic verifica
   assert.equal(result[0].id,2)
   assert.equal(b.verified,undefined)
   assert.throws(()=>compare(result,result),/Missing review/)
+})
+test('photo filtering needs unrelated text and vetoes even pre-existing misses',()=>{
+  const data=Array.from({length:100},(_,i)=>{
+    const item=row(i,{truth:i%2===0,score:i%2===0?.89:.4})
+    item.browser_analysis.text={...row(i,{kind:'text'}).browser_analysis.text,label:labels.text[2]}
+    return item
+  })
+  assert.equal(learning(data,'photo').eligible,true)
+  delete data[81].browser_analysis.text
+  data[83].browser_analysis.text.label=labels.text[0]
+  assert.equal(learning(data,'photo').after.fp,2)
+  data[80]=row(80,{flag:false,truth:true})
+  assert.equal(learning(data,'photo').eligible,false)
+  data[80]=row(80,{truth:true})
+  data[0]=row(0,{flag:false,truth:true})
+  assert.equal(learning(data,'photo').eligible,false)
 })

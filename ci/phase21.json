@@ -1,0 +1,2102 @@
+[
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.4278082251548767,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7386355400085449,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6976017355918884,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.639310896396637,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5762361288070679,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5183987021446228,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5470849871635437,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6434289216995239,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5098294019699097,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.573810338973999,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.8117498755455017,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7038539052009583,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.3695606589317322,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8557040691375732,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.7042787075042725,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6025407314300537,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5624200701713562,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.618846595287323,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5751922130584717,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.403301864862442,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6005908846855164,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7277287840843201,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8676343560218811,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.49868786334991455,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.44346609711647034,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.4340429902076721,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6631240844726562,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.39101219177246094,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4174455404281616,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8025754690170288,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.47525864839553833,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5777108073234558,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6984435319900513,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.45034775137901306,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.48155227303504944,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.602983295917511,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.845672070980072,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6864179372787476,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6163118481636047,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5624287128448486,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5350652933120728,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4422082006931305,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.685698926448822,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5419442653656006,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5314676761627197,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4525057077407837,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6693471074104309,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8034261465072632,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.43839070200920105,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6212802529335022,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8771987557411194,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9470406770706177,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9863231182098389,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8935536742210388,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9539850354194641,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9789782166481018,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.6325249075889587,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9382527470588684,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9737436771392822,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9494084119796753,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7667022943496704,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.820486307144165,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9466901421546936,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9174571633338928,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9334377646446228,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9456347823143005,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9616358280181885,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8813616633415222,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.965410053730011,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8329384326934814,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9803932309150696,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.965179443359375,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.5504171252250671,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7667467594146729,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9837639331817627,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8383686542510986,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.59773850440979,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9867902398109436,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7602633833885193,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8901621699333191,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9067338109016418,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7984070181846619,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.891487717628479,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9621822834014893,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9497436285018921,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9871389269828796,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9747102856636047,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8334754109382629,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9606866240501404,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.89403235912323,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.687760055065155,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8986223340034485,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.956008791923523,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7841041684150696,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9799690842628479,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.855185866355896,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8504582643508911,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.47970840334892273,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8175860047340393,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8790463805198669,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.49949052929878235,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.49073630571365356,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6990125775337219,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.4147288203239441,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5035762786865234,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.3433018922805786,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.414975643157959,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5177836418151855,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6381542086601257,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4605351984500885,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.7897070050239563,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6012220978736877,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.7563979029655457,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5019475817680359,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.49804139137268066,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7454748153686523,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.46301260590553284,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5195399522781372,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5016356110572815,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4085974097251892,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.3978407084941864,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7681483626365662,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5343882441520691,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.471714049577713,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4939253032207489,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4077169895172119,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.47919392585754395,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.47511932253837585,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8267610669136047,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4723970592021942,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5431986451148987,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.692707896232605,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4623865783214569,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5717954635620117,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.35917726159095764,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7561277151107788,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7381311058998108,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.47336241602897644,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.48487746715545654,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.3506467342376709,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6558648943901062,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.45804187655448914,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.43253687024116516,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8083677291870117,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4096434414386749,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.46219468116760254,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.645744264125824,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.8526325821876526,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4050998389720917,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8123329281806946,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8727042078971863,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9395068883895874,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8966360688209534,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8091561198234558,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7469950914382935,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9166522026062012,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8201571106910706,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9517865777015686,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9558157324790955,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9438353776931763,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.46672338247299194,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7776333093643188,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9820312261581421,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9711323380470276,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9766930937767029,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9277047514915466,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8695042133331299,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.982772171497345,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9088441729545593,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.6426652669906616,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9876043796539307,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8853682279586792,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.978194534778595,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7550482153892517,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.980632483959198,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.5809258818626404,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8654111623764038,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9948685169219971,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.6134690046310425,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8585181832313538,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9288736581802368,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9672296643257141,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8733229041099548,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9025095701217651,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.3849067687988281,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7767779231071472,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9313707947731018,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9539324045181274,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8762452006340027,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9799535274505615,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9910600781440735,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7700329422950745,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.49025729298591614,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9448645710945129,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.6091237664222717,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.900165319442749,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8383510708808899,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.6995226144790649,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9232916831970215,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7691609859466553,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8758656978607178,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8411644697189331,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7793561816215515,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6527836322784424,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7842414379119873,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.4749833047389984,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6461392641067505,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.38945502042770386,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.7182918787002563,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.499629408121109,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5612077713012695,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.9674591422080994,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5336822867393494,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5398703217506409,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6980819702148438,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.4731300473213196,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4253837764263153,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8721450567245483,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.7131284475326538,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.41995561122894287,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.7259896397590637,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.49818775057792664,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5266838073730469,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.3757183253765106,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.9000211954116821,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.7804849147796631,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6553447842597961,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.47794800996780396,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6468361616134644,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.42305663228034973,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6000205874443054,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5411474704742432,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5390424728393555,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6244398951530457,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.3939577341079712,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.39585936069488525,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.43058833479881287,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5178093314170837,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5039612650871277,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.41554200649261475,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.8421617150306702,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6952982544898987,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.6179751753807068,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5875624418258667,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6533857583999634,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.6176279187202454,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.35643818974494934,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.5570752024650574,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": false,
+  "score": 0.4939345419406891,
+  "unrelated": false,
+  "probe": false
+ },
+ {
+  "truth": false,
+  "flood": true,
+  "score": 0.5547885894775391,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9507914781570435,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9548918008804321,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9619324803352356,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9428170323371887,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8698067665100098,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7659950852394104,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.6314756870269775,
+  "unrelated": true,
+  "probe": false
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.6779636144638062,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8844990730285645,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.6722524166107178,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9320604205131531,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9527902007102966,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9771538972854614,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.5530523657798767,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7903022766113281,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9610423445701599,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9809697866439819,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.5591380596160889,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9798790216445923,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.5101881623268127,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9572207927703857,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8621367812156677,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9716464877128601,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8284673690795898,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.5895471572875977,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9520541429519653,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9659230709075928,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9707377552986145,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7662911415100098,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.5717006921768188,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": false,
+  "score": 0.45222312211990356,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9541586637496948,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.5449514985084534,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8386463522911072,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9198489189147949,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.968035101890564,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8555362224578857,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9738062024116516,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9700693488121033,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.880337655544281,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7434706091880798,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.8125013113021851,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9339683055877686,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9920291900634766,
+  "unrelated": true,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9781755805015564,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9843226075172424,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9169191122055054,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9671565294265747,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.9139642715454102,
+  "unrelated": false,
+  "probe": true
+ },
+ {
+  "truth": true,
+  "flood": true,
+  "score": 0.7983317375183105,
+  "unrelated": false,
+  "probe": true
+ }
+]

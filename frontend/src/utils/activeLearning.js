@@ -19,6 +19,7 @@ export function examples(rows,kind){
     const other=kind==='text'?'photo':'text'
     const flood=p.label===labels[kind][0]
     const x={id:row.id,kind,score:p.score,flood,label:p.label,
+      unrelated:kind==='photo' && valid(data.text,'text') && data.text.label===labels.text[2],
       conflict:valid(data[other],other) && flood!==(data[other].label===labels[other][0]),
       time:Date.parse(p.analyzed_at),revision:reviewed?r.revision||1:0}
     if(reviewed)Object.assign(x,{truth:r.label===labels[kind][0],reviewTime:Date.parse(r.reviewed_at)})
@@ -41,12 +42,12 @@ export function evaluate(samples,threshold=0){
 }
 
 // One-dimensional decision stump. Never infer a new positive from missing evidence.
-export function fit(training){
+export function fit(training,strict=false){
   const base=evaluate(training)
   let best=base,threshold=0
   for(let i=5;i<=95;i+=5){
     const m=evaluate(training,i/100)
-    if(m.recall==null || m.recall<base.recall-.05)continue
+    if(m.recall==null || m.recall<base.recall-(strict?0:.05))continue
     if(m.accuracy>best.accuracy){
       best=m
       threshold=i/100
@@ -60,6 +61,35 @@ export function compare(train,test){
   const before=evaluate(test),after=evaluate(test,threshold)
   const eligible=after.accuracy>before.accuracy && after.fn<=before.fn && after.f1>=before.f1
   return {threshold,before,after,eligible}
+}
+
+// Learn only from photo alerts with unrelated text. Missing or uncertain context
+// cannot remove an alert. The resulting decisions are evaluated in shadow only.
+export function fitPhoto(training){
+  const group=training.filter(x=>x.flood && x.unrelated===true)
+  const positives=group.filter(x=>x.truth)
+  if(positives.length<5)return 0
+  const floor=Math.min(...positives.map(x=>x.score))
+  const falseAlerts=group.filter(x=>!x.truth && x.score<floor)
+  if(falseAlerts.length<3)return 0
+  const last=Math.max(...falseAlerts.map(x=>x.score))
+  // Round the midpoint down to a conservative 0.05 grid.
+  return Math.floor((last+floor)*10)/20
+}
+
+export function photoCandidate(x,threshold){
+  return x.flood && !(x.unrelated===true && x.score<threshold)
+}
+
+export function trial(train,test,kind){
+  const photo=kind==='photo'
+  const threshold=photo?fitPhoto(train):fit(train,true)
+  const predict=x=>photo?photoCandidate(x,threshold):x.flood && x.score>=threshold
+  const score=rows=>evaluate(rows.map(x=>({...x,flood:predict(x)})))
+  const before=evaluate(test),after=score(test)
+  const trainingMisses=score(train).fn
+  const eligible=trainingMisses===0 && after.fn===0 && after.recall===1 && after.fp<before.fp
+  return {threshold,before,after,eligible,trainingMisses}
 }
 
 const bucket=x=>x.label+'|'+Math.floor(x.score*4)
@@ -94,7 +124,7 @@ export function learning(rows,kind){
   result.train=train.length
   result.test=test.length
   if([train,test].some(part=>[true,false].some(y=>part.filter(x=>x.truth===y).length<5)))return result
-  return {...result,...compare(train,test)}
+  return {...result,...trial(train,test,kind)}
 }
 
 export function batch(models,limit=6){

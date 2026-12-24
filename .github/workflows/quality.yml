@@ -47,6 +47,7 @@ jobs:
           node ci/replay.mjs
           node ci/monitor.mjs
           node evaluation/phase20.mjs
+          node evaluation/phase21.mjs
           node evaluation/phase11.mjs
   docker:
     if: github.event.repository.visibility == 'public'
