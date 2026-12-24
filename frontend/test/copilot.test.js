@@ -138,3 +138,8 @@ test('A translated landmark selects the correct city even with competing clinics
   const r=await fastAnswer({question:'पुणे में क्लिनिक का हाल',rows:records},new AbortController().signal)
   assert.deepEqual(r.sources.map(s=>s.id),[0])
 })
+test('a generated passive cannot invert a reported action',()=>{
+  const item={text:'Floodwater submerged the platform.'}
+  assert.equal(grounded('Floodwater is submerged the platform.',item),false)
+  assert.equal(grounded(item.text,item),true)
+})

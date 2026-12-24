@@ -35,6 +35,7 @@ jobs:
         run: |
           node frontend/fetch-copilot.mjs
           node evaluation/phase17.mjs
+          node evaluation/live50-search.mjs
       - name: Login function tests and build
         working-directory: login
         run: |

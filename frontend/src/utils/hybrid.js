@@ -1,5 +1,15 @@
 // Match incident concepts across scripts, preserving the original report text.
 const groups = [
+  'family families परिवार परिवारों parivar parivaar',
+  'volunteer volunteers स्वयंसेवक स्वयंसेवकों',
+  'lift lifts elevator elevators लिफ्ट',
+  'nurse nurses नर्स नर्सें नर्सों',
+  'motorcycle motorcycles motorbike motorbikes bike bikes मोटरसाइकिल मोटरसाइकिलें बाइक',
+  'fort fortress किला किले kila kile',
+  'courthouse court अदालत न्यायालय adalat',
+  'floor floors मंजिल मंज़िल manzil',
+  'passenger passengers यात्री यात्रियों yatri yatriyon',
+
   'shed sheds शेड शेडों shedon',
   'tanker tankers टैंकर',
   'truck trucks lorry ट्रक',
@@ -74,10 +84,10 @@ const groups = [
   'crop crops field fields farmland harvest खेत फसल fasal khet',
   'tap pipes pipe नल nal पाइप',
   'sewage waste contamination contaminating गंदा ganda',
-  'boat boats नाव naav nauka',
+  'boat boats ferry ferries फेरी नाव naav nauka',
   'roofs rooftops roof rooftop छत chhat',
   'stranded trapped phansa phanse फंसा फंसे फँसे fase fanse',
-  'rescue बचाव bachav',
+  'rescue rescued rescuing बचाव bachav',
   'dam बांध bandh', 'lake झील jheel', 'airport हवाईअड्डा',
   'traffic jam जाम', 'pump pumps पंप', 'bus buses बस'
 ]

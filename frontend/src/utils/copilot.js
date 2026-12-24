@@ -51,7 +51,7 @@ export async function checkedGeneration(question,item,decode){
   const length=terms(item.text).length
   if(ok && (length>6 || terms(first).length>=length))return first
   const echo=terms(first).join(' ')===terms(question).join(' ')
-  const retry=await decode(ok || echo?'What happened?':null)
+  const retry=await decode(echo?'What happened?':null)
   if(grounded(retry,item) && (!ok || terms(retry).length>terms(first).length))return retry
   return ok?first:null
 }
@@ -84,6 +84,10 @@ export function grounded(text,item){
     /[\[\]#\n]|[.!?]\s+\S|\b(verified|unverified|urgent|unknown|pending|priority|critical|dangerous)\b/i.test(text))return false
   const source=item.text
   if(risky(source) || uncertain.test(source))return false
+  // Inserting an auxiliary before a past-tense verb can change who did what.
+  const passive=/\b(?:is|are|was|were)\s+[a-z]+ed\b/gi
+  const original=source.toLowerCase()
+  if((text.toLowerCase().match(passive)||[]).some(part=>!original.includes(part)))return false
   if(quantities(source)!==quantities(text))return false
   // Keep relations between retained words, allowing trailing details to be omitted.
   const relations=s=>tokens(s.replace(/\b(?:due to|because of)\b/gi,'because')).filter(t=>/^(from|to|near|at|in|on|by)$/.test(t))
