@@ -157,19 +157,31 @@ class BlueSignalAPITests(unittest.TestCase):
         root = "/api/auth/authority/hotspots"
         base = root + "/" + str(created["report_id"])
         path = base + "/reviews/text"
-        payload = dict(label="drainage or rain concerns", model="distilbert-hybrid-v2", revision=0)
+        payload = dict(label="drainage or rain concerns", model="distilbert-hybrid-v2", revision=0,
+                       prediction="flooding or rising water", analyzed_at="stale")
         def put(data, headers=auth):
             return self.client.put(path, headers=headers, json=data)
         self.assertEqual(put(payload, citizen).status_code, 403)
         self.assertEqual(put(payload).status_code, 409)
         pred = dict(label="flooding or rising water", score=0.86)
         self.client.put(base + "/scores/text", headers=auth, json=pred)
+        self.assertEqual(put(payload).status_code, 409)
+        self.assertEqual(self.client.get(path, headers=citizen).status_code, 403)
+        payload["analyzed_at"] = self.client.put(base + "/scores/text", headers=auth, json=pred).json()["analyzed_at"]
+        self.assertEqual(put(dict(payload, prediction="other")).status_code, 409)
+        self.assertEqual(put(dict(payload, reason="untrusted text")).status_code, 422)
         self.assertEqual(put(dict(payload, label="unknown")).status_code, 422)
         self.assertEqual(put(dict(payload, model="obsolete")).status_code, 409)
-        self.assertEqual(put(payload).json()["revision"], 1)
+        self.assertEqual(put(dict(payload, reason="context")).json()["revision"], 1)
+        self.assertEqual(put(dict(payload, reason="context", revision=1)).status_code, 409)
         self.assertEqual(put(payload).status_code, 409)
         self.assertEqual(put(dict(payload, revision=1, label=pred["label"])).json()["revision"], 2)
         row = self.client.get(root, headers=auth).json()["hotspots"][0]
+        history = self.client.get(path, headers=auth).json()["items"]
+        self.assertEqual([r["revision"] for r in history], [2, 1])
+        self.assertEqual(history[1]["reason"], "context")
+        self.assertEqual(history[1]["score"], 0.86)
+        self.assertEqual(self.client.get(base + "/reviews/photo", headers=auth).json()["items"], [])
         self.assertFalse(row["verified"])
         self.assertEqual(row["browser_analysis"]["text"]["score"], 0.86)
         self.assertEqual(row["browser_analysis"]["reviews"]["text"]["revision"], 2)
@@ -211,7 +223,9 @@ class BlueSignalAPITests(unittest.TestCase):
         worker.process_report = main.process_free_job
         worker.on_change = main.queue_stream_change
         try:
-            with patch("app.semantic.enabled",return_value=True), patch("app.semantic.index_report",return_value=True), patch(
+            with patch("app.services.server_scores.prefetch"), patch(
+                "app.semantic.enabled",return_value=True
+            ), patch("app.semantic.index_report",return_value=True), patch(
                 "app.semantic.duplicates",return_value={"state":"ready","matches":[{"id":99}]}
             ), patch("app.services.server_scores.predict", side_effect=[
                 result, RuntimeError("transient"), dict(result, label="a flooded street or submerged buildings")

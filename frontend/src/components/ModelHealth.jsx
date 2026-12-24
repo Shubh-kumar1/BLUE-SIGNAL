@@ -1,42 +1,10 @@
-import React,{useState} from 'react'
-import {labels,versions,size} from '../utils/evaluation'
+import React from 'react'
+import {versions,size} from '../utils/evaluation'
 import {names} from '../utils/modelHealth'
-import {API_BASE_URL} from '../api/api'
+
 
 const percent=n=>n==null?'—':Math.round(n*100)+'%'
 const date=t=>new Date(t).toLocaleDateString()
-
-export function ReviewLabel({row,kind,onSave}){
-  const p=row.browser_analysis?.[kind]
-  const saved=row.browser_analysis?.reviews?.[kind]
-  const [choice,set]=useState('')
-  const [status,show]=useState('')
-  if(!onSave||p?.model!==versions[kind]||!p.analyzed_at)return null
-  async function submit(){
-    show('Saving…')
-    try{
-      const response=await fetch(API_BASE_URL+'/api/auth/authority/hotspots/'+row.id+'/reviews/'+kind,{
-        method:'PUT',headers:{Authorization:'Bearer '+localStorage.getItem('token'),'Content-Type':'application/json'},
-        body:JSON.stringify({label:choice,model:p.model,revision:saved?.revision??0}),
-        redirect:'error',signal:AbortSignal.timeout(90000)
-      })
-      if(!response.ok)return show(response.status===409?'Review changed. Refresh before editing.':'Could not save. Check your session.')
-      onSave(row.id,kind,await response.json())
-      set('')
-      show('Saved')
-    }catch{show('Could not confirm save. Refresh before retrying.')}
-  }
-  return <div className="outcome">
-    <label>Authority label · {kind}
-      <select value={choice} disabled={status==='Saving…'} onChange={e=>{set(e.target.value);show('')}}>
-        <option value="">{saved?'Recorded · '+saved.label:'Choose after reviewing evidence'}</option>
-        {labels[kind].map(label=><option key={label}>{label}</option>)}
-      </select>
-    </label>
-    <button type="button" disabled={!choice||choice===saved?.label||status==='Saving…'} onClick={submit}>{saved?'Correct label':'Save label'}</button>
-    <small role="status">{status}</small>
-  </div>
-}
 
 export function HealthAlerts({models,sample=false}){
   const flagged=models.filter(m=>m.alerts.length)
@@ -62,6 +30,11 @@ export function Accuracy({model,open}){
     {current&&<>
       <p>Flood class · Precision {percent(current.precision)} · Recall {percent(current.recall)} · F1 {percent(current.f1)}</p>
       <small>{current.fn} missed flood labels · {current.fp} false alarms · {current.errors.length} total label disagreements in {current.n} reviews</small>
+      {current.recurring.length>0 && <details>
+        <summary>Recurring corrections</summary>
+        {current.recurring.map(([label,n])=><p key={label}>{n} × {label}</p>)}
+        <small>Check these examples before changing the model. Only the latest review per report counts.</small>
+      </details>}
       {history.length>0&&<details><summary>Accuracy history</summary>{history.map((h,i)=>
         <div key={i}><small>{date(h.from)} – {date(h.to)} · {percent(h.accuracy)}</small>
           <progress max="100" value={Math.round(100*h.accuracy)} aria-label={'Accuracy window '+(i+1)}/></div>)}</details>}

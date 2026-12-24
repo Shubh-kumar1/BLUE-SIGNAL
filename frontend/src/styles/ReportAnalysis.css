@@ -21,3 +21,12 @@
 .ops .report-ai .fusion p{margin:0 0 5px;line-height:1.45}
 .ops .report-ai .fusion div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid #e2ecf1;padding-top:7px;font-variant-numeric:tabular-nums}
 .ops .report-ai .fusion a{color:#1453a0}
+
+.ops .report-ai .feedback-panel {border-top:1px solid #d5e3f2;margin-top:6px;gap:10px}
+.ops .feedback-saved {background:#e0f5ed;color:#125742;padding:10px;border-radius:9px;overflow-wrap:anywhere}
+.ops .feedback-actions {display:flex;gap:8px;flex-wrap:wrap}
+.ops .report-ai .feedback-actions button:last-child:not(:disabled) {background:#124eaa;color:white}
+.ops .report-ai button.feedback-history {background:transparent;border:none;text-decoration:underline}
+.ops .feedback-panel li {padding:6px 0;overflow-wrap:anywhere}
+.ops .feedback-panel ol {max-height:220px;overflow:auto;margin:0;padding-left:22px}
+.ops .report-ai .feedback-panel [role=alert] {color:#9a3122}

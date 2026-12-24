@@ -1,4 +1,4 @@
-import {ReviewLabel} from './ModelHealth'
+import Feedback from './Feedback'
 import Evidence,{useWeather} from './Evidence'
 import React, { useEffect, useRef, useState } from 'react'
 import { kindsFor, nextAnalysis, serverPending } from '../utils/analysisQueue'
@@ -195,10 +195,11 @@ export default function ReportAnalysis({ row, demo, analysis, reviewed }) {
       const percent = result?.label && Math.round(result.score * 100)
       return <div key={kind} className="ai-result">
         <div><b>{kind === 'text' ? 'Report text' : 'Photo'}</b> · {result?.model === 'distilbert-mnli-v1' ? 'DistilBERT v1' : names[kind]}</div>
-        {!demo && <ReviewLabel kind={kind} row={row} onSave={reviewed}/>}
+
         {result?.label ? <>
           <div className="ai-score"><span>{result.label}</span><b>{percent}%</b></div>
           <meter min="0" max="1" value={result.score} aria-label={kind + ' model confidence'}/>
+          {!demo && <Feedback kind={kind} row={row} onSave={reviewed}/>}
         </> : <small role="status">{result || (manual ? 'Ready to analyze' : serverPending(row) ? 'Processing on server…' : 'Queued')}</small>}
       </div>
     })}

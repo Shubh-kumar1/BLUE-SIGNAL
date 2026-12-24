@@ -198,6 +198,8 @@ The benchmarks use local tests, small authored fixtures, modeled historical data
 
 The existing deployment is a portfolio system. Persistent hosted Grafana, independent backup restoration, tested disaster recovery targets and field trials remain open. Validate permissions, consent, sensitive data retention, accessibility and operating procedures before real emergency use.
 
+Phase 19 records authority corrections and agreement in PostgreSQL with model-specific revision history. See evaluation/PHASE19.md. Model training and incident verification remain separate.
+
 Phase 17 automates multilingual Copilot checks on 50 synthetic questions, 18 altered claims and 18 controls. See evaluation/PHASE17.md for citation rules, latency limits and scope.
 
 Phase 15 runs local encrypted backups and daily GitHub-hosted backups with isolated PostgreSQL 17 restores. Production snapshot checks passed with PostGIS and pgvector. See recovery/OFFSITE.md. Independent key custody and timed failover remain open.

@@ -9,7 +9,8 @@ import tempfile
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
+from app.models.feedback import Feedback
 
 import jwt
 import requests
@@ -507,7 +508,23 @@ BROWSER_MODELS = {
 }
 
 
+@app.get("/api/auth/authority/hotspots/{report_id:int}/reviews/{kind}")
+def feedback_history(report_id: int, kind: Literal["text", "photo"],
+                     db: Session = Depends(get_db), user: User = Depends(authority_user)):
+    report = db.get(Report, report_id)
+    if report is None:
+        raise HTTPException(404, "Report not found")
+    decisions = db.scalars(select(Feedback.decision).where(
+        Feedback.report_id == report_id, Feedback.kind == kind
+    ).order_by(Feedback.revision.desc()).limit(20)).all()
+    current = (report.browser_analysis or {}).get("reviews", {}).get(kind)
+    return {"items": decisions or ([current] if current else [])}
+
+
 class ModelReview(BaseModel):
+    analyzed_at: str = Field(min_length=1, max_length=64)
+    prediction: str = Field(max_length=80)
+    reason: Literal["context", "translation", "visibility", "misleading", "other"] | None = None
     label: str = Field(max_length=80)
     model: str = Field(max_length=64)
     revision: int = Field(strict=True, ge=0)
@@ -525,15 +542,25 @@ def review_prediction(report_id: int, kind: str, body: ModelReview,
     prediction = scores.get(kind) or {}
     if (prediction.get("model") != body.model or body.model != BROWSER_MODELS[kind][0]
             or prediction.get("label") not in BROWSER_MODELS[kind][1]
-            or not prediction.get("analyzed_at")):
+            or prediction.get("analyzed_at") != body.analyzed_at
+            or prediction["label"] != body.prediction):
         raise HTTPException(409, "Current prediction required")
     reviews = scores.get("reviews", {})
     previous = reviews.get(kind, {})
     if previous.get("revision", 0) != body.revision:
         raise HTTPException(409, "Review changed. Refresh before editing.")
+    if body.label == prediction["label"] and body.reason:
+        raise HTTPException(422, "Reasons apply only to corrections")
+    if all(previous.get(key) == getattr(body, key) for key in ("analyzed_at", "prediction", "model", "label", "reason")):
+        raise HTTPException(409, "Review already saved")
+    # Preserve a pre-migration label on first edit.
+    if previous and not db.get(Feedback, (report_id, kind, body.revision)):
+        db.add(Feedback(report_id=report_id, kind=kind, revision=body.revision, decision=previous))
     item = dict(label=body.label, model=body.model, prediction=prediction["label"],
+                score=prediction.get("score"), reason=body.reason,
                 analyzed_at=prediction["analyzed_at"], reviewer=user.id, revision=body.revision + 1,
                 reviewed_at=datetime.now(timezone.utc).isoformat())
+    db.add(Feedback(report_id=report_id, kind=kind, revision=item["revision"], decision=item))
     report.browser_analysis = {**scores, "reviews": {**reviews, kind: item}}
     queue_stream_change(db)
     db.commit()

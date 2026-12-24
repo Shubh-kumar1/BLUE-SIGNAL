@@ -11,7 +11,13 @@ function summarize(pairs,kind){
     const actual=p.label===flood,predicted=p.prediction===flood
     matrix[(actual===predicted?'t':'f')+(predicted?'p':'n')]++
   }
-  return {n:pairs.length,accuracy:1-errors.length/pairs.length,errors,...matrix,...metrics(matrix),
+  const patterns=new Map()
+  for(const {prediction,label} of errors){
+    const key=prediction+' → '+label
+    patterns.set(key,(patterns.get(key)||0)+1)
+  }
+  const recurring=[...patterns].filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,3)
+  return {recurring,n:pairs.length,accuracy:1-errors.length/pairs.length,errors,...matrix,...metrics(matrix),
     from:pairs.at(-1).time,to:pairs[0].time}
 }
 

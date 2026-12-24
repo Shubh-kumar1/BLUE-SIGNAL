@@ -40,3 +40,11 @@ test('Non-flood class confusion counts in exact accuracy, not flood false alarms
  assert.equal(m.current.f1,null)
  assert.equal(m.alerts.length,0)
 })
+
+test('Recurring corrections count distinct current reviews and disappear after agreement',()=>{
+  const rows=exampleReviews().filter(r=>r.browser_analysis.text.label===labels.text[0]).slice(0,2)
+  for(const row of rows)row.browser_analysis.reviews.text.label=labels.text[1]
+  assert.deepEqual(health([...rows,rows[0]],'text').current.recurring,[[labels.text[0]+' → '+labels.text[1],2]])
+  rows[0].browser_analysis.reviews.text.label=labels.text[0]
+  assert.deepEqual(health(rows,'text').current.recurring,[])
+})

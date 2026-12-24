@@ -40,10 +40,10 @@ class DatabaseMigrationTests(unittest.TestCase):
                     "SELECT name FROM sqlite_master WHERE type = 'table'"
                 )
             }
-            self.assertTrue({"users", "posts", "reports", "votes", "ai_jobs", "report_photos", "alembic_version"} <= tables)
+            self.assertTrue({"prediction_feedback", "users", "posts", "reports", "votes", "ai_jobs", "report_photos", "alembic_version"} <= tables)
             self.assertEqual(
                 connection.execute("SELECT version_num FROM alembic_version").fetchone()[0],
-                "0008_spatial",
+                "0009_feedback",
             )
             report_columns = {
                 row[1] for row in connection.execute("PRAGMA table_info(reports)")
