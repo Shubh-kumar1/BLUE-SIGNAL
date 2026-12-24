@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url)))
-const fixture=read('live50-v5.json')
+const suite=process.argv.includes('--v6')?'live50-v6':'live50-v5'
+const fixture=read(suite+'.json')
 const allQuestions=[...fixture.incidents.flatMap(i=>i.slice(5)),...fixture.counts.map(i=>i[1]),...fixture.refusals.map(i=>i[1])]
 const count=(rows,test)=>rows.filter(test).length
 const pct=(rows,p)=>rows.map(r=>r.ms).sort((a,b)=>a-b)[Math.ceil(rows.length*p)-1]
@@ -24,5 +25,5 @@ function report(name){
     normalizedMatch:count(gen,r=>r.grounded),firstMs:results[0].ms})
   for(const r of gen.filter(r=>!r.grounded))console.log('Review',r.q,r.text)
 }
-report('live50-v5-first.json')
-if(!process.argv.includes('--first'))report('live50-v5-retest.json')
+report(suite+'-first.json')
+if(!process.argv.includes('--first'))report(suite+'-retest.json')

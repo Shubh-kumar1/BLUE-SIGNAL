@@ -1,7 +1,7 @@
 // Run against an authenticated private practice feed in a fresh Chrome context.
 const {chromium}=require('playwright-core')
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path')
-const {incidents,counts,refusals}=require('./live50-v5.json')
+const {incidents,counts,refusals}=require(process.argv.includes('--v6')?'./live50-v6.json':'./live50-v5.json')
 const langs=['en','hi','mixed']
 const cases=incidents.flatMap(([, , , ,facts,...qs],i)=>qs.map((q,j)=>({q,lang:langs[j],facts,expected:[i+1],type:'fact'})))
 for(const [lang,q,expected] of counts)cases.push({q,lang,expected,type:'count'})

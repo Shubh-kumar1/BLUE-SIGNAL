@@ -1,5 +1,7 @@
 // Match incident concepts across scripts, preserving the original report text.
 const groups = [
+  'playground playgrounds खेलमैदान',
+  'fence fences fencing बाड़ बाड़ें',
   'family families परिवार परिवारों parivar parivaar',
   'volunteer volunteers स्वयंसेवक स्वयंसेवकों',
   'lift lifts elevator elevators लिफ्ट',
@@ -31,7 +33,7 @@ const groups = [
   'vehicle vehicles car cars गाड़ी गाड़ियां gaadi gadi',
   'mud muddy कीचड़ kichad keechad',
   'maternity प्रसूति मातृत्व prasuti',
-  'stadium स्टेडियम खेलमैदान',
+  'stadium स्टेडियम',
   'metro मेट्रो',
   'platform प्लेटफार्म प्लेटफॉर्म',
   'garden orchard gardens बाग बागीचा बगीचा बगीचे बागीचे bagicha bagiche bageecha',
@@ -93,6 +95,7 @@ const groups = [
 ]
 const dictionary=new Map(groups.flatMap((group,i)=>group.split(' ').map(word=>[word,i])))
 const concepts=text=>new Set((text.toLowerCase().normalize().replace(/\s+/g,' ')
+  .replace(/खेल\s+मैदान|\b(?:play|sports)\s+grounds?\b|\b(?:khel ka|khel) maidaa?n\b/gu,'playground')
   .replace(/(?:under|beneath|below) (?:the )?(?:railway|rail|train) bridge|रेलवे पुल के नीचे|rail(?:way)? (?:(?:pul|bridge) )?ke (?:neeche|niche)/g,'railway underpass')
   .replace(/\brail(?:way)? services?\b/g,'railservice').match(/[\p{L}\p{M}]+/gu)||[])
   .map(word=>dictionary.get(word)).filter(id=>id!==undefined))
