@@ -107,6 +107,21 @@ class BlueSignalAPITests(unittest.TestCase):
         self.assertEqual(put(len(first), b"z").status_code, 200)
         self.assertEqual(self.client.get(path, headers=sender).status_code, 403)
         self.assertEqual(self.client.get(path, headers=viewer).content, first+b"z")
+        import io
+        import wave
+        wav = io.BytesIO()
+        with wave.open(wav, "wb") as voice:
+            voice.setparams((1, 2, 16000, 0, "NONE", "NONE"))
+            voice.writeframes(bytes(300000))
+        for kind, blob in (("audio", wav.getvalue()), ("photo", b"\xff\xd8\xfftest")):
+            for i in range(0, len(blob), videos.CHUNK):
+                r = self.client.put(url, headers={**sender, "Content-Type": "application/octet-stream"},
+                    params={"kind": kind, "offset": i, "total": len(blob)}, content=blob[i:i+videos.CHUNK])
+                self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(self.client.get(path+"?kind="+kind, headers=viewer).content, blob)
+            self.assertEqual(self.client.get(path+"?kind="+kind, headers=other).status_code, 403)
+        self.assertEqual(self.client.get(path, headers=viewer).content, first+b"z")
+        self.assertEqual(self.client.get(path+"?kind=bad", headers=viewer).status_code, 422)
 
     def auth(self, token: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {token}"}

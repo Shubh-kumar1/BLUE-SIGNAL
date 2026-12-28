@@ -1,4 +1,4 @@
-import {VideoReview} from '../components/Video'
+import Fusion24 from '../components/Fusion24'
 import Brand from '../components/Brand'
 import {health} from '../utils/modelHealth'
 import {HealthAlerts} from '../components/ModelHealth'
@@ -62,7 +62,7 @@ function Review({ row, demo, confirmed }) {
   }
   return <div className="ops-review">
     {demo ? row.image && <Thumbnail file={row.image}/> : <ReportPhoto path={row.media_url} title={row.title}/>}
-    {!demo && row.title?.startsWith('Video · ') && <VideoReview key={row.id} id={row.id}/>}
+
     {demo && <small>Citizen demo · {new Date(row.createdAt).toLocaleString()}</small>}
     {verified(row) ? <strong role="status">{demo ? '✓ Verified in demo' : '✓ Verified by authority'}</strong> :
       <button disabled={busy} onClick={verify}>{busy ? 'Verifying…' : 'Verify report'}</button>}
@@ -101,6 +101,8 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
       <Investigation result={investigation(active)} row={active} rows={allRows} open={open}/>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
       <Duplicates row={active} rows={allRows} demo={demo} open={open}/>
+      {!demo && /^(Media [PVA]+|Video) · /.test(active.title) &&
+        <Fusion24 key={active.id} row={active} results={analysis.results(active)}/>}
       <ReportAnalysis analysis={analysis} row={active} demo={demo} reviewed={reviewed}/>
       {active.ai_summary && <><strong>AI summary</strong><p>{active.ai_summary}</p></>}
       {!demo && located(active) && <HotspotDigest report={active} reports={rows} onSelectReport={select}/>}

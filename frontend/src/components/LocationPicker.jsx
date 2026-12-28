@@ -38,7 +38,7 @@ export default function LocationPicker({ point, onChange, account, online, lite,
   function choose(p){
     landmark.current.value=p.name
     place({lat:p.point[0],lng:p.point[1]})
-    map.current?.setView(p.point,16)
+    map.current?.setView(p.point,16,{animate:false})
   }
   function remember(){
     const name=landmark.current.value.trim()
@@ -74,7 +74,7 @@ export default function LocationPicker({ point, onChange, account, online, lite,
       if (id !== request.current) return
       const next = [coords.latitude, coords.longitude]
       onChange(next)
-      map.current?.setView(next, 17)
+      map.current?.setView(next, 17,{animate:false})
       setFinding(false)
       setMessage('GPS accuracy ±' + Math.ceil(coords.accuracy) + (lite?' m. Check the coordinates.':' m. Drag the pin to adjust.'))
     }, fallback, { enableHighAccuracy: !saver, timeout: 12000, maximumAge: saver ? 30000 : 0 })

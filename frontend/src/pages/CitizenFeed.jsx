@@ -9,7 +9,7 @@ import { reportRead } from '../api/reports'
 import { endpoint, owner, save } from '../utils/outbox'
 import Outbox, { useReports } from '../components/Outbox'
 import LocationPicker from '../components/LocationPicker'
-import {VideoQueue, VideoPicker} from '../components/Video'
+import {AudioPicker, VideoQueue, VideoPicker} from '../components/Video'
 import PhotoPicker from '../components/PhotoPicker'
 import '../styles/CitizenFeed.css'
 import '../styles/Resilience.css'
@@ -98,6 +98,7 @@ export default function CitizenFeed() {
   const lock = useRef(false)
   const [point, setPoint] = useState(null)
   const [type, setType] = useState('')
+  const [audio,setAudio]=useState(null)
   const [video,setVideo]=useState(null)
   const [photo, setPhoto] = useState(null)
   const [preparing, setPreparing] = useState(false)
@@ -123,11 +124,11 @@ export default function CitizenFeed() {
         latitude: point[0].toFixed(6),
         longitude: point[1].toFixed(6),
         location_name: landmark.value.trim() || 'Pinned location'
-      }, lite?null:photo, lite?null:video)
+      }, lite?null:photo, lite?null:video, lite?null:audio)
       setSent(id)
       window.scrollTo(0, 0)
     } catch {
-      setError('Could not save. Check storage and sign-in. If space is low, remove the video and send text only. Your form is still here.')
+      setError('Could not save. Check storage and sign-in. If space is low, remove attachments and send text only. Your form is still here.')
     } finally {
       lock.current = false
       setSending(false)
@@ -174,7 +175,7 @@ export default function CitizenFeed() {
     {!demo && !saver && !lite && <PushAlerts/>}
     <div className="rf-notice" role="status">
       {demo ? 'Demo mode · Nothing is published. The authority demo in this browser can review your photo and location.' :
-        background && waiting.some(item => item.state === 'pending') ? 'Background report sync scheduled. Stay signed in and reopen this page to finish any video.' :
+        background && waiting.some(item => item.state === 'pending') ? 'Background report sync scheduled. Stay signed in and reopen this page to finish media transfers.' :
         !online || waiting.length ? 'Saved reports send automatically when you’re online with BlueSignal open and signed in.' :
         'Share local conditions with the community. This form does not dispatch emergency help.'}
     </div>
@@ -189,6 +190,7 @@ export default function CitizenFeed() {
       <button onClick={() => {
         setDismissed(delivered)
         setType('')
+        setAudio(null)
         setVideo(null)
         setPhoto(null)
         setPoint(null)
@@ -209,10 +211,11 @@ export default function CitizenFeed() {
           <label>Details
             <textarea name="notes" rows="3" maxLength="2000" placeholder="Water is rising near the bus stop…" onChange={() => setError('')}/>
           </label>
-          {!lite && !demo && !photo && <VideoPicker file={video} choose={setVideo}/>}
-          {!lite && !video && <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>}
+          {!lite && !demo && <VideoPicker file={video} choose={setVideo}/>}
+          {!lite && !demo && <AudioPicker file={audio} choose={setAudio}/>}
+          {!lite && <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>}
           {photo && !lite && <small>For weather context, the dashboard sends your pin rounded to 0.1° to Open-Meteo. Your photo and description stay out of that request.</small>}
-          <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin, details and photo.'}</div>
+          <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin and details. Standalone photos appear in the feed. With video or voice, attachments are for authorities only.'}</div>
           {error && <div role="alert">{error}</div>}
           <button className="rf-send" disabled={sending || preparing} type="submit">
             {sending ? 'Saving…' : !online ? 'Save offline' : demo ? 'Send to authority demo →' : lite ? 'Send emergency text →' : 'Send flood report →'}

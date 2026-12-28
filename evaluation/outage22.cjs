@@ -17,7 +17,7 @@ const server=http.createServer(async(req,res)=>{
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
     res.writeHead(404);return res.end()
   }
-  res.setHeader('Content-Type',({'.js':'text/javascript','.html':'text/html','.css':'text/css'})[path.extname(file)]||'application/octet-stream')
+  res.setHeader('Content-Type',({'.mjs':'text/javascript','.wasm':'application/wasm','.js':'text/javascript','.html':'text/html','.css':'text/css'})[path.extname(file)]||'application/octet-stream')
   fs.createReadStream(file).pipe(res)
 })
 const btn=(p,name)=>p.getByRole('button',{name,exact:true})

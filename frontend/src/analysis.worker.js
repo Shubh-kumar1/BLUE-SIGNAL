@@ -6,6 +6,7 @@ env.backends.onnx.wasm.numThreads = 1
 env.backends.onnx.wasm.wasmPaths = new URL(import.meta.env.DEV ? '/node_modules/@huggingface/transformers/dist/' : '/inference/', self.location.origin).href
 
 const models = {
+  speech: ['automatic-speech-recognition','Xenova/whisper-tiny','5332fcc35e32a33b86612b9a57a89be7906102b1'],
   text: ['zero-shot-classification', 'Xenova/distilbert-base-uncased-mnli', 'fddd480db7392a87114a6813c6acb5ede13ff4ee'],
   photo: ['zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523']
 }
@@ -33,7 +34,10 @@ self.onmessage = async ({data: {kind, input}}) => {
       }
     })
     self.postMessage({running:true})
-    if (kind === 'text') {
+    if (kind === 'speech') {
+      const result=await model(input,{task:'transcribe',max_new_tokens:96})
+      self.postMessage({transcript:result.text.trim()})
+    } else if (kind === 'text') {
       const result = await model(input, labels.text, { hypothesis_template: 'This report describes {}.' })
       const probs = labels.text.map(label => result.scores[result.labels.indexOf(label)])
       const adjusted = review(input, probs)

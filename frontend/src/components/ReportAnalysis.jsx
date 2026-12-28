@@ -25,7 +25,7 @@ function release(pool) {
   pool.worker = null
 }
 
-function analyze(pool, kind, input, signal, show) {
+export function analyze(pool, kind, input, signal, show) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) return reject(Error())
     clearTimeout(pool.idle)
@@ -42,7 +42,7 @@ function analyze(pool, kind, input, signal, show) {
     worker.onmessage = ({data}) => {
       if (data.running) return show('Analyzing…')
       if ('progress' in data) return show('Loading ' + data.progress + '%')
-      if (!data.label || !Number.isFinite(data.score)) return cancel()
+      if (kind==='speech' ? typeof data.transcript!=='string' : (!data.label || !Number.isFinite(data.score))) return cancel()
       stop()
       // Reuse the initialized ONNX sessions across a burst of incoming reports.
       pool.idle = setTimeout(() => release(pool), 300000)
@@ -204,7 +204,7 @@ export default function ReportAnalysis({ row, demo, analysis, reviewed }) {
       </div>
     })}
     {!demo && !busy && results.text === 'Unavailable' && <TextFallback id={row.id}/>}
-    {!hasPhoto && <small>No photo attached</small>}
+    {!hasPhoto && !row.title?.startsWith("Media P") && <small>No photo attached</small>}
     {!busy && (retry || manual) && <button type="button" onClick={() => analysis.request(row)}>{retry ? 'Retry analysis' : 'Analyze report'}</button>}
     <small>{serverPending(row) ? 'Analysis continues if you close this dashboard.' : !results.text ? 'First use downloads model files (about 90 MB for text, 160 MB more for photos). Use Wi-Fi if data is limited.' :
       'Text scores combine model and language cues. Scores are relative matches, not flood probabilities. Check the evidence before verifying.'}</small>

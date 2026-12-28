@@ -43,7 +43,7 @@ class DatabaseMigrationTests(unittest.TestCase):
             self.assertTrue({"video_parts", "prediction_feedback", "users", "posts", "reports", "votes", "ai_jobs", "report_photos", "alembic_version"} <= tables)
             self.assertEqual(
                 connection.execute("SELECT version_num FROM alembic_version").fetchone()[0],
-                "0010_video",
+                "0011_media",
             )
             report_columns = {
                 row[1] for row in connection.execute("PRAGMA table_info(reports)")

@@ -88,12 +88,16 @@ export async function dropClip(id, account) {
   const item = await store('readonly', s=>s.get(id))
   if (owner()===account && item?.owner==='clip:'+account) await remove(id)
 }
-export async function save(account, fields, image, video=null) {
+export async function save(account, fields, image, video=null, audio=null) {
   if (!account || account !== owner()) throw new Error('Session changed')
   const item = { id: crypto.randomUUID(), owner: account, fields, image, time: Date.now(), state: 'pending' }
-  if (video && account!=='demo') {
+  if ((video || audio) && account!=='demo') {
     item.video=video
-    item.fields={...fields,title:'Video · '+fields.title+' · '+item.id.slice(0,8)}
+    item.audio=audio
+    item.deferredPhoto=image
+    item.image=null
+    const tag=[image&&'P',video&&'V',audio&&'A'].filter(Boolean).join('')
+    item.fields={...fields,title:'Media '+tag+' · '+fields.title+' · '+item.id.slice(0,8)}
   }
   await put(item)
   if (!navigator.onLine) await exclusive(() => schedule(account))
@@ -120,9 +124,16 @@ export function discard(id) {
 
 async function confirmDelivery(item, reportId, postId) {
   const {id}=item
-  if(item.video) {
-    await put({id, owner:'clip:'+item.owner, time:item.time, source:item.video, reportId, postId,
-      label:item.fields.title, status:'Waiting to compress'})
+  if(item.video || item.audio) {
+    await store('readwrite', reports=>{
+      const request=reports.delete(id)
+      for(const [kind,source] of Object.entries({photo:item.deferredPhoto,audio:item.audio,video:item.video})){
+        if(source)reports.put({id:crypto.randomUUID(),kind,owner:'clip:'+item.owner,time:item.time,
+          source,reportId,postId,label:kind+' · '+item.fields.title,status:'Waiting for transfer'})
+      }
+      return request
+    })
+    notify()
   } else await remove(id)
   if (worker) return broadcast(id)
   window.dispatchEvent(new CustomEvent('report-delivered', { detail: id }))
