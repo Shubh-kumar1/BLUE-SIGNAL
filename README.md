@@ -1,6 +1,6 @@
 # BlueSignal
 
-[Four-input evidence comparison](evaluation/PHASE24.md) · [Feature inventory](docs/FEATURES.md) · [Priority video uploads](evaluation/PHASE23.md) · [Offline reporting and encrypted QR relay](evaluation/PHASE22.md)
+[Source checks](evaluation/PHASE25.md) · [Four-input evidence comparison](evaluation/PHASE24.md) · [Feature inventory](docs/FEATURES.md) · [Priority video uploads](evaluation/PHASE23.md) · [Offline reporting and encrypted QR relay](evaluation/PHASE22.md)
 
 [Knowledge base](docs/KNOWLEDGE.md) · [Master context](BLUESIGNAL_MASTER_CONTEXT.md) · [Engineering handbook PDF](docs/BlueSignal-Handbook.pdf) · [AI handover prompt](docs/AI_HANDOVER.md) · [Interview guide](INTERVIEW_PREPARATION.md)
 

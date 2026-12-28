@@ -28,3 +28,7 @@
 - OpenTelemetry instrumentation, Prometheus metrics and Grafana configuration. Continuous hosted Grafana is not assumed.
 
 See the [handbook](BlueSignal-Handbook.pdf) and [limitations](../PROJECT_ROADMAP.md). Field reliability, rescue coordination and unlimited cloud capacity are outside the demonstrated scope.
+
+## Evidence source checks
+
+[Review reused media and location discrepancies](../evaluation/PHASE25.md). Review flags never decide verification.

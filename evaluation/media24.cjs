@@ -67,8 +67,10 @@ async function run(){
       if(url.pathname==='/dashboard')return r.fulfill({path:'frontend/dist/index.html',contentType:'text/html'})
       if(url.pathname==='/api/auth/authority/hotspots')return r.fulfill({json:{hotspots:[{
         id:1,title,description:'There is no flooding here.',latitude:25,longitude:80,can_verify:true,
+        created_at:new Date().toISOString(),browser_analysis:{text}},{
+        id:2,title:'Media PV · Earlier',description:'Earlier report',latitude:26,longitude:80,
         created_at:new Date().toISOString(),browser_analysis:{text}}]}})
-      if(url.pathname==='/api/videos/1'){
+      if(['/api/videos/1','/api/videos/2'].includes(url.pathname)){
         const k=url.searchParams.get('kind')
         return r.fulfill({body:data[k],contentType:{photo:'image/jpeg',video:'video/webm',audio:'audio/wav'}[k]})
       }
@@ -77,6 +79,11 @@ async function run(){
     a.on('pageerror',e=>console.log(e.message))
     await a.goto(host+'/dashboard',{waitUntil:'domcontentloaded'})
     await a.locator('.ops-list').getByText(title,{exact:true}).first().click({timeout:15000})
+    const audit=a.locator('[aria-label="Source checks"]')
+    await btn(a,'Check for reuse').click()
+    await audit.getByText(/2 comparisons/).waitFor({timeout:420000})
+    console.log(await audit.innerText())
+    assert.equal(await audit.getByText(/Identical upload.*Check GPS/).count(),2)
     const panel=a.locator('[aria-label="Evidence comparison"]')
     await btn(a,'Check evidence').click()
     await panel.locator('audio').waitFor({timeout:480000})

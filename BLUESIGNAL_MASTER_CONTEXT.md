@@ -198,6 +198,8 @@ The benchmarks use local tests, small authored fixtures, modeled historical data
 
 The existing deployment is a portfolio system. Persistent hosted Grafana, independent backup restoration, tested disaster recovery targets and field trials remain open. Validate permissions, consent, sensitive data retention, accessibility and operating procedures before real emergency use.
 
+Phase 25 screens for reused media, document or illustration cues and location mismatches. See evaluation/PHASE25.md.
+
 Phase 24 compares text, photos, sampled video and transcribed speech on one report. Scores cannot authenticate media. See evaluation/PHASE24.md.
 
 Phase 23 delivers text and GPS before a separate silent video clip. Keep the reporting page open for compression and resumable transfer. See evaluation/PHASE23.md.

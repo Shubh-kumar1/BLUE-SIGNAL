@@ -18,10 +18,10 @@ const labels = {
 const loaded = {}
 
 self.onmessage = async ({data: {kind, input}}) => {
-  const [task, name, revision] = models[kind]
+  const [task, name, revision] = models[kind==='origin'?'photo':kind]
   try {
     let last = -1
-    const model = loaded[kind] ??= await pipeline(task, name, {
+    const model = loaded[kind==='origin'?'photo':kind] ??= await pipeline(task, name, {
       revision, dtype: 'q8', device: 'wasm',
       progress_callback(event) {
         if (event.status === 'progress' && event.file.endsWith('.onnx')) {
@@ -44,7 +44,7 @@ self.onmessage = async ({data: {kind, input}}) => {
       const score = Math.max(...adjusted)
       self.postMessage({label:labels.text[adjusted.indexOf(score)], score})
     } else {
-      const results = await model(await RawImage.fromBlob(input), labels.photo)
+      const results = await model(await RawImage.fromBlob(input), kind==='origin'?['a natural camera photograph','a computer generated illustration or digital painting','a screenshot or document']:labels.photo)
       self.postMessage(results[0])
     }
   } catch (e) {

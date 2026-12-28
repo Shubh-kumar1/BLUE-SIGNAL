@@ -1,3 +1,4 @@
+import Authenticity from '../components/Authenticity'
 import Fusion24 from '../components/Fusion24'
 import Brand from '../components/Brand'
 import {health} from '../utils/modelHealth'
@@ -100,6 +101,7 @@ function Reports({ search, allRows, open, analysis, active, rows, select, demo, 
       </section>
       <Investigation result={investigation(active)} row={active} rows={allRows} open={open}/>
       {(demo ? active.local : typeof active.can_verify === "boolean") && <Review row={active} demo={demo} confirmed={confirmed}/>}
+      {!demo && <Authenticity key={active.id} row={active} rows={allRows} open={open}/>}
       <Duplicates row={active} rows={allRows} demo={demo} open={open}/>
       {!demo && /^(Media [PVA]+|Video) · /.test(active.title) &&
         <Fusion24 key={active.id} row={active} results={analysis.results(active)}/>}

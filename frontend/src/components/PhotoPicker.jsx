@@ -1,3 +1,5 @@
+import {gps} from 'exifr'
+import {distance} from '../utils/reuse'
 import React, { useEffect, useState } from 'react'
 
 // Re-encode locally to reduce mobile data use and discard camera metadata.
@@ -24,7 +26,9 @@ async function preparePhoto(file) {
   }
 }
 
-export default function PhotoPicker({ photo, setPhoto, preparing, setPreparing }) {
+export default function PhotoPicker({ point, photo, setPhoto, preparing, setPreparing }) {
+  const [camera,saveCamera]=useState(null)
+  const km=point && distance(camera,{latitude:point[0],longitude:point[1]})
   const [error, setError] = useState('')
   const [preview, setPreview] = useState('')
   useEffect(() => {
@@ -47,7 +51,9 @@ export default function PhotoPicker({ photo, setPhoto, preparing, setPreparing }
     setPreparing(true)
     setError('')
     try {
-      setPhoto(await preparePhoto(file))
+      const prepared=await preparePhoto(file)
+      saveCamera(await gps(file).catch(()=>null))
+      setPhoto(prepared)
     } catch {
       setError('Could not read this photo. Try a JPEG or PNG.')
     } finally {
@@ -57,6 +63,7 @@ export default function PhotoPicker({ photo, setPhoto, preparing, setPreparing }
 
   return <div className="rf-photo">
     <strong>Photo <small>(optional)</small></strong>
+    {photo && km>2 && <div role="alert">Check your pin. This photo’s GPS is {km.toFixed(1)} km away. Camera coordinates stay on this device. You can still submit.</div>}
     {photo && <div className="rf-row">
       <img src={preview || undefined} alt="Selected flood photo"/>
       <button type="button" disabled={preparing} onClick={() => setPhoto(null)}>Remove</button>

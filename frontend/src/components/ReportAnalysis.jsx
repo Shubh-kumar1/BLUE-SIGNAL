@@ -8,7 +8,7 @@ import '../styles/ReportAnalysis.css'
 const names = {text:'DistilBERT + language rules', photo:'CLIP ViT-B/32'}
 
 
-async function photo(row, signal) {
+export async function photo(row, signal) {
   if (row.image instanceof Blob) return row.image
   if (!/^\/(api\/posts\/\d+\/photo|uploads\/[\w.-]+)$/.test(row.media_url)) throw Error()
   const res = await fetch(API_BASE_URL + row.media_url, {

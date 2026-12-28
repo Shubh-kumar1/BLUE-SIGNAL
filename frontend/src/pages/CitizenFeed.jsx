@@ -213,7 +213,7 @@ export default function CitizenFeed() {
           </label>
           {!lite && !demo && <VideoPicker file={video} choose={setVideo}/>}
           {!lite && !demo && <AudioPicker file={audio} choose={setAudio}/>}
-          {!lite && <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>}
+          {!lite && <PhotoPicker point={point} {...{photo, setPhoto, preparing, setPreparing}}/>}
           {photo && !lite && <small>For weather context, the dashboard sends your pin rounded to 0.1° to Open-Meteo. Your photo and description stay out of that request.</small>}
           <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin and details. Standalone photos appear in the feed. With video or voice, attachments are for authorities only.'}</div>
           {error && <div role="alert">{error}</div>}
