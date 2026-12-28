@@ -44,7 +44,7 @@ self.onmessage = async ({data: {kind, input}}) => {
       const score = Math.max(...adjusted)
       self.postMessage({label:labels.text[adjusted.indexOf(score)], score})
     } else {
-      const results = await model(await RawImage.fromBlob(input), kind==='origin'?['a natural camera photograph','a computer generated illustration or digital painting','a screenshot or document']:labels.photo)
+      const results = await model(await RawImage.fromBlob(input), kind==='origin'?['a natural camera photograph','an AI generated synthetic flood scene with impossible reflections or distorted objects','a digitally edited photo collage with pasted objects','a digital illustration or painting','a screenshot or document']:labels.photo)
       self.postMessage(results[0])
     }
   } catch (e) {

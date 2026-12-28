@@ -1,3 +1,4 @@
+import {metadata} from '../utils/source26'
 import {gps} from 'exifr'
 import {distance} from '../utils/reuse'
 import React, { useEffect, useState } from 'react'
@@ -27,6 +28,7 @@ async function preparePhoto(file) {
 }
 
 export default function PhotoPicker({ point, photo, setPhoto, preparing, setPreparing }) {
+  const [cue,note]=useState("")
   const [camera,saveCamera]=useState(null)
   const km=point && distance(camera,{latitude:point[0],longitude:point[1]})
   const [error, setError] = useState('')
@@ -52,6 +54,7 @@ export default function PhotoPicker({ point, photo, setPhoto, preparing, setPrep
     setError('')
     try {
       const prepared=await preparePhoto(file)
+      note(await metadata(file).catch(()=>""))
       saveCamera(await gps(file).catch(()=>null))
       setPhoto(prepared)
     } catch {
@@ -63,6 +66,7 @@ export default function PhotoPicker({ point, photo, setPhoto, preparing, setPrep
 
   return <div className="rf-photo">
     <strong>Photo <small>(optional)</small></strong>
+    {photo && cue && <small role="status">{cue}. Please use the original camera image if available. This clue stays on this device.</small>}
     {photo && km>2 && <div role="alert">Check your pin. This photo’s GPS is {km.toFixed(1)} km away. Camera coordinates stay on this device. You can still submit.</div>}
     {photo && <div className="rf-row">
       <img src={preview || undefined} alt="Selected flood photo"/>

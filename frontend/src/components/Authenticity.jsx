@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {API_BASE_URL} from '../api/api'
 import {analyze,photo} from './ReportAnalysis'
+import {inspect} from '../utils/source26'
 import {frames} from '../utils/media24'
 import {compare,distance,fingerprint} from '../utils/reuse'
 
@@ -9,7 +10,7 @@ function kinds(row){
   return [row.media_url||tag.includes('P')?'photo':null,tag.includes('V')||row.title?.startsWith('Video · ')?'video':null].filter(Boolean)
 }
 
-async function read(row,kind,signal){
+async function read(row,kind,signal,reference){
   let blob
   if(kind==='photo'&&row.media_url)blob=await photo(row,signal)
   else{
@@ -19,6 +20,7 @@ async function read(row,kind,signal){
     blob=await response.blob()
   }
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))).join('-')
+  if(reference?.digest===digest)return {kind,digest,hashes:reference.hashes}
   const url=URL.createObjectURL(blob)
   try{
     const images=kind==='video'?await frames(url,signal):[blob]
@@ -30,6 +32,7 @@ async function read(row,kind,signal){
 export default function Authenticity({row,rows,open}){
   const [message,say]=useState('')
   const [hits,set]=useState([])
+  const [pattern,flag]=useState('')
   const [ai,label]=useState('')
   const [busy,lock]=useState(false)
   const ref=useRef()
@@ -40,13 +43,14 @@ export default function Authenticity({row,rows,open}){
     const control=ref.current=new AbortController()
     const signal=control.signal
     const pool={}
+    flag('')
     lock(true)
     set([])
     label('')
     let checked=0,missed=0,limited=0
-    async function load(r,k){
+    async function load(r,k,reference){
       try{
-        const result=await read(r,k,AbortSignal.any([signal,AbortSignal.timeout(60000)]))
+        const result=await read(r,k,AbortSignal.any([signal,AbortSignal.timeout(60000)]),reference)
         if(result.hashes.filter(Boolean).length<(k==='video'?2:1))limited++
         return result
       }catch{missed++;return null}
@@ -55,11 +59,18 @@ export default function Authenticity({row,rows,open}){
       for(const k of kinds(row)){
         say('Reading '+k+'…')
         const current=await load(row,k)
-        if(!current||signal.aborted)continue
-        for(const r of candidates.filter(r=>kinds(r).includes(k)).slice(0,10)){
+        if(signal.aborted)return
+        if(!current)continue
+        if(k==='photo'&&current.image){
+          const repeated=await inspect(current.image).catch(()=>null)
           if(signal.aborted)return
-          say('Comparing '+k+' with #'+r.id)
-          const prior=await load(r,k)
+          flag(repeated===null?'Patch inspection unavailable.':repeated?'Repeated image regions. Check for copied objects or naturally repeating patterns.':'')
+        }
+        const targets=candidates.filter(r=>kinds(r).includes(k))
+        for(const [index,r] of targets.entries()){
+          if(signal.aborted)return
+          say('Comparing '+k+' '+(index+1)+' of '+targets.length+' · #'+r.id)
+          const prior=await load(r,k,current)
           if(signal.aborted)return
           if(!prior)continue
           checked++
@@ -68,13 +79,14 @@ export default function Authenticity({row,rows,open}){
         }
         if(k==='photo'&&current.image&&!signal.aborted){
           try{
+            say('Screening photo locally…')
             const result=await analyze(pool,'origin',current.image,signal,say)
             label(result.label!=='a natural camera photograph'&&result.score>=0.8?
               'Check source · CLIP resembles '+result.label+'.':'AI screen inconclusive. Check the original source.')
           }catch{if(!signal.aborted)label('AI screen unavailable.')}
         }
       }
-      if(!signal.aborted)say(checked+' comparisons · '+missed+' unavailable · '+limited+' exact-only files. Check earlier reports manually beyond this sample.')
+      if(!signal.aborted)say(checked+' comparisons · '+missed+' unavailable · '+limited+' exact-only files. All matching media types in the loaded feed considered.')
     }finally{
       clearTimeout(pool.idle)
       pool.worker?.terminate()
@@ -83,12 +95,13 @@ export default function Authenticity({row,rows,open}){
   }
   return <section className="report-ai" aria-label="Source checks">
     <strong>Evidence source checks</strong>
-    <small>Downloads up to 10 other uploads per type from this feed. Local AI screens photos for illustration or screenshot cues. A match can be legitimate. This cannot certify authenticity or detect every edit.</small>
+    <small>Downloads matching media across all loaded reports. Use Wi-Fi. AI looks for synthetic, edited or screenshot-like photos. A match can be legitimate. This cannot certify authenticity or detect every edit.</small>
     {busy?<button onClick={()=>{ref.current.abort();lock(false);say('Stopped · partial results')}}>Stop comparison</button>:<button onClick={scan}>Check for reuse</button>}
     <small role="status">{message}</small>
+    {pattern && <strong>{pattern}</strong>}
     {ai && <strong>{ai}</strong>}
     {hits.map(({r,match,k,km})=><button key={k+r.id} onClick={()=>open(r)}>
-      {match} · #{r.id} · {km===null?'Location unknown':(km>2?'Check GPS · ':'')+km.toFixed(1)+' km apart'}
+      {match} · {k} · #{r.id} · {km===null?'Location unknown':(km>2?'Check GPS · ':'')+km.toFixed(1)+' km apart'}
     </button>)}
   </section>
 }

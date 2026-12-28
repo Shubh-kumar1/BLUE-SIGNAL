@@ -31,4 +31,4 @@ See the [handbook](BlueSignal-Handbook.pdf) and [limitations](../PROJECT_ROADMAP
 
 ## Evidence source checks
 
-[Review reused media and location discrepancies](../evaluation/PHASE25.md). Review flags never decide verification.
+[Review reused media and location discrepancies](../evaluation/PHASE26.md). Review flags never decide verification.
