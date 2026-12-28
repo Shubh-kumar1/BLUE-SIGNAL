@@ -1,0 +1,15 @@
+.tools22{background:#f5fbfa;border:1px solid #b8ddd8;border-radius:14px;padding:14px;margin:14px 0;color:#20475a}
+.controls22,.places22{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}
+.report-flow .controls22 button{padding:9px 16px;min-height:42px}
+.report-flow .controls22 button[aria-pressed=true]{background:#064e49;color:white;box-shadow:none}
+.controls22 button[aria-pressed=true]::before{content:'✓ '}
+.report-flow .tools22 small{font-size:14px}
+.report-flow .rf-map{background-color:#d6e8f1}
+.report-flow .places22 button{max-width:100%;overflow-wrap:anywhere}
+.relay22{margin:auto;width:min(460px,92vw);max-height:90svh;border:0;border-radius:18px;padding:22px;color:#1a3854}
+.relay22::backdrop{background:#0c253ac2}
+.relay22 img,.relay22 video{display:block;width:100%;max-width:340px;max-height:45svh;object-fit:contain;margin:auto}
+.relay22 p,.relay22 label{display:block;margin:12px 0}
+.relay22 [role=alert]{color:#962023}
+.report-flow .relay22>button,.report-flow .relay22 section button{background:#074fb2;color:white;width:100%}
+.saving22 *{animation:none!important;transition:none!important;box-shadow:none!important}

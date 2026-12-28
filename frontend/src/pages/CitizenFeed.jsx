@@ -11,6 +11,8 @@ import Outbox, { useReports } from '../components/Outbox'
 import LocationPicker from '../components/LocationPicker'
 import PhotoPicker from '../components/PhotoPicker'
 import '../styles/CitizenFeed.css'
+import '../styles/Resilience.css'
+const Relay=React.lazy(()=>import('../components/Relay'))
 
 const types = ['Water on road', 'Road blocked', 'Building flooded', 'River overflow']
 
@@ -89,6 +91,9 @@ export default function CitizenFeed() {
   const demo = account === 'demo'
   const { items, online, failed, delivered, background } = useReports(account)
   const waiting = items.filter(item => item.state !== 'practice')
+  const [saver,setSaver]=useState(()=>localStorage.getItem('bs-power')==='low')
+  const [lite,setLite]=useState(false)
+  const [relay,setRelay]=useState(null)
   const lock = useRef(false)
   const [point, setPoint] = useState(null)
   const [type, setType] = useState('')
@@ -111,12 +116,12 @@ export default function CitizenFeed() {
     setError('')
     try {
       const id = await save(account, {
-        title: type || 'Flood report',
-        description: description || type,
+        title: lite ? 'Emergency · '+(type || 'Flood report') : type || 'Flood report',
+        description: lite ? '[Observed '+new Date().toISOString()+'] '+(description || type) : description || type,
         latitude: point[0].toFixed(6),
         longitude: point[1].toFixed(6),
         location_name: landmark.value.trim() || 'Pinned location'
-      }, photo)
+      }, lite?null:photo)
       setSent(id)
       window.scrollTo(0, 0)
     } catch {
@@ -128,7 +133,7 @@ export default function CitizenFeed() {
   }
 
   const queued = waiting.some(item => item.id === sent)
-  return <main className="report-flow">
+  return <main className={saver?"report-flow saving22":"report-flow"}>
     <nav><Link to="/"><Brand/></Link>
       {demo ? <a href="/auth?portal=authority" target="_blank" rel="noopener">Authority sign in ↗</a> : <Link to="/feed">Community feed</Link>}
       <a href="#queue">{demo ? 'Practice reports' : 'Outbox'} ({waiting.length})</a>
@@ -149,7 +154,22 @@ export default function CitizenFeed() {
       </div>
       <span className={online ? 'connected' : 'disconnected'}>{online ? '● Online' : '● Offline'}</span>
     </div>
-    {!demo && <PushAlerts/>}
+    <section className="tools22" aria-label="Outage tools">
+      <div className="controls22">
+        {!sent && <button type="button" disabled={sending || preparing} aria-pressed={lite} onClick={()=>setLite(v=>!v)}>Emergency text</button>}
+        <button type="button" aria-pressed={saver} onClick={()=>{
+          setSaver(!saver)
+          try{localStorage.setItem('bs-power',saver?'normal':'low')}catch{}
+        }}>Battery saver</button>
+        <button type="button" onClick={()=>setRelay({})}>Receive by QR</button>
+      </div>
+      <small>{lite && !sent?'Text and pin only. Any selected photo will be omitted. ':''}
+        {saver?'Saver on · street tiles, high-accuracy GPS requests and history polling paused. ':''}
+        {!online?'Offline · No one receives your report until a device reconnects. ':'Save familiar landmarks before losing signal. '}
+        This does not call emergency services.</small>
+    </section>
+    {relay && <React.Suspense fallback={<p>Opening relay…</p>}><Relay item={relay.item} account={account} close={()=>setRelay(null)}/></React.Suspense>}
+    {!demo && !saver && !lite && <PushAlerts/>}
     <div className="rf-notice" role="status">
       {demo ? 'Demo mode · Nothing is published. The authority demo in this browser can review your photo and location.' :
         background && waiting.some(item => item.state === 'pending') ? 'Background sync scheduled. You can close this tab. Stay signed in and reopen BlueSignal to check delivery.' :
@@ -172,10 +192,10 @@ export default function CitizenFeed() {
         setSent(false)
       }}>Report another flood</button>
     </section> : <form onSubmit={submit}
-      onPointerDownCapture={demo ? undefined : prepareReports}
-      onKeyDownCapture={demo ? undefined : prepareReports}>
+      onPointerDownCapture={demo || saver || lite ? undefined : prepareReports}
+      onKeyDownCapture={demo || saver || lite ? undefined : prepareReports}>
       <fieldset disabled={sending}>
-        <LocationPicker point={point} onChange={next => { setPoint(next); setError('') }}/>
+        <LocationPicker {...{account,online,lite,saver}} point={point} onChange={next => { setPoint(next); setError('') }}/>
         <section className="rf-panel">
           <small className="bs-kicker">02 · Details</small><h2>What do you see?</h2>
           <div>Choose one or describe the flooding below.</div>
@@ -186,17 +206,17 @@ export default function CitizenFeed() {
           <label>Details
             <textarea name="notes" rows="3" maxLength="2000" placeholder="Water is rising near the bus stop…" onChange={() => setError('')}/>
           </label>
-          <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>
-          {photo && <small>For weather context, the dashboard sends your pin rounded to 0.1° to Open-Meteo. Your photo and description stay out of that request.</small>}
+          {!lite && <PhotoPicker {...{photo, setPhoto, preparing, setPreparing}}/>}
+          {photo && !lite && <small>For weather context, the dashboard sends your pin rounded to 0.1° to Open-Meteo. Your photo and description stay out of that request.</small>}
           <div>{demo ? 'Use sample details when trying the demo.' : 'The community may see your pin, details and photo.'}</div>
           {error && <div role="alert">{error}</div>}
           <button className="rf-send" disabled={sending || preparing} type="submit">
-            {sending ? 'Saving…' : !online ? 'Save offline' : demo ? 'Send to authority demo →' : 'Send flood report →'}
+            {sending ? 'Saving…' : !online ? 'Save offline' : demo ? 'Send to authority demo →' : lite ? 'Send emergency text →' : 'Send flood report →'}
           </button>
         </section>
       </fieldset>
     </form>}
-    <Outbox {...{items, online, demo}}/>
-    {!demo && <History delivered={delivered}/>}
+    <Outbox {...{items, online, demo}} share={item=>setRelay({item})}/>
+    {!demo && !saver && !lite && <History delivered={delivered}/>}
   </main>
 }

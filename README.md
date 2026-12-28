@@ -1,5 +1,7 @@
 # BlueSignal
 
+[Offline reporting and encrypted QR relay](evaluation/PHASE22.md)
+
 [Knowledge base](docs/KNOWLEDGE.md) · [Master context](BLUESIGNAL_MASTER_CONTEXT.md) · [Engineering handbook PDF](docs/BlueSignal-Handbook.pdf) · [AI handover prompt](docs/AI_HANDOVER.md) · [Interview guide](INTERVIEW_PREPARATION.md)
 
 **Flood reporting and incident review for citizens and local authorities**

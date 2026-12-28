@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet'
 import { divIcon } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import OfflineAtlas from './OfflineAtlas'
 
 const icon = divIcon({
   className: 'incident-pin',
@@ -15,24 +16,47 @@ function MapEvents({ place }) {
   return null
 }
 
-export default function LocationPicker({ point, onChange }) {
+export default function LocationPicker({ point, onChange, account, online, lite, saver }) {
   const map = useRef(null)
   const request = useRef(0)
   const [finding, setFinding] = useState(false)
   const [message, setMessage] = useState('')
   const [offline, setOffline] = useState(false)
+  const local = offline || !online || saver
+  const storageKey='bs-landmarks:'+account
+  const [places,setPlaces]=useState(()=>{
+    try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}
+  })
+  const landmark=useRef(null)
+  function update(next){
+    try{
+      localStorage.setItem(storageKey,JSON.stringify(next))
+      setPlaces(next)
+      setMessage(next.length?'Saved locally on this browser.':'Saved landmarks removed.')
+    }catch{setMessage('Browser storage unavailable.')}
+  }
+  function choose(p){
+    landmark.current.value=p.name
+    place({lat:p.point[0],lng:p.point[1]})
+    map.current?.setView(p.point,16)
+  }
+  function remember(){
+    const name=landmark.current.value.trim()
+    if(!point || !name)return setMessage('Choose a pin and enter a nearby landmark first.')
+    update([{point,name},...places.filter(p=>p.name!==name)].slice(0,25))
+  }
   useEffect(() => () => { request.current++ }, [])
 
   useEffect(() => {
     const observer = new ResizeObserver(() => map.current?.invalidateSize())
     if (map.current) observer.observe(map.current.getContainer())
     return () => observer.disconnect()
-  }, [])
+  }, [lite])
 
   function place({ lat, lng }) {
     request.current++
     setFinding(false)
-    setMessage('Pin placed. Drag it to adjust.')
+    setMessage(lite?'Location selected.':'Pin placed. Drag it to adjust.')
     onChange([lat, lng])
   }
 
@@ -41,7 +65,7 @@ export default function LocationPicker({ point, onChange }) {
     const fallback = () => {
       if (id !== request.current) return
       setFinding(false)
-      setMessage('GPS unavailable. Click the map to set a location.')
+      setMessage('GPS unavailable. Select a saved landmark or use the map.')
     }
     if (!navigator.geolocation) return fallback()
     setFinding(true)
@@ -52,8 +76,8 @@ export default function LocationPicker({ point, onChange }) {
       onChange(next)
       map.current?.setView(next, 17)
       setFinding(false)
-      setMessage('GPS accuracy ±' + Math.ceil(coords.accuracy) + ' m. Drag the pin to adjust.')
-    }, fallback, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 })
+      setMessage('GPS accuracy ±' + Math.ceil(coords.accuracy) + (lite?' m. Check the coordinates.':' m. Drag the pin to adjust.'))
+    }, fallback, { enableHighAccuracy: !saver, timeout: 12000, maximumAge: saver ? 30000 : 0 })
   }
 
   return <section className="rf-panel">
@@ -63,23 +87,34 @@ export default function LocationPicker({ point, onChange }) {
         <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4"/>
       </svg>{finding ? 'Finding your location…' : 'Use my location'}
     </button></div>
-    <div role="status">{message || 'Click the map to drop a pin or use your location.'}</div>
-    <MapContainer ref={map} className="rf-map" center={[21,79]} zoom={4} minZoom={2}
+    <div role="status">{message || (lite?'Use GPS or a saved landmark.':'Click the map to drop a pin or use your location.')}</div>
+    {!lite && <MapContainer ref={map} className="rf-map" center={point || (local && places[0]?.point) || [21,79]} zoom={point || (local && places.length)?15:4} minZoom={2} maxZoom={19}
+      zoomAnimation={!saver} fadeAnimation={!saver}
       scrollWheelZoom={false} maxBounds={[[-85,-180],[85,180]]}>
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19}
+      {local?<OfflineAtlas places={places} choose={choose}/>:<TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19}
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        eventHandlers={{ tileerror: () => setOffline(true), tileload: () => setOffline(false) }}/>
+        eventHandlers={{ tileerror: () => setOffline(true), tileload: () => setOffline(false) }}/> }
       <MapEvents place={place}/>
       {point && <Marker position={point} icon={icon} draggable title="Flood location"
         eventHandlers={{ dragend: e => place(e.target.getLatLng().wrap()) }}/>}
-    </MapContainer>
-    {offline && <div role="status">Map unavailable. You can still use GPS.</div>}
+    </MapContainer>}
+    {!lite && local && <div role="status">Offline overview · Coastlines and saved landmarks only. Use GPS for a precise pin. No road or safety data.
+      {online && !saver && <button type="button" onClick={()=>setOffline(false)}>Retry streets</button>}</div>}
     <div className="rf-row">
       <output>{point ? point.map(n => n.toFixed(6)).join(', ') : 'No pin yet'}</output>
-      <button type="button" onClick={() => place(map.current.getCenter().wrap())}>Pin centre</button>
+      {!lite && <button type="button" onClick={() => place(map.current.getCenter().wrap())}>Pin centre</button>}
     </div>
     <label>Nearby landmark <small>(optional)</small>
-      <input name="landmark" maxLength="160" placeholder="Street, bridge or locality"/>
+      <input ref={landmark} name="landmark" maxLength="160" placeholder="Street, bridge or locality"/>
     </label>
+    <div className="places22">
+      {places.map(p=><button key={p.name} type="button" onClick={()=>choose(p)}>{p.name}</button>)}
+    </div>
+    <details>
+      <summary>Prepare offline landmarks</summary>
+      <p>Pin a familiar place and name it above. Up to 25 points stay on this browser, visible to anyone using this account here. Reusing a name replaces its pin.</p>
+      <button type="button" onClick={remember}>Save landmark</button>
+      {places.length>0 && <button type="button" onClick={()=>{if(confirm('Remove these local landmarks?'))update([])}}>Clear saved places</button>}
+    </details>
   </section>
 }

@@ -47,7 +47,7 @@ export function Thumbnail({ file }) {
   return url && <img width="72" height="64" src={url} alt="Attached flood scene"/>
 }
 
-export default function Outbox({ items, online, demo }) {
+export default function Outbox({ items, online, demo, share }) {
   const [busy, setBusy] = useState(false)
   return <section className="rf-panel queue" id="queue">
     <div className="rf-row"><h2>{demo ? 'Practice reports' : 'Outbox'}</h2>
@@ -67,6 +67,7 @@ export default function Outbox({ items, online, demo }) {
       <b aria-live="polite">{item.state === 'practice' ? (item.verifiedAt ? 'Verified by authority' : 'Awaiting verification') :
         item.state === 'login' ? <Link to="/auth">Sign in again</Link> :
         item.state === 'blocked' ? 'Upload rejected' : online ? 'Waiting for confirmation' : 'Saved offline'}</b>
+      {share && !item.fields.title.startsWith('QR relay · ') && <button type="button" onClick={()=>share(item)}>Share by QR</button>}
       <button onClick={() => {
         if (window.confirm('Delete this local report and its photo? This cannot cancel an upload already in progress.')) discard(item.id)
       }}>Delete</button>
