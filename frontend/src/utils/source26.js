@@ -1,3 +1,10 @@
+export function sourceMessage(result){
+  if(!Number.isFinite(result?.score)||result.score<0.8||result.score>1)return 'Inconclusive. Authenticity remains unknown.'
+  if(result.label==='a screenshot or document')return 'Possible screenshot or document. Check the original.'
+  if(result.label==='a natural camera photograph')return 'Camera-like appearance. Origin remains unverified.'
+  return 'Weak visual cue · photo resembles synthetic or edited imagery. Check the original before drawing conclusions.'
+}
+
 // Inspect only marker strings locally. Never send original metadata to the feed.
 export function marker(raw){
   if(/trainedAlgorithmicMedia|DALL[· -]?E|stable diffusion|Midjourney|ComfyUI|Adobe Firefly|urn:air:sd/i.test(raw))return 'Generator metadata cue'
@@ -12,7 +19,8 @@ export async function metadata(file){
 
 // Look for several detailed tiles with the same translation. Architecture,
 // repeated signs and reflections can trigger this rule on genuine photographs.
-export function copies(data,width,height){
+export function copies(data,width,height,detailMode=false){
+  let weak=false
   const seen=new Map(),votes=new Map()
   const stride=width+1
   const sums=new Int32Array(stride*(height+1))
@@ -54,15 +62,19 @@ export function copies(data,width,height){
         const points=votes.get(shift)||[]
         if(points.some(q=>Math.abs(q.x-x)<16 && Math.abs(q.y-y)<16))continue
         points.push({x,y})
-        if(points.length>=5)return true
+        if(points.length>=5)weak=true
+        if(points.length>=8){
+          const xs=points.map(q=>q.x),ys=points.map(q=>q.y)
+          if(Math.max(...xs)-Math.min(...xs)>=32 && Math.max(...ys)-Math.min(...ys)>=32)return true
+        }
         votes.set(shift,points)
       }
     }
   }
-  return false
+  return detailMode&&weak?'limited':weak
 }
 
-export async function inspect(blob){
+export async function inspect(blob,detailMode=false){
   const img=await createImageBitmap(blob)
   try{
     const c=document.createElement('canvas')
@@ -74,6 +86,6 @@ export async function inspect(blob){
     const pixels=ctx.getImageData(0,0,c.width,c.height).data
     const gray=new Uint8Array(c.width*c.height)
     for(let i=0;i<gray.length;i++)gray[i]=(pixels[i*4]+2*pixels[i*4+1]+pixels[i*4+2])/4
-    return copies(gray,c.width,c.height)
+    return copies(gray,c.width,c.height,detailMode)
   }finally{img.close()}
 }

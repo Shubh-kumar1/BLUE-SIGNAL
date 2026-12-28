@@ -198,6 +198,8 @@ The benchmarks use local tests, small authored fixtures, modeled historical data
 
 The existing deployment is a portfolio system. Persistent hosted Grafana, independent backup restoration, tested disaster recovery targets and field trials remain open. Validate permissions, consent, sensitive data retention, accessibility and operating procedures before real emergency use.
 
+Phase 27 measures photo warnings and distinguishes widespread repetitions from weak clues. Generated scenes often pass. See evaluation/PHASE27.md.
+
 Phase 26 expands reuse checks to the loaded feed and screens for copied regions and generation cues. See evaluation/PHASE26.md.
 
 Phase 25 screens for reused media, document or illustration cues and location mismatches. See evaluation/PHASE25.md.

@@ -1,0 +1,22 @@
+diff --git a/frontend/src/analysis.worker.js b/frontend/src/analysis.worker.js
+index e3192a6..b428a81 100644
+--- a/frontend/src/analysis.worker.js
++++ b/frontend/src/analysis.worker.js
+@@ -8,4 +8,5 @@
+ const models = {
++  synthetic: ['image-classification','onnx-community/ai-image-detection-ONNX','e3cfe99f2841930a040a6281682c10c989965603'],
+   speech: ['automatic-speech-recognition','Xenova/whisper-tiny','5332fcc35e32a33b86612b9a57a89be7906102b1'],
+   text: ['zero-shot-classification', 'Xenova/distilbert-base-uncased-mnli', 'fddd480db7392a87114a6813c6acb5ede13ff4ee'],
+   photo: ['zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523']
+@@ -34,7 +35,10 @@ self.onmessage = async ({data: {kind, input}}) => {
+       }
+     })
+     self.postMessage({running:true})
+-    if (kind === 'speech') {
++    if(kind==='synthetic'){
++      const scores=await model(await RawImage.fromBlob(input),{top_k:2})
++      self.postMessage(scores.find(s=>s.label==='FAKE')||{error:'missing label'})
++    } else if (kind === 'speech') {
+       const result=await model(input,{task:'transcribe',max_new_tokens:96})
+       self.postMessage({transcript:result.text.trim()})
+     } else if (kind === 'text') {

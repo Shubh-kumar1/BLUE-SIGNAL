@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {API_BASE_URL} from '../api/api'
 import {analyze,photo} from './ReportAnalysis'
-import {inspect} from '../utils/source26'
+import {inspect,sourceMessage} from '../utils/source26'
 import {frames} from '../utils/media24'
 import {compare,distance,fingerprint} from '../utils/reuse'
 
@@ -62,9 +62,9 @@ export default function Authenticity({row,rows,open}){
         if(signal.aborted)return
         if(!current)continue
         if(k==='photo'&&current.image){
-          const repeated=await inspect(current.image).catch(()=>null)
+          const repeated=await inspect(current.image,true).catch(()=>null)
           if(signal.aborted)return
-          flag(repeated===null?'Patch inspection unavailable.':repeated?'Repeated image regions. Check for copied objects or naturally repeating patterns.':'')
+          flag(repeated===null?'Patch inspection unavailable.':repeated==='limited'?'Limited pattern repetition. Check context before attributing edits.':repeated?'Widespread repeated image regions. Check for copied objects or naturally repeating patterns.':'')
         }
         const targets=candidates.filter(r=>kinds(r).includes(k))
         for(const [index,r] of targets.entries()){
@@ -81,8 +81,7 @@ export default function Authenticity({row,rows,open}){
           try{
             say('Screening photo locally…')
             const result=await analyze(pool,'origin',current.image,signal,say)
-            label(result.label!=='a natural camera photograph'&&result.score>=0.8?
-              'Check source · CLIP resembles '+result.label+'.':'AI screen inconclusive. Check the original source.')
+            if(!signal.aborted)label(sourceMessage(result))
           }catch{if(!signal.aborted)label('AI screen unavailable.')}
         }
       }
@@ -95,7 +94,7 @@ export default function Authenticity({row,rows,open}){
   }
   return <section className="report-ai" aria-label="Source checks">
     <strong>Evidence source checks</strong>
-    <small>Downloads matching media across all loaded reports. Use Wi-Fi. AI looks for synthetic, edited or screenshot-like photos. A match can be legitimate. This cannot certify authenticity or detect every edit.</small>
+    <small>Downloads matching media across all loaded reports. Use Wi-Fi. AI often misses generated scenes. Repeated patterns can occur naturally. Ask for the original and compare independent evidence. A match can be legitimate. This cannot certify authenticity or detect every edit.</small>
     {busy?<button onClick={()=>{ref.current.abort();lock(false);say('Stopped · partial results')}}>Stop comparison</button>:<button onClick={scan}>Check for reuse</button>}
     <small role="status">{message}</small>
     {pattern && <strong>{pattern}</strong>}
