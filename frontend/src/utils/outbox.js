@@ -82,9 +82,19 @@ async function remove(id) {
   await store('readwrite', s => s.delete(id))
   notify()
 }
-export async function save(account, fields, image) {
+export const clips = account => list('clip:'+account)
+export const updateClip = put
+export async function dropClip(id, account) {
+  const item = await store('readonly', s=>s.get(id))
+  if (owner()===account && item?.owner==='clip:'+account) await remove(id)
+}
+export async function save(account, fields, image, video=null) {
   if (!account || account !== owner()) throw new Error('Session changed')
   const item = { id: crypto.randomUUID(), owner: account, fields, image, time: Date.now(), state: 'pending' }
+  if (video && account!=='demo') {
+    item.video=video
+    item.fields={...fields,title:'Video · '+fields.title+' · '+item.id.slice(0,8)}
+  }
   await put(item)
   if (!navigator.onLine) await exclusive(() => schedule(account))
   if (navigator.onLine) sync()
@@ -108,8 +118,12 @@ export function discard(id) {
   })
 }
 
-async function confirmDelivery(id) {
-  await remove(id)
+async function confirmDelivery(item, reportId, postId) {
+  const {id}=item
+  if(item.video) {
+    await put({id, owner:'clip:'+item.owner, time:item.time, source:item.video, reportId, postId,
+      label:item.fields.title, status:'Waiting to compress'})
+  } else await remove(id)
   if (worker) return broadcast(id)
   window.dispatchEvent(new CustomEvent('report-delivered', { detail: id }))
 }
@@ -124,10 +138,10 @@ async function send(item, token) {
   if (item.attempted) {
     const { data } = await reportRead(endpoint, options)
     const f = item.fields
-    const exists = data.posts.some(p => p.title === f.title && p.description === f.description &&
+    const exists = data.posts.find(p => p.title === f.title && p.description === f.description &&
       p.location_name === f.location_name && Math.abs(p.latitude - f.latitude) < 0.00001 &&
       Math.abs(p.longitude - f.longitude) < 0.00001 && Date.parse(p.created_at) >= item.time - 60000)
-    if (exists) return confirmDelivery(item.id)
+    if (exists) return confirmDelivery(item,null,exists.id)
   }
   if (worker) {
     if ((await readSession())?.token !== token) return
@@ -139,7 +153,7 @@ async function send(item, token) {
   body.append("submission_id", item.id)
   const response = await submit(endpoint, body, options)
   if (!response.data?.post_id && !response.data?.message) throw new Error('Unconfirmed')
-  await confirmDelivery(item.id)
+  await confirmDelivery(item,response.data.report_id,response.data.post_id)
 }
 
 async function drain(account, token, manual) {

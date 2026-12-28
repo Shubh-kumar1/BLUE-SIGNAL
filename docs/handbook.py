@@ -61,7 +61,7 @@ block('Reading guide',16,True,teal)
 body('02–04   Origins, architecture and storage<br/>05–11   Phases 1–13 and evidence<br/>12–14   Setup, study path and open work<br/>15–18   Interview practice<br/>19   New chat handover'.replace('<br/>','\n\n'),11)
 for h in list(chapters)[1:4]:
     start(h)
-    body(chapters[h],13)
+    body(chapters[h],12 if h == "Limitations and next work" else 13)
 phases=[k for k in chapters if k.startswith('Phase ')]
 for i,h in enumerate(phases):
     if i%2==0:
@@ -70,7 +70,7 @@ for i,h in enumerate(phases):
     body(chapters[h],11.5)
 for h in ['Run and maintain','Learning path','Limitations and next work']:
     start(h)
-    body(chapters[h],13)
+    body(chapters[h],12 if h == "Limitations and next work" else 13)
 for i,entry in enumerate(chapters['Interview guide'].strip().split('### ')[1:]):
     if i%4==0:
         start('Interview practice')

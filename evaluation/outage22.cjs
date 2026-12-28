@@ -101,4 +101,5 @@ async function run(){
     console.log(JSON.stringify({saveMs:Math.round(save),relayMs:Math.round(relay),reconnectMs:Math.round(reconnect),posts:posts.length}))
   }finally{await browser.close()}
 }
-run().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>server.close())
+module.exports={server,posts,device,btn,chromium,host}
+if(require.main===module)run().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>server.close())

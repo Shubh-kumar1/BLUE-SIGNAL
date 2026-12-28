@@ -6,6 +6,8 @@ The benchmarks use local tests, small authored fixtures, modeled historical data
 
 The existing deployment is a portfolio system. Persistent hosted Grafana, independent backup restoration, tested disaster recovery targets and field trials remain open. Validate permissions, consent, sensitive data retention, accessibility and operating procedures before real emergency use.
 
+Phase 23 delivers text and GPS before a separate silent video clip. Keep the reporting page open for compression and resumable transfer. See evaluation/PHASE23.md.
+
 Phase 22 lets a prepared, powered browser queue emergency text and a pin, use saved landmarks and hand an encrypted copy to a trusted citizen. Authorities see it only after upload. See evaluation/PHASE22.md.
 
 Phase 21 requires zero missed floods for candidate review. The revised photo trial reduced false alarms from 12 to 9 on the original split but missed six floods on a second split. Live alerts remain unchanged. See evaluation/PHASE21.md.

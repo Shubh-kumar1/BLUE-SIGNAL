@@ -69,7 +69,7 @@ export default function Outbox({ items, online, demo, share }) {
         item.state === 'blocked' ? 'Upload rejected' : online ? 'Waiting for confirmation' : 'Saved offline'}</b>
       {share && !item.fields.title.startsWith('QR relay · ') && <button type="button" onClick={()=>share(item)}>Share by QR</button>}
       <button onClick={() => {
-        if (window.confirm('Delete this local report and its photo? This cannot cancel an upload already in progress.')) discard(item.id)
+        if (window.confirm('Delete this local report and its attachments? This cannot cancel an upload already in progress.')) discard(item.id)
       }}>Delete</button>
     </article>)}
   </section>

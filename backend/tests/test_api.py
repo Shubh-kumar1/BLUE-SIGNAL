@@ -76,6 +76,38 @@ class BlueSignalAPITests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()["token"]
 
+    @patch.dict(os.environ, {"MANUAL_REVIEW_ONLY": "true"})
+    def test_video_resume(self):
+        from uuid import uuid4
+        from app import videos
+        self.register("sender")
+        self.register("another")
+        self.register("viewer", "authority", authority_registration_token="test-authority-invitation")
+        sender, other, viewer = [self.auth(self.login(n)) for n in ("sender", "another", "viewer")]
+        result = self.client.post("/api/auth/citizen/posts", headers=sender,
+            json=dict(title="Water", description="Test gate", latitude=25, longitude=80, location_name="Gate"))
+        path = "/api/videos/" + str(result.json()["report_id"])
+        url = path + "/" + str(uuid4())
+        first = b"\x1a\x45\xdf\xa3webm".ljust(videos.CHUNK, b"x")
+
+        def put(offset, data, headers=sender):
+            return self.client.put(url, headers={**headers, "Content-Type": "application/octet-stream"},
+                params={"offset": offset, "total": len(first)+1}, content=data)
+
+        self.assertEqual(put(0, first, other).status_code, 404)
+        self.assertEqual(put(len(first), b"z").status_code, 409)
+        self.assertEqual(put(0, first+b"x").status_code, 413)
+        self.assertEqual(put(0, bytes(len(first))).status_code, 415)
+        with patch.object(videos, "BUDGET", 1):
+            self.assertEqual(put(0, first).status_code, 507)
+        self.assertEqual(put(0, first).status_code, 200)
+        self.assertEqual(put(0, first).json()["offset"], len(first))
+        self.assertEqual(self.client.get(path, headers=viewer).status_code, 404)
+        self.assertEqual(self.client.get(url, headers=sender).json()["offset"], len(first))
+        self.assertEqual(put(len(first), b"z").status_code, 200)
+        self.assertEqual(self.client.get(path, headers=sender).status_code, 403)
+        self.assertEqual(self.client.get(path, headers=viewer).content, first+b"z")
+
     def auth(self, token: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {token}"}
 

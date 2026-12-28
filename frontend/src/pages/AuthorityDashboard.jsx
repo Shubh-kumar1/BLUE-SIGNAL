@@ -1,3 +1,4 @@
+import {VideoReview} from '../components/Video'
 import Brand from '../components/Brand'
 import {health} from '../utils/modelHealth'
 import {HealthAlerts} from '../components/ModelHealth'
@@ -61,6 +62,7 @@ function Review({ row, demo, confirmed }) {
   }
   return <div className="ops-review">
     {demo ? row.image && <Thumbnail file={row.image}/> : <ReportPhoto path={row.media_url} title={row.title}/>}
+    {!demo && row.title?.startsWith('Video · ') && <VideoReview key={row.id} id={row.id}/>}
     {demo && <small>Citizen demo · {new Date(row.createdAt).toLocaleString()}</small>}
     {verified(row) ? <strong role="status">{demo ? '✓ Verified in demo' : '✓ Verified by authority'}</strong> :
       <button disabled={busy} onClick={verify}>{busy ? 'Verifying…' : 'Verify report'}</button>}

@@ -14,7 +14,7 @@ from app.models.feedback import Feedback
 
 import jwt
 import requests
-from app import push, ai_fallback, semantic
+from app import videos, push, ai_fallback, semantic
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -136,6 +136,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="BlueSignal API", lifespan=lifespan)
+app.include_router(videos.router)
 app.include_router(push.router)
 app.include_router(semantic.router)
 app.include_router(ai_fallback.router)
@@ -153,6 +154,10 @@ class PrivateResponses:
         self.app = app
 
     async def __call__(self, scope, receive, send):
+        if scope.get("method") == "PUT" and scope["path"].startswith("/api/videos/"):
+            length = dict(scope["headers"]).get(b"content-length", b"")
+            if not length.isdigit() or len(length) > 6 or int(length) > videos.CHUNK:
+                return await Response(status_code=413)(scope, receive, send)
         async def protected(message):
             if message["type"] == "http.response.start":
                 from starlette.datastructures import MutableHeaders
