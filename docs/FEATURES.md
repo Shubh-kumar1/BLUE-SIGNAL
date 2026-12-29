@@ -33,4 +33,4 @@ See the [handbook](BlueSignal-Handbook.pdf) and [limitations](../PROJECT_ROADMAP
 
 [Review reused media and location discrepancies](../evaluation/PHASE26.md). Review flags never decide verification.
 
-[Photo evaluation](../evaluation/PHASE27.md) found low sensitivity for synthetic scenes. Request original evidence even when there is no warning.
+[Texture screen](../evaluation/PHASE28.md) adds a local review cue. The previous [photo evaluation](../evaluation/PHASE27.md) found low sensitivity for synthetic scenes. Request original evidence even when there is no warning.

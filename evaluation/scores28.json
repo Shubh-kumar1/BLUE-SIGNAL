@@ -1,0 +1,482 @@
+[
+  {
+    "i": 40,
+    "kind": "real",
+    "copy": false,
+    "label": "a digitally edited photo collage with pasted objects",
+    "score": 0.5575810074806213,
+    "sha": "aef4b70eb929999beddf5fc0b5034bdb50d159189e1a8795f4c8a60f06ca9e28",
+    "margins": [
+      -0.8966106252578837,
+      -0.7921519051315519
+    ]
+  },
+  {
+    "i": 40,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.5115757584571838,
+    "sha": "008183373827f3bcad970b86c4d8bf89ce1b36752e815901be80129e7a49b18c",
+    "margins": [
+      1.0288047756827545,
+      0.9261288462644048
+    ]
+  },
+  {
+    "i": 41,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.4289858937263489,
+    "sha": "469b4137ca63a07e277f9e2f7b1a33db63d0509b4c3fc1905035a8cba0f756c2",
+    "margins": [
+      -0.6979229746908595,
+      -0.49045088728696135
+    ]
+  },
+  {
+    "i": 41,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.6184861660003662,
+    "sha": "540b6651cd30e1525f239e79127deb862318ec77deada38e0826e40475272244",
+    "margins": [
+      1.0005542792696707,
+      1.0584961706480434
+    ]
+  },
+  {
+    "i": 42,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.7029449343681335,
+    "sha": "1a7cf1be3da4bbde3aeec82540aec425b409e796ef0ce5c2b903a8226ab613ac",
+    "margins": [
+      -1.1191727249999868,
+      -0.9635267691756103
+    ]
+  },
+  {
+    "i": 42,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.3647046685218811,
+    "sha": "ae9d3ee5c7a59dbdced2a64b64778f9bd641278b09f7ba8e08a79c205a9639f5",
+    "margins": [
+      0.8614885402999145,
+      0.7508525976704311
+    ]
+  },
+  {
+    "i": 43,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.5504151582717896,
+    "sha": "5588015b6b1916cfd54dbbfa20be2a0f232cb611716f8c9551be870ee928911e",
+    "margins": [
+      -0.06391229623625119,
+      0.1868217914159096
+    ]
+  },
+  {
+    "i": 43,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.712055504322052,
+    "sha": "16d773ab1067637f483b945b2c8e3069ea7825b8f712436885632c8bd7f1b574",
+    "margins": [
+      1.0243334292014779,
+      1.1453536026086588
+    ]
+  },
+  {
+    "i": 44,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.43601128458976746,
+    "sha": "abab677fb0283fea06062887f529f01846f4853c73fe2a720990e9849c2b65e2",
+    "margins": [
+      -0.990005846322187,
+      -1.0411853088074008
+    ]
+  },
+  {
+    "i": 44,
+    "kind": "ai",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.3443543016910553,
+    "sha": "870048170d22d263b8cb7484960ff97aac5af19f73838597aabeb6a149619e0a",
+    "margins": [
+      0.2552871988574584,
+      0.38626486682673367
+    ]
+  },
+  {
+    "i": 45,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.629661500453949,
+    "sha": "5b2ef025ab6d72fd0dd65ed96bedd5bfa93479301cf321673c822403f37a45b6",
+    "margins": [
+      -0.7391973137041108,
+      -0.6839248782584
+    ]
+  },
+  {
+    "i": 45,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.8715263605117798,
+    "sha": "fa4e48f2c84974600107def5775664f366125a80e3f26b2d48c00f90042e4783",
+    "margins": [
+      0.7898492374622776,
+      0.9632884515082211
+    ]
+  },
+  {
+    "i": 46,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.48429685831069946,
+    "sha": "501e11faf7830783722119cb1324859bab66695dc1dd56c0eedfe538e955f2c6",
+    "margins": [
+      -0.5694969923567502,
+      -0.4020272802590184
+    ]
+  },
+  {
+    "i": 46,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.6005682349205017,
+    "sha": "6659773d48ff7563aa22e5c31988e39d96d9ff402458ebe9fd4eb4235f37f703",
+    "margins": [
+      0.5318718553831131,
+      0.8915554470707219
+    ]
+  },
+  {
+    "i": 47,
+    "kind": "real",
+    "copy": false,
+    "label": "a digitally edited photo collage with pasted objects",
+    "score": 0.3737943768501282,
+    "sha": "5b1895c53ee27a2bfb7ab9ccb4d21d310bf98b25e7eb180a72027d40cdda46f7",
+    "margins": [
+      -0.40554715835456207,
+      -0.36674403872895905
+    ]
+  },
+  {
+    "i": 47,
+    "kind": "ai",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.405913382768631,
+    "sha": "fc4dfa75067dc436124b5e2894abcda1c4b98c153834b47da8a292ac8c36db5c",
+    "margins": [
+      0.6136347054699801,
+      0.5032424580288871
+    ]
+  },
+  {
+    "i": 48,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.7523546814918518,
+    "sha": "8464f0163eb5add0cfdf2cfce7e134cb688502e1caab9dd2a152ece63b04ed38",
+    "margins": [
+      -1.157726511463084,
+      -1.2682862025562314
+    ]
+  },
+  {
+    "i": 48,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.6768630146980286,
+    "sha": "17fbb48fef423ec1ecbd024cadb7025d3c1deaa1bb101afb204ca1eefb6e19fc",
+    "margins": [
+      0.5146734464706636,
+      0.6799758029461241
+    ]
+  },
+  {
+    "i": 49,
+    "kind": "real",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.35150840878486633,
+    "sha": "42b5208d28fdec19f82d1af651e0bc5e5adc7b1969b52006e0ed67db0bc3f819",
+    "margins": [
+      -0.7820063953426712,
+      -0.5444676899250577
+    ]
+  },
+  {
+    "i": 49,
+    "kind": "ai",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.4564615488052368,
+    "sha": "73427994ecd19bb98302046f457694c4e3229c60dadec1a8d20995625d63e4b6",
+    "margins": [
+      0.3834787739293245,
+      0.5775224447354985
+    ]
+  },
+  {
+    "i": 50,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.6226087212562561,
+    "sha": "24798acac5db6cd058c8619e3de519de16c71d85d847c9c329ea76790804f7a1",
+    "margins": [
+      -0.6942931388881534,
+      -0.6988212810606266
+    ]
+  },
+  {
+    "i": 50,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.7278003692626953,
+    "sha": "33612c8fa28ad45f13d4bdf961f3fbfb009f005f87d9667c2dabc07ca5b0f20f",
+    "margins": [
+      1.0402637923352032,
+      1.1496679459712944
+    ]
+  },
+  {
+    "i": 51,
+    "kind": "real",
+    "copy": false,
+    "label": "a screenshot or document",
+    "score": 0.5365563631057739,
+    "sha": "a7c517245bc6ba6f70b089c0bb3b05a2df9d41cb05e742347458793f7a9d33da",
+    "margins": [
+      -1.641135948580789,
+      -1.5764812630802982
+    ]
+  },
+  {
+    "i": 51,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.4788101017475128,
+    "sha": "a5afe5081f204d91327cd795203f0ccc75066c260e52a3970c13c52010909d42",
+    "margins": [
+      0.9274488879341678,
+      0.6635494680829344
+    ]
+  },
+  {
+    "i": 52,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.8169527053833008,
+    "sha": "47e90ff0c0dc94d1606795b89054013f54994fcaf3a680c242cdbabfd9644135",
+    "margins": [
+      -0.8373976352237466,
+      -0.8735044167929865
+    ]
+  },
+  {
+    "i": 52,
+    "kind": "ai",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.5032080411911011,
+    "sha": "da1e5d94c7872285e2ff937c1b3727cdc1c6bd4f084f1d54035c632927320267",
+    "margins": [
+      0.7971096987253963,
+      0.6566529569268721
+    ]
+  },
+  {
+    "i": 53,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.44855618476867676,
+    "sha": "46b30636ae2917efec9165ed54b8ee60b8791482bbb8a5a3cd61be0f8bd1edec",
+    "margins": [
+      -0.6964470692181001,
+      -0.4650617827507488
+    ]
+  },
+  {
+    "i": 53,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.9193831086158752,
+    "sha": "2ba5d294a6f3e77a7a5db29d71ed06a1bfffb3d827a7f2e161f251b030484286",
+    "margins": [
+      0.7131871143524339,
+      0.5745864822976591
+    ]
+  },
+  {
+    "i": 54,
+    "kind": "real",
+    "copy": false,
+    "label": "a screenshot or document",
+    "score": 0.4799410104751587,
+    "sha": "279fdc2e78eaeba2429c7bdccf236614d226113d7de5f18f0d5c3f243d821d7e",
+    "margins": [
+      -0.9859680912356537,
+      -1.103384440743464
+    ]
+  },
+  {
+    "i": 54,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.45789286494255066,
+    "sha": "ef79a7eab4f383fde89c222d9afe506c8a63a0a58cbb53c6558e0b42cca1694d",
+    "margins": [
+      1.0492455848029405,
+      0.7569854898402707
+    ]
+  },
+  {
+    "i": 55,
+    "kind": "real",
+    "copy": false,
+    "label": "a screenshot or document",
+    "score": 0.3634495139122009,
+    "sha": "23cfd93f36f0958563c94da3ee2f05d60f938057f76aac6c3a620ae67ec56194",
+    "margins": [
+      -0.6739639410581229,
+      -0.7372690391734327
+    ]
+  },
+  {
+    "i": 55,
+    "kind": "ai",
+    "copy": false,
+    "label": "a screenshot or document",
+    "score": 0.3764982521533966,
+    "sha": "7ea99a70b4118f527c7f83bf22ea5470102360a067d8b419f4fa61e8b264832a",
+    "margins": [
+      1.0097780994603787,
+      0.8904517203023411
+    ]
+  },
+  {
+    "i": 56,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.6943811178207397,
+    "sha": "fda756a144b488133cdb85069fd785f928ae5660b135e292438b0da4644ba64a",
+    "margins": [
+      0.27702875826566714,
+      0.2697542187561834
+    ]
+  },
+  {
+    "i": 56,
+    "kind": "ai",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.4664965569972992,
+    "sha": "ff046e65eaae63901fc2b7e31cbcf878fadf075638c9692ed4ed5dd55b1cc5f9",
+    "margins": [
+      0.9254585168065647,
+      0.6228391049347495
+    ]
+  },
+  {
+    "i": 57,
+    "kind": "real",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.35540109872817993,
+    "sha": "7ea564b3d83fce72cdcee81f4b350b07a611eb605108c662c04b7fee5beefc91",
+    "margins": [
+      -1.1619498986936843,
+      -1.257789098097991
+    ]
+  },
+  {
+    "i": 57,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.44091951847076416,
+    "sha": "e53749483fdedd45cad4064bbd4c17c7d8ec86564338bdd21a28676734647a0c",
+    "margins": [
+      0.602402270174522,
+      0.6609444855513352
+    ]
+  },
+  {
+    "i": 58,
+    "kind": "real",
+    "copy": false,
+    "label": "a screenshot or document",
+    "score": 0.2876541316509247,
+    "sha": "86ffe75775f4c335bd78ea70d4bd6685a1e8f3e1b0890fedbea6595f63afedaa",
+    "margins": [
+      -0.9030681459120555,
+      -0.7260222260394101
+    ]
+  },
+  {
+    "i": 58,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.4110799729824066,
+    "sha": "bdccede0c687174bda6c5319a6ed418e07a9f6189ef4c1cf2b1b4bc2954358f6",
+    "margins": [
+      1.0133220276471555,
+      0.9328390656614068
+    ]
+  },
+  {
+    "i": 59,
+    "kind": "real",
+    "copy": false,
+    "label": "a natural camera photograph",
+    "score": 0.41918277740478516,
+    "sha": "454c9befbeb184cbf397be1e301874119176f7840228b841e1e1c8e928034bb3",
+    "margins": [
+      -1.1297775782612192,
+      -1.2873090483915386
+    ]
+  },
+  {
+    "i": 59,
+    "kind": "ai",
+    "copy": false,
+    "label": "an AI generated synthetic flood scene with impossible reflections or distorted objects",
+    "score": 0.7146739363670349,
+    "sha": "3d32148619813a1655d6fcf6c89befc330ddc8fada78c873a9458a5491f70658",
+    "margins": [
+      0.7950922737443896,
+      0.7533531093242176
+    ]
+  }
+]

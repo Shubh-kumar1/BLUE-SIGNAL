@@ -1,7 +1,9 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {API_BASE_URL} from '../api/api'
 import {analyze,photo} from './ReportAnalysis'
-import {inspect,sourceMessage} from '../utils/source26'
+import {inspect} from '../utils/source26'
+import {features,margin,screen} from '../utils/texture28'
+import textureModel from '../utils/texture28.json'
 import {frames} from '../utils/media24'
 import {compare,distance,fingerprint} from '../utils/reuse'
 
@@ -62,8 +64,17 @@ export default function Authenticity({row,rows,open}){
         if(signal.aborted)return
         if(!current)continue
         if(k==='photo'&&current.image){
+          const score=await features(current.image).then(v=>margin(v,textureModel)).catch(()=>null)
+          if(signal.aborted)return
+          label(screen(score).message)
           const repeated=await inspect(current.image,true).catch(()=>null)
           if(signal.aborted)return
+          try{
+            say('Checking for document images…')
+            const result=await analyze(pool,'origin',current.image,signal,say)
+            if(signal.aborted)return
+            label(screen(score,result).message)
+          }catch{if(signal.aborted)return;label(screen(score).message+' Document screen unavailable.')}
           flag(repeated===null?'Patch inspection unavailable.':repeated==='limited'?'Limited pattern repetition. Check context before attributing edits.':repeated?'Widespread repeated image regions. Check for copied objects or naturally repeating patterns.':'')
         }
         const targets=candidates.filter(r=>kinds(r).includes(k))
@@ -77,13 +88,7 @@ export default function Authenticity({row,rows,open}){
           const match=compare(current,prior)
           if(match)set(old=>[...old,{r,match,k,km:distance(row,r)}])
         }
-        if(k==='photo'&&current.image&&!signal.aborted){
-          try{
-            say('Screening photo locally…')
-            const result=await analyze(pool,'origin',current.image,signal,say)
-            if(!signal.aborted)label(sourceMessage(result))
-          }catch{if(!signal.aborted)label('AI screen unavailable.')}
-        }
+
       }
       if(!signal.aborted)say(checked+' comparisons · '+missed+' unavailable · '+limited+' exact-only files. All matching media types in the loaded feed considered.')
     }finally{
@@ -94,7 +99,7 @@ export default function Authenticity({row,rows,open}){
   }
   return <section className="report-ai" aria-label="Source checks">
     <strong>Evidence source checks</strong>
-    <small>Downloads matching media across all loaded reports. Use Wi-Fi. AI often misses generated scenes. Repeated patterns can occur naturally. Ask for the original and compare independent evidence. A match can be legitimate. This cannot certify authenticity or detect every edit.</small>
+    <small>Downloads matching media across all loaded reports. Use Wi-Fi. Experimental texture screen. Compression and unfamiliar generators can mislead it. Repeated patterns can occur naturally. Ask for the original and compare independent evidence. A match can be legitimate. This cannot certify authenticity or detect every edit.</small>
     {busy?<button onClick={()=>{ref.current.abort();lock(false);say('Stopped · partial results')}}>Stop comparison</button>:<button onClick={scan}>Check for reuse</button>}
     <small role="status">{message}</small>
     {pattern && <strong>{pattern}</strong>}

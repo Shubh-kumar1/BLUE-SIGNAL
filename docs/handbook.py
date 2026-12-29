@@ -70,7 +70,7 @@ for i,h in enumerate(phases):
     body(chapters[h],11.5)
 for h in ['Run and maintain','Learning path','Limitations and next work']:
     start(h)
-    body(chapters[h],10 if h == "Limitations and next work" else 13)
+    body(chapters[h],9.7 if h == "Limitations and next work" else 13)
 for i,entry in enumerate(chapters['Interview guide'].strip().split('### ')[1:]):
     if i%4==0:
         start('Interview practice')
